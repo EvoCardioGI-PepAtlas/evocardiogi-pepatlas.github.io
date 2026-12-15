@@ -194,12 +194,12 @@ function feedback(){
 
 
 function organArcSVG(item,current,peak){
- const W=760,H=356,xL=14,wL=174,xR=564,wR=182;
- const yCV=Object.fromEntries(cv.map((o,i)=>[o,58+i*76]));
- const yGI=Object.fromEntries(gi.map((o,i)=>[o,24+i*38]));
+ const W=760,H=382,xL=14,wL=174,xR=564,wR=182;
+ const yCV=Object.fromEntries(cv.map((o,i)=>[o,76+i*76]));
+ const yGI=Object.fromEntries(gi.map((o,i)=>[o,46+i*38]));
  const parts=[];
- parts.push(`<text x="${xL+wL/2}" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">${L('Cardiovascular (4)','心血管器官 (4)')}</text>`);
- parts.push(`<text x="${xR+wR/2}" y="13" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">${L('Digestive · Liver · Pancreas (9)','消化 · 肝 · 胰器官 (9)')}</text>`);
+ parts.push(`<text x="${xL+wL/2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">${L('Cardiovascular (4)','心血管器官 (4)')}</text>`);
+ parts.push(`<text x="${xR+wR/2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">${L('Digestive · Liver · Pancreas (9)','消化 · 肝 · 胰器官 (9)')}</text>`);
  for(const x of pairs){
   const v=x[current]; if(!v) continue;
   const active=(x===item);

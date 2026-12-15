@@ -9,7 +9,7 @@
 > **Official Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
 > **NEW in v2.3.0 (Module 15 + Interactive SVG Visualizers)**: [`#evoregen`](https://evocardiogi-pepatlas.github.io/#evoregen) — ROT_EvoRegen 46-Track Human ENCODE Fetal/Adult Chromatin Lock × PRC2 `BivProm2` × `EvoCardioGI` × UKB-PPP 54k Three-Way Synthesis (Figure 19), plus interactive SVG Cross-Organ Flow Diagram in [`#map`](https://evocardiogi-pepatlas.github.io/#map) and interactive SVG Human Causal Network in [`#plasma`](https://evocardiogi-pepatlas.github.io/#plasma)  
 > **Module 14**: [`#plasma`](https://evocardiogi-pepatlas.github.io/#plasma) — UKB-PPP 54,219-Adult Population Plasma Proteome & pQTL Atlas (13 cohorts, 56 Tier-1 isolated pQTLs, Figure 18)  
-> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions)  
+> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions) · **`v2.3.0` Version DOI**: [`10.5281/zenodo.25233980`](https://doi.org/10.5281/zenodo.25233980)  
 > **Open JSON API & SQLite**: [`evocardiogi_atlas_v1.json`](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json) · [`mod14_ukbppp_plasma_pqtl_v2_2.json`](https://evocardiogi-pepatlas.github.io/data/mod14_ukbppp_plasma_pqtl_v2_2.json) · [`mod15_evoregen_chromatin_v2_3.json`](https://evocardiogi-pepatlas.github.io/data/mod15_evoregen_chromatin_v2_3.json) · [`pepatlas.sqlite`](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
 
 ## 打开与部署
