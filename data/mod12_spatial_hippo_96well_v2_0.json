@@ -1,0 +1,808 @@
+{
+  "generated_at": "2026-12-14",
+  "version": "v2.0",
+  "n_table_s16_rows": 22,
+  "n_table_s16b_blueprint_rows": 32,
+  "pillar1_spatial_izbz_crispri_and_tevar": {
+    "visium_total_spots": 14976,
+    "master_spatially_detected_n": 1130,
+    "master_spatially_detected_pct": 89.83,
+    "gold_spatially_detected_n": 85,
+    "gold_spatially_detected_pct": 77.27,
+    "gold_izbz_induced_ge15x_n": 28,
+    "gold_izbz_induced_ge15x_pct": 32.94,
+    "gold_ctrl_lv_homeostatic_ge15x_n": 24,
+    "gold_ctrl_lv_homeostatic_ge15x_pct": 28.24,
+    "gold_bipolar_remodeled_total_pct": 61.18,
+    "top6_izbz_induced_gold_seps": [
+      {
+        "symbol": "CIRBP-AS1",
+        "cell_niche": "smooth muscle myoblast",
+        "izbz_mean": 0.0264,
+        "ctrl_lv_mean": 0.0,
+        "izbz_vs_ctrl_ratio": 27.4
+      },
+      {
+        "symbol": "TMPO-AS1",
+        "cell_niche": "unknown",
+        "izbz_mean": 0.0198,
+        "ctrl_lv_mean": 0.0,
+        "izbz_vs_ctrl_ratio": 20.8
+      },
+      {
+        "symbol": "DARS1-AS1",
+        "cell_niche": "lymphoid lineage restricted progenitor cell",
+        "izbz_mean": 0.0107,
+        "ctrl_lv_mean": 0.0,
+        "izbz_vs_ctrl_ratio": 11.7
+      },
+      {
+        "symbol": "PPP1R14B-AS1",
+        "cell_niche": "cardiac muscle myoblast",
+        "izbz_mean": 0.1687,
+        "ctrl_lv_mean": 0.0136,
+        "izbz_vs_ctrl_ratio": 11.62
+      },
+      {
+        "symbol": "ENSG00000268584",
+        "cell_niche": "adipocyte of epicardial fat of left ventricle",
+        "izbz_mean": 0.0099,
+        "ctrl_lv_mean": 0.0,
+        "izbz_vs_ctrl_ratio": 10.9
+      },
+      {
+        "symbol": "PDCD4-AS1",
+        "cell_niche": "pericyte",
+        "izbz_mean": 0.0094,
+        "ctrl_lv_mean": 0.0,
+        "izbz_vs_ctrl_ratio": 10.4
+      }
+    ],
+    "top6_izbz_depleted_protective_gold_seps": [
+      {
+        "symbol": "FOXD3-AS1",
+        "cell_niche": "neuronal receptor cell",
+        "izbz_mean": 0.0,
+        "ctrl_lv_mean": 0.0577,
+        "izbz_vs_ctrl_ratio": 0.02
+      },
+      {
+        "symbol": "PDZRN3-AS1",
+        "cell_niche": "cardiac muscle myoblast",
+        "izbz_mean": 0.0,
+        "ctrl_lv_mean": 0.0514,
+        "izbz_vs_ctrl_ratio": 0.02
+      },
+      {
+        "symbol": "LINC00630",
+        "cell_niche": "adipocyte of epicardial fat of left ventricle",
+        "izbz_mean": 0.0,
+        "ctrl_lv_mean": 0.0289,
+        "izbz_vs_ctrl_ratio": 0.03
+      },
+      {
+        "symbol": "LINC01880",
+        "cell_niche": "cardiac muscle myoblast",
+        "izbz_mean": 0.0,
+        "ctrl_lv_mean": 0.0195,
+        "izbz_vs_ctrl_ratio": 0.05
+      },
+      {
+        "symbol": "LINC00689",
+        "cell_niche": "cardiac muscle myoblast",
+        "izbz_mean": 0.0,
+        "ctrl_lv_mean": 0.0103,
+        "izbz_vs_ctrl_ratio": 0.09
+      },
+      {
+        "symbol": "ST8SIA5-DT",
+        "cell_niche": "cardiac muscle myoblast",
+        "izbz_mean": 0.0113,
+        "ctrl_lv_mean": 0.1091,
+        "izbz_vs_ctrl_ratio": 0.11
+      }
+    ],
+    "crispri_linc01405_genes_tested_n": 39296,
+    "crispri_linc01405_knockdown_lfc": -31.44,
+    "crispri_linc01405_knockdown_padj": 0.000379,
+    "crispri_linc01405_top_go_terms": [
+      {
+        "term": "cytoplasmic translation",
+        "go_id": "GO:0002181",
+        "p_val": 7.58115248241564e-16
+      },
+      {
+        "term": "translation",
+        "go_id": "GO:0006412",
+        "p_val": 2.59154869828237e-11
+      },
+      {
+        "term": "peptide biosynthetic process",
+        "go_id": "GO:0043043",
+        "p_val": 5.08677029353014e-11
+      },
+      {
+        "term": "structural constituent of ribosome",
+        "go_id": "GO:0003735",
+        "p_val": 6.26962361363083e-10
+      },
+      {
+        "term": "structural molecule activity",
+        "go_id": "GO:0005198",
+        "p_val": 8.55311386597488e-06
+      },
+      {
+        "term": "rRNA binding",
+        "go_id": "GO:0019843",
+        "p_val": 0.000227266704427897
+      }
+    ],
+    "pairwise_cross_species_tevar": [
+      {
+        "sp1": "human",
+        "sp2": "chimp",
+        "n_tevar_events": 1016
+      },
+      {
+        "sp1": "human",
+        "sp2": "gorilla_cm",
+        "n_tevar_events": 778
+      },
+      {
+        "sp1": "human",
+        "sp2": "macaque",
+        "n_tevar_events": 969
+      },
+      {
+        "sp1": "human",
+        "sp2": "mouse_lv",
+        "n_tevar_events": 417
+      },
+      {
+        "sp1": "human",
+        "sp2": "rat_lv",
+        "n_tevar_events": 305
+      },
+      {
+        "sp1": "chimp",
+        "sp2": "human",
+        "n_tevar_events": 512
+      },
+      {
+        "sp1": "chimp",
+        "sp2": "macaque",
+        "n_tevar_events": 397
+      },
+      {
+        "sp1": "chimp",
+        "sp2": "mouse_lv",
+        "n_tevar_events": 197
+      },
+      {
+        "sp1": "chimp",
+        "sp2": "rat_lv",
+        "n_tevar_events": 158
+      },
+      {
+        "sp1": "macaque",
+        "sp2": "human",
+        "n_tevar_events": 731
+      },
+      {
+        "sp1": "macaque",
+        "sp2": "chimp",
+        "n_tevar_events": 578
+      },
+      {
+        "sp1": "macaque",
+        "sp2": "mouse_lv",
+        "n_tevar_events": 322
+      },
+      {
+        "sp1": "macaque",
+        "sp2": "rat_lv",
+        "n_tevar_events": 224
+      }
+    ]
+  },
+  "pillar2_rppa_nfkb_hippo_foxo3a_caveolin1": [
+    {
+      "predictor": "HOXA11-AS",
+      "rppa_target": "NFKBP65_pS536",
+      "mechanism": "Protective HOXA11-AS Suppresses Master Inflammaging Switch NF-kB p65_pS536",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": -0.2769,
+      "p_gi_liver": 8.624067103370477e-24,
+      "n_pan_human": 7303,
+      "rho_pan_human": -0.0811,
+      "p_pan_human": 3.9121345268975955e-12
+    },
+    {
+      "predictor": "DLEU1",
+      "rppa_target": "NFKBP65_pS536",
+      "mechanism": "Protective DLEU1 Suppresses Master Inflammaging Switch NF-kB p65_pS536",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": -0.2357,
+      "p_gi_liver": 1.6959861608360844e-17,
+      "n_pan_human": 7303,
+      "rho_pan_human": -0.0661,
+      "p_pan_human": 1.5453578416957876e-08
+    },
+    {
+      "predictor": "CASC2",
+      "rppa_target": "NFKBP65_pS536",
+      "mechanism": "Protective CASC2 Suppresses Master Inflammaging Switch NF-kB p65_pS536",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": -0.1708,
+      "p_gi_liver": 9.076225973825125e-10,
+      "n_pan_human": 7303,
+      "rho_pan_human": -0.1737,
+      "p_pan_human": 1.4238692414768682e-50
+    },
+    {
+      "predictor": "Dual-Axis ABI",
+      "rppa_target": "NFKBP65_pS536",
+      "mechanism": "Dual-Axis ABI Drives Active Phosphorylated NF-kB p65_pS536 Inflammaging",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": 0.1907,
+      "p_gi_liver": 7.264198960152305e-12,
+      "n_pan_human": 7303,
+      "rho_pan_human": 0.1197,
+      "p_pan_human": 1.0571329243725533e-24
+    },
+    {
+      "predictor": "FAM20C",
+      "rppa_target": "YAP",
+      "mechanism": "Secreted Kinase FAM20C Drives Hippo Mechanotransducer YAP Protein Accumulation",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": 0.2971,
+      "p_gi_liver": 2.6901097460740927e-27,
+      "n_pan_human": 7303,
+      "rho_pan_human": 0.1372,
+      "p_pan_human": 5.00521866902679e-32
+    },
+    {
+      "predictor": "STK4",
+      "rppa_target": "YAP",
+      "mechanism": "Hippo Kinase STK4 (MST1) Restrains Total Mechanotransducer YAP Protein",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": -0.1087,
+      "p_gi_liver": 0.00010439402764174662,
+      "n_pan_human": 7303,
+      "rho_pan_human": -0.1347,
+      "p_pan_human": 6.499222996041572e-31
+    },
+    {
+      "predictor": "FAM20C",
+      "rppa_target": "FOXO3A_Stoich_pS318S321_over_Total",
+      "mechanism": "FAM20C Drives Inhibitory Nuclear-Export FOXO3A_pS318/S321 perp FOXO3A Stoichiometry",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": 0.2117,
+      "p_gi_liver": 2.451418883612713e-14,
+      "n_pan_human": 7303,
+      "rho_pan_human": 0.1388,
+      "p_pan_human": 9.975025327934126e-33
+    },
+    {
+      "predictor": "DLEU1",
+      "rppa_target": "FOXO3A_Stoich_pS318S321_over_Total",
+      "mechanism": "Protective DLEU1 Blocks Inhibitory FOXO3A_pS318/S321 perp FOXO3A to Retain Nuclear FOXO3a",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": -0.1754,
+      "p_gi_liver": 3.137940969718551e-10,
+      "n_pan_human": 7303,
+      "rho_pan_human": -0.0843,
+      "p_pan_human": 5.512897476921396e-13
+    },
+    {
+      "predictor": "HOXA11-AS",
+      "rppa_target": "CAVEOLIN1",
+      "mechanism": "Protective HOXA11-AS Co-Tracks Caveolar Endocytic Microdomain Protein Caveolin-1",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": 0.1039,
+      "p_gi_liver": 0.0002088333755812764,
+      "n_pan_human": 7303,
+      "rho_pan_human": 0.2129,
+      "p_pan_human": 1.2534497776846785e-75
+    },
+    {
+      "predictor": "STK4",
+      "rppa_target": "CAVEOLIN1",
+      "mechanism": "Hippo Kinase STK4 Co-Tracks Caveolin-1 Lipid-Raft / Endocytic Receptor Scaffold",
+      "n_gi_liver": 1270,
+      "rho_gi_liver": 0.2613,
+      "p_gi_liver": 2.894564002495939e-21,
+      "n_pan_human": 7303,
+      "rho_pan_human": 0.0774,
+      "p_pan_human": 3.52019322826338e-11
+    }
+  ],
+  "pillar3_dual_organ_mito_ketone_mitokines": [
+    {
+      "cohort": "GSE141910_MAGNet_Heart (n=356)",
+      "n": 356,
+      "target_gene": "PINK1",
+      "primary_index": "Dual-Axis ABI",
+      "rho_primary": -0.2928,
+      "p_primary": 1.822865088826843e-08,
+      "rho_secondary": -0.0439,
+      "p_secondary": 0.4088253367900426,
+      "mechanism": "Myocardial PINK1 Mitophagy Kinase Collapse in Human Heart Failure"
+    },
+    {
+      "cohort": "GSE141910_MAGNet_Heart (n=356)",
+      "n": 356,
+      "target_gene": "PPARGC1A",
+      "primary_index": "13-SEP-Only Balance",
+      "rho_primary": -0.2693,
+      "p_primary": 2.48775526890768e-07,
+      "rho_secondary": -0.2309,
+      "p_secondary": 1.0808730541841705e-05,
+      "mechanism": "Myocardial PGC-1alpha (PPARGC1A) Master Mitochondrial Biogenesis Coactivator Loss"
+    },
+    {
+      "cohort": "GSE141910_MAGNet_Heart (n=356)",
+      "n": 356,
+      "target_gene": "BDH1",
+      "primary_index": "Dual-Axis ABI",
+      "rho_primary": -0.2531,
+      "p_primary": 1.3120001848556866e-06,
+      "rho_secondary": -0.0476,
+      "p_secondary": 0.3701982762512809,
+      "mechanism": "Myocardial beta-Hydroxybutyrate Dehydrogenase BDH1 (SGLT2i Ketone Fuel Shuttle) Depletion"
+    },
+    {
+      "cohort": "GSE141910_MAGNet_Heart (n=356)",
+      "n": 356,
+      "target_gene": "GDF15",
+      "primary_index": "13-SEP-Only Balance",
+      "rho_primary": 0.2104,
+      "p_primary": 6.297547877891525e-05,
+      "rho_secondary": 0.0895,
+      "p_secondary": 0.0917490723666683,
+      "mechanism": "Myocardial Senescence Mitokine GDF15 Induction Across 356 Human Hearts"
+    },
+    {
+      "cohort": "GSE135251_MASLD_Liver (n=216)",
+      "n": 216,
+      "target_gene": "LGALS3",
+      "primary_index": "13-SEP-Only Balance",
+      "rho_primary": 0.4113,
+      "p_primary": 3.17064463598515e-10,
+      "rho_secondary": 0.3744,
+      "p_secondary": 1.3603655914856822e-08,
+      "mechanism": "Hepatic Galectin-3 (LGALS3; Phase-III MASH Fibrosis Target) Surge Across 216 Liver Biopsies"
+    },
+    {
+      "cohort": "GSE135251_MASLD_Liver (n=216)",
+      "n": 216,
+      "target_gene": "PPARGC1A",
+      "primary_index": "13-SEP-Only Balance",
+      "rho_primary": -0.283,
+      "p_primary": 2.4251597758527215e-05,
+      "rho_secondary": -0.1523,
+      "p_secondary": 0.025217154217555982,
+      "mechanism": "Hepatic PGC-1alpha (PPARGC1A) Mitochondrial Biogenesis Collapse Across MASLD/MASH Spectrum"
+    },
+    {
+      "cohort": "GSE135251_MASLD_Liver (n=216)",
+      "n": 216,
+      "target_gene": "GDF15",
+      "primary_index": "13-SEP-Only Balance",
+      "rho_primary": 0.2429,
+      "p_primary": 0.0003149545301083445,
+      "rho_secondary": 0.0265,
+      "p_secondary": 0.6983826265106352,
+      "mechanism": "Hepatic Stress Mitokine GDF15 Elevation Across Histological MASLD/MASH Progression"
+    }
+  ],
+  "pillar3_prospective_ibd_outcomes": {
+    "RISK_CD_Endoscopic_Deep_Ulcer": {
+      "n": 218,
+      "n_cases": 76,
+      "n_controls": 142,
+      "n_gold_seps": 15,
+      "oof_roc_auc": 0.6964,
+      "ci95": [
+        0.6206,
+        0.7722
+      ],
+      "cohens_d": 0.6923,
+      "p_val": 3.7852432291280366e-07,
+      "univariate_abi_auc": 0.6153,
+      "univariate_abi_p": 0.004629570139829603
+    },
+    "PROTECT_UC_IV_Corticosteroid_Rescue_Escalation": {
+      "n": 206,
+      "n_cs_iv": 72,
+      "n_oral_or_5asa": 134,
+      "oof_roc_auc": 0.8383,
+      "ci95": [
+        0.7762,
+        0.9004
+      ],
+      "cohens_d": 1.4158,
+      "p_val": 1.3812143763242137e-26,
+      "univariate_abi_auc": 0.6497,
+      "univariate_abi_p": 0.0002761606932556987
+    },
+    "PROTECT_UC_Prospective_Week4_Calprotectin_ge250": {
+      "n": 150,
+      "n_high_calprotectin": 111,
+      "n_normalized": 39,
+      "oof_roc_auc": 0.593,
+      "ci95": [
+        0.4927,
+        0.6933
+      ],
+      "cohens_d": 0.4194,
+      "p_val": 0.06921904723362551
+    },
+    "PROTECT_UC_Prospective_Week4_Overall_NonRemission": {
+      "n": 206,
+      "n_non_remission": 101,
+      "n_remission": 105,
+      "oof_roc_auc": 0.6,
+      "ci95": [
+        0.5228,
+        0.6772
+      ],
+      "cohens_d": 0.3631,
+      "p_val": 0.011132703778376407
+    }
+  },
+  "turnkey_all_32_order_ready_items": [
+    {
+      "Item_ID": "ORD-PEP-01",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "PPP1R14B-AS1",
+      "Exact_Sequence_or_Construct_Spec": "H-AGATRLEQSSNPLLLGKLPGSR-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "2265.60 Da (22 aa; Cys=0)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 441.4 uL Sterile Low-Bind PBS pH 7.2 (DMSO-free aqueous) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Cols 02-03 (Wells B02-G03); Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-02",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "CCDC144NL-AS1",
+      "Exact_Sequence_or_Construct_Spec": "H-SHLEKLPHSTEACILQLSFM-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "2284.67 Da (20 aa; Cys=1)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 437.7 uL 20 mM Na-Acetate pH 5.5 + 0.5 mM TCEP (N2-purged) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Cols 04-05 (Wells B04-G05); Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-03",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "DLEU1",
+      "Exact_Sequence_or_Construct_Spec": "Ac-SHSFPFCFQTPQLGTFICAVFILDHTGDYKSS-NH2 (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "3636.11 Da (32 aa; Cys=2)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 275.0 uL 20 mM Na-Acetate pH 5.5 + 0.5 mM TCEP (N2-purged) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Cols 06-07 (Wells B06-G07); Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-04",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "CASC2",
+      "Exact_Sequence_or_Construct_Spec": "H-HTTPQIYTQLKGKLRKFFKEPYSE-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "2940.39 Da (24 aa; Cys=0)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 340.1 uL Sterile Low-Bind PBS pH 7.2 (DMSO-free aqueous) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Cols 08-09 (Wells B08-G09); Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-05",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "ZBTB11-AS1",
+      "Exact_Sequence_or_Construct_Spec": "H-LDEVPASLRLQHHLQLREGLAVPLPPLVIQSPAAHHVAGGSFSDFTLDIALGARRIRLALVRQVTQDGPVAFLA-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "7938.22 Da (74 aa; Cys=0)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 126.0 uL Sterile Low-Bind PBS pH 7.2 (DMSO-free aqueous) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Cols 10-11 (Wells B10-G11); Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-06",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "TRAF3IP2-AS1",
+      "Exact_Sequence_or_Construct_Spec": "H-SHLPRRPPFHIQQRRRGQPLRRFFTRNYFNRDEVSLYCPSWSRTPGLKRSSCLSLPKC-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "7031.13 Da (58 aa; Cys=3)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 142.2 uL 20 mM Na-Acetate pH 5.5 + 0.5 mM TCEP (N2-purged) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Plate-1B Cols 02-03; Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-07",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "HOTAIRM1",
+      "Exact_Sequence_or_Construct_Spec": "H-PCSALSLGPETSHSPHTPPPQLRFSGGRGEGR-OH (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "3313.65 Da (32 aa; Cys=1)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 301.8 uL 20 mM Na-Acetate pH 5.5 + 0.5 mM TCEP (N2-purged) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Plate-1B Cols 04-05; Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-PEP-08",
+      "Reagent_Category": "1_Synthetic_Mature_Peptide_Ligand",
+      "Target_Symbol": "HOXA11-AS",
+      "Exact_Sequence_or_Construct_Spec": "Ac-SFSSVQRAVRAQLSSPPPTRSSPGG-NH2 (>=95% RP-HPLC, Acetate salt)",
+      "Molecular_Weight_or_Size": "2597.87 Da (25 aa; Cys=0)",
+      "Vendor_Purity_and_Salt_Grade": ">=95% RP-HPLC, <=1% TFA (Acetate-exchanged, Endotoxin <0.05 EU/ug)",
+      "Master_Stock_Reconstitution_Recipe": "Dissolve 1.00 mg net peptide in 384.9 uL Sterile Low-Bind PBS pH 7.2 (DMSO-free aqueous) -> exact 1.00 mM stock (-80 C single-use 20 uL aliquots)",
+      "Plate_and_96Well_Coordinates": "Plate-1 (Cellular '5+1' Trans-Rescue & 8-pt EC50): Plate-1B Cols 06-07; Col 01=Vehicle, Col 12=Scramble/Positive Ctrl",
+      "Linked_SOP_and_Pass_Criterion": "SOP-05/08/12/16: 4-param Hill EC50 <=500 nM (human iPSC-CM/HepaRG), RBC hemolysis <1% @ 30 uM"
+    },
+    {
+      "Item_ID": "ORD-AQUA-01",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "PPP1R14B-AS1",
+      "Exact_Sequence_or_Construct_Spec": "LEQSSNPLLLGK (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 653.8765 (z=+2; C-term 13C6,15N2-Lys (+8.0142 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-02",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "CCDC144NL-AS1",
+      "Exact_Sequence_or_Construct_Spec": "LPHSTEACILQLSFM (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 878.9449 (z=+2; Penultimate 13C9,15N-Phe (+10.0272 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-03",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "DLEU1",
+      "Exact_Sequence_or_Construct_Spec": "ICAVFILDHTGDYK (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 830.4182 (z=+2; C-term 13C6,15N2-Lys (+8.0142 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-04",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "CASC2",
+      "Exact_Sequence_or_Construct_Spec": "HTTPQIYTQLK (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 669.3688 (z=+2; C-term 13C6,15N2-Lys (+8.0142 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-05",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "ZBTB11-AS1",
+      "Exact_Sequence_or_Construct_Spec": "LDEVPASLR (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 505.2812 (z=+2; C-term 13C6,15N4-Arg (+10.0083 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-06",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "TRAF3IP2-AS1",
+      "Exact_Sequence_or_Construct_Spec": "RPPFHIQQR (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 594.8348 (z=+2; C-term 13C6,15N4-Arg (+10.0083 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-07",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "HOTAIRM1",
+      "Exact_Sequence_or_Construct_Spec": "PCSALSLGPETSHSPHTPPPQLR (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 1238.6175 (z=+2; C-term 13C6,15N4-Arg (+10.0083 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-AQUA-08",
+      "Reagent_Category": "2_Heavy_13C15N_AQUA_PRM_Standard",
+      "Target_Symbol": "HOXA11-AS",
+      "Exact_Sequence_or_Construct_Spec": "SFSSVQR (C[+57.0215] carbamidomethylated; C-term 13C/15N isotope >99% atom%)",
+      "Molecular_Weight_or_Size": "Precursor m/z 410.713 (z=+2; C-term 13C6,15N4-Arg (+10.0083 Da))",
+      "Vendor_Purity_and_Salt_Grade": "Quantitative Amino-Acid Analysis (AAA)-certified +/-5% molarity (1.0 nmol/vial, >=98% purity)",
+      "Master_Stock_Reconstitution_Recipe": "Reconstitute 1.0 nmol vial in 200.0 uL 5% ACN / 0.1% FA -> 5.0 uM master; dilute 1:200 to 25.0 fmol/uL working 8-plex spike mix",
+      "Plate_and_96Well_Coordinates": "Plate-3 (96-Well LoBind Autosampler): Wells A01-A07 = 7-pt Calibration (0.1-500 fmol/mL); B01-G10 = 60 Blinded Plasma (25 fmol spike); H01-H08 = Pooled QC & Blanks",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/22/23: Linearity R^2 >=0.992, Skyline dotp >=0.90, LLOQ S/N >=10, CV <=15%, mass error <5 ppm"
+    },
+    {
+      "Item_ID": "ORD-VEC-17",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "PPP1R14B-AS1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart (ATG->ATT) + Kozak-sORF-WT vs DeltaSP-3xFLAG-HiBiT",
+      "Molecular_Weight_or_Size": "5.82 kb plasmid quartet",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): ACVR1B-ECD-His6 (50 nM) Row A (A01-A12 + B01-B04: 16-pt 1:1 dilution 16 uM -> 0.49 nM)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-18",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "CCDC144NL-AS1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart + S9A FAM20C Phospho-Null Mutant (S-x-E -> A-x-A)",
+      "Molecular_Weight_or_Size": "5.79 kb plasmid quintet",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): FAM20C-Luminal-His6 (50 nM) Row C (C01-C12 + D01-D04: 16-pt 1:1 dilution 16 uM -> 0.49 nM)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-19",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "DLEU1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart + FITC-GGG-DLEU1-32aa Endocytosis Probe",
+      "Molecular_Weight_or_Size": "5.88 kb quartet + FITC",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): Live iPSC-CM 4 C vs 37 C +/- Pitstop-2/Dynasore Row E (E01-E12) & ULK1/LKB1 Gating",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-20",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "CASC2",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart + Kozak-sORF-WT vs DeltaSP-3xFLAG-HiBiT",
+      "Molecular_Weight_or_Size": "5.81 kb plasmid quartet",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): EAT-Adipocyte -> iPSC-CM Transwell Paracrine Co-Culture & 4EBP1_pT37/46 Assay",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-21",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "ZBTB11-AS1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart + MAPK D-Motif R/K->A Docking-Null Construct",
+      "Molecular_Weight_or_Size": "5.94 kb plasmid quintet",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): TGFBR1-ECD-His6 (50 nM) Row F (F01-F12 + G01-G04: 16-pt 1:1 dilution +/- 0.5 ng/mL TGF-b1)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-22",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "TRAF3IP2-AS1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart (Human) + Mouse Traf3ip2os1 Ortholog Bridge",
+      "Molecular_Weight_or_Size": "5.91 kb dual-species set",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): Pericyte -> Enteroid Tight-Junction Claudin-7 / TEER Barrier Rescue Plate",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-23",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "HOTAIRM1",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart (Human) + Mouse Hotairm1 Ortholog Bridge",
+      "Molecular_Weight_or_Size": "5.83 kb dual-species set",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): ACVR1B/TGFBR1-ECD-His6 (50 nM) Row H (16-pt MST Kd +/- 0.5 ng/mL Activin A)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-VEC-24",
+      "Reagent_Category": "3_DualTier_5Plus1_Plasmid_and_MST_Plate",
+      "Target_Symbol": "HOXA11-AS",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1(+)-FL-WT vs FL-DeltaStart (Human) + Mouse Hoxa11os Conserved Backup Switch",
+      "Molecular_Weight_or_Size": "5.84 kb dual-species set",
+      "Vendor_Purity_and_Salt_Grade": "100% Sanger/Nanopore sequence-verified, EndoFree MaxiPrep (<0.1 EU/ug DNA, A260/280 1.85-1.95)",
+      "Master_Stock_Reconstitution_Recipe": "1.00 ug/uL in sterile 10 mM Tris-EDTA pH 8.0; transfect 0.80 ug/well (24-well) or 0.15 ug/well (96-well) via Lipofectamine Stem",
+      "Plate_and_96Well_Coordinates": "Plate-2 (Monolith NT.115 MST & Receptor/Gating Assay): Adult Mouse Primary AMCM 7-pt EC50 Go/No-Go Gate Plate (Wells A01-G08, n=6/dose)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-01..04 & SOP-07..12: FL-DeltaStart RNA 0.85x-1.15x WT, secreted HiBiT <LLOQ (>98% loss), MST S/N >=12"
+    },
+    {
+      "Item_ID": "ORD-AAV-25",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "Hotairm1",
+      "Exact_Sequence_or_Construct_Spec": "AAV8-TBG-Hotairm1-WT vs AAV8-TBG-Hotairm1-DeltaStart & AAV8-U6-shHotairm1",
+      "Molecular_Weight_or_Size": "AAV8 serotype (>=1.0 x 10^13 vg/mL)",
+      "Vendor_Purity_and_Salt_Grade": "Iodixanol-gradient ultracentrifuged, Endotoxin <1 EU/mL, empty-capsid <10%",
+      "Master_Stock_Reconstitution_Recipe": "Dilute in sterile PBS + 0.001% Pluronic F-68 to 1.5 x 10^11 vg / 150 uL tail-vein bolus",
+      "Plate_and_96Well_Coordinates": "Cohort-A (CDAHFD NASH -> Heart, n=10/arm: 5M+5F block-randomized)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-14: Hepatic qPCR >=10x over heart (<2% cardiac vg); Vevo 3100 LVEF/E/e' & NR4A3"
+    },
+    {
+      "Item_ID": "ORD-AAV-26",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "Traf3ip2os1",
+      "Exact_Sequence_or_Construct_Spec": "AAV9-cTnT-Traf3ip2os1-WT vs AAV9-cTnT-Traf3ip2os1-DeltaStart & AAV9-shTraf3ip2os1",
+      "Molecular_Weight_or_Size": "AAV9 serotype (>=2.0 x 10^13 vg/mL)",
+      "Vendor_Purity_and_Salt_Grade": "Iodixanol-purified in vivo grade, silver-stain VP1:VP2:VP3 = 1:1:10",
+      "Master_Stock_Reconstitution_Recipe": "Dilute in sterile PBS + 0.001% Pluronic F-68 to 2.0 x 10^11 vg / 150 uL 14 d pre-TAC",
+      "Plate_and_96Well_Coordinates": "Cohort-B (27G TAC Heart -> Liver/Ileum, n=10/arm: 5M+5F)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-13/15: Day-3 Doppler jet >=3.5 m/s; CM transduction >=75%; hepatic SCD1 & ileal CLDN7"
+    },
+    {
+      "Item_ID": "ORD-PMP-27",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "DLEU1 / HOXA11-AS",
+      "Exact_Sequence_or_Construct_Spec": "Alzet Model 2004 Mini-Osmotic Pump (0.25 uL/h x 28 days, 200 uL reservoir)",
+      "Molecular_Weight_or_Size": "200 uL zero-order pump (1.5 mg/kg/day)",
+      "Vendor_Purity_and_Salt_Grade": "Sterile pyrogen-free medical-grade osmotic capsule (DURECT / Alzet 2004)",
+      "Master_Stock_Reconstitution_Recipe": "Load 200 uL of 6.25 mg/mL Ac-DLEU1-32aa-NH2 (or HOXA11-AS-25aa) in pH 5.5 Acetate/TCEP/5% Mannitol; prime 40 h @ 37 C",
+      "Plate_and_96Well_Coordinates": "Cohort-C (Combined TAC + CDAHFD Dual-Organ Rescue, n=10/arm)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-16/17: Steady-state plasma C_ss >=20 nM; Day-28 hemolysis <1% & anti-SEP IgG ADA negative"
+    },
+    {
+      "Item_ID": "ORD-INH-28",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "ACVR1B / TGFBR1",
+      "Exact_Sequence_or_Construct_Spec": "SB-431542 Selective ALK4/ALK5/ALK7 Kinase Inhibitor + Recombinant ECD-His6 Proteins",
+      "Molecular_Weight_or_Size": "384.39 Da small molecule + His6-ECD",
+      "Vendor_Purity_and_Salt_Grade": ">=99% HPLC small molecule; >=95% SDS-PAGE HEK293-expressed human ECD",
+      "Master_Stock_Reconstitution_Recipe": "10.0 mM SB-431542 stock in sterile DMSO (final 10 uM, 0.1% DMSO); 50 nM His6-ECD in PBST",
+      "Plate_and_96Well_Coordinates": "Plate-2 Wells G05-H12 (Receptor Epistasis & Phos-tag Blockade)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-08/11: >85% blockade of SMAD2/3_pS465/467 & NR4A3/PAI-1 induction"
+    },
+    {
+      "Item_ID": "ORD-INH-29",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "FAM20C",
+      "Exact_Sequence_or_Construct_Spec": "pcDNA3.1-FAM20C-WT vs Catalytically Inactive Kinase-Dead FAM20C-D478A + Phos-tag Acrylamide",
+      "Molecular_Weight_or_Size": "50 uM Phos-tag + MnCl2 SDS-PAGE",
+      "Vendor_Purity_and_Salt_Grade": "Molecular-biology grade Phos-tag AAL-107 + sequence-verified D478A",
+      "Master_Stock_Reconstitution_Recipe": "50 uM Phos-tag + 100 uM MnCl2 in 12% Tris-Glycine gel; EDTA wash prior to PVDF transfer",
+      "Plate_and_96Well_Coordinates": "Module-2 Luminal S-x-E Phosphorylation Verification Gel",
+      "Linked_SOP_and_Pass_Criterion": "SOP-11: Complete loss (>85%) of phospho-mobility shift in D478A or CCDC144NL-AS1 S9A"
+    },
+    {
+      "Item_ID": "ORD-INH-30",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "STK11 / ULK1",
+      "Exact_Sequence_or_Construct_Spec": "Human STK11 Silencer Select siRNA Duplex + STO-609 (CaMKK2i) + SBI-0206965 (ULK1i)",
+      "Molecular_Weight_or_Size": "siRNA (25 nM) + 10 uM / 5 uM inhibitors",
+      "Vendor_Purity_and_Salt_Grade": "HPLC-purified chemically stabilized siRNA + >=98% kinase inhibitors",
+      "Master_Stock_Reconstitution_Recipe": "20 uM RNase-free siRNA stock (Lipofectamine RNAiMAX, 48 h); 10 mM inhibitor stocks in DMSO",
+      "Plate_and_96Well_Coordinates": "Plate-2 Epistatic Gating Matrix (Mirrors Human RPPA P_int=1.35e-12)",
+      "Linked_SOP_and_Pass_Criterion": "SOP-10: STK11 protein knockdown >=80%; unambiguous LKB1 vs CaMKK2 -> ULK1-AMPK call"
+    },
+    {
+      "Item_ID": "ORD-END-31",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "CAVEOLIN1 / Clathrin",
+      "Exact_Sequence_or_Construct_Spec": "Pitstop-2 (20 uM) + Dynasore (40 uM) + Filipin-III (5 ug/mL Caveolae Blocker) + Alexa555-Tf",
+      "Molecular_Weight_or_Size": "3-Pathway Endocytosis Dissection Kit",
+      "Vendor_Purity_and_Salt_Grade": ">=98% HPLC inhibitors + fluorescent Transferrin / Cholera-Toxin-B",
+      "Master_Stock_Reconstitution_Recipe": "15 min pre-treatment -> 30 min FITC-SEP pulse (4 C vs 37 C) -> pH 2.8 acid strip",
+      "Plate_and_96Well_Coordinates": "8-Well ibidi u-Slide 63x Airyscan Confocal Live-Cell Imaging",
+      "Linked_SOP_and_Pass_Criterion": "SOP-09: >85% positive-control uptake block; distinguishes Caveolin-1 raft vs clathrin route"
+    },
+    {
+      "Item_ID": "ORD-QC-32",
+      "Reagent_Category": "4_InVivo_AAV_OsmoticPump_Epistasis_and_PRM_Kit",
+      "Target_Symbol": "iRT / 30kDa-MWCO",
+      "Exact_Sequence_or_Construct_Spec": "Biognosys 11-Peptide iRT Retention-Time Kit + Amicon Ultra-0.5 mL 30-kDa MWCO Filters",
+      "Molecular_Weight_or_Size": "11-peptide iRT + 30-kDa cellulose",
+      "Vendor_Purity_and_Salt_Grade": "LC-MS grade low-protein-binding regenerated cellulose + iRT standard",
+      "Master_Stock_Reconstitution_Recipe": "Pre-rinse filter with 20% ACN/0.1% FA; spike 25 fmol Heavy AQUA into 200 uL plasma BEFORE spin",
+      "Plate_and_96Well_Coordinates": "Plate-3 Skyline Scheduled PRM-MS Sample Prep & iRT Calibration",
+      "Linked_SOP_and_Pass_Criterion": "SOP-20/21/22: Albumin removal >99.5%, heavy AQUA recovery >=65% (CV <12%), iRT R^2 >=0.995"
+    }
+  ]
+}

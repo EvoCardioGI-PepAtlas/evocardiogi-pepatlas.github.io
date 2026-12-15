@@ -1,0 +1,60 @@
+cff-version: 2.0.0
+title: "EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis"
+message: "If you use EvoCardioGI-PepAtlas datasets, micropeptide constructs, or the in-browser secretome/kinome predictor in your research, please cite this resource as below."
+type: dataset
+version: "2.0.0"
+date-released: "2026-12-12"
+authors:
+  - family-names: "Yu"
+    given-names: "Z."
+    email: "yzyyu66@gmail.com"
+    affiliation: "EvoCardioGI-PepAtlas Research Team"
+abstract: >-
+  EvoCardioGI-PepAtlas integrates 28,540 human and non-human primate translated
+  non-canonical small open reading frames (sORFs), four-gate biophysical secretome
+  triage (1,554 soluble secreted micropeptides; 362 independent non-coding Track-A
+  SEPs; 111 Gold organ-enriched endocrine leads across 49 Cardio-SEPs and 62
+  Entero/Hepato-SEPs), covariate-residualized paired-donor cross-organ modeling
+  across 5,612 transcriptomes from 919 GTEx v8 donors, 1,559,010 human cardiac
+  single cells/nuclei, 14,976 spatial Visium spots, multi-cohort clinical ROC
+  diagnostics (n = 1,262), and 15,991 AlphaFold Kinome cross-organ signaling
+  mediation triads.
+keywords:
+  - "non-canonical micropeptide"
+  - "small open reading frame"
+  - "sORF"
+  - "ribosome profiling"
+  - "heart-gut-liver axis"
+  - "primate evolution"
+  - "AlphaFold Kinome"
+  - "FAM20C"
+  - "inter-organ crosstalk"
+license: "CC-BY-4.0"
+references:
+  - type: article
+    title: "Evolution of translational control and the emergence of genes and open reading frames in human and non-human primate hearts"
+    authors:
+      - family-names: "Ruiz-Orera"
+        given-names: "Jorge"
+    journal: "Nature Cardiovascular Research"
+    year: 2024
+    volume: 3
+    start: 1217
+    end: 1235
+    doi: "10.1038/s44161-024-00544-7"
+  - type: article
+    title: "Proteogenomic discovery and functional landscape of human non-canonical microproteins (Peptideins)"
+    authors:
+      - name: "TransCODE Consortium"
+    journal: "Nature"
+    year: 2026
+    doi: "10.1038/s41586-026-10459-x"
+  - type: article
+    title: "Blocking nuclear receptor NR4A3 unlocks the senescence barrier to promote direct cardiac reprogramming"
+    authors:
+      - family-names: "Yu"
+        given-names: "Z."
+    journal: "Science Advances"
+    year: 2025
+    volume: 11
+    doi: "10.1126/sciadv.adz4847"

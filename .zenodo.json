@@ -1,0 +1,42 @@
+{
+  "title": "EvoCardioGI-PepAtlas (v1.1.0): Evolutionarily Stratified Bidirectional Non-Canonical Secreted Micropeptide Atlas Across the Human Heart-Digestive-Liver Axis",
+  "version": "2.0.0",
+  "upload_type": "dataset",
+  "publication_date": "2026-12-12",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "Interactive zero-backend web portal, multi-omics JSON API, 450-DPI figures, four-construct Kozak-WT/Delta-ATG/Delta-SP-3xFlag-HiBiT plasmid blueprints, multi-cohort clinical ROC diagnostics, and AlphaFold Kinome cross-organ signaling mediation atlas decoding bidirectional non-canonical secreted micropeptides across 14 human cardiovascular and digestive/hepatic organs.",
+  "creators": [
+    {
+      "name": "Yu, Z.",
+      "affiliation": "EvoCardioGI-PepAtlas Research Team"
+    }
+  ],
+  "keywords": [
+    "non-canonical micropeptide",
+    "sORF",
+    "Ribo-seq",
+    "heart-gut-liver axis",
+    "primate evolution",
+    "AlphaFold Kinome",
+    "FAM20C",
+    "cardiovascular-digestive crosstalk"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1038/s44161-024-00544-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1038/s41586-026-10459-x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1126/sciadv.adz4847",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
