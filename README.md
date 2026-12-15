@@ -1,9 +1,9 @@
-# EvoCardioGI-PepAtlas (v2.0.0)
+# EvoCardioGI-PepAtlas (v2.0.1)
 
 **An Evolutionarily Stratified Multi-Omics Atlas and Zero-Backend Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human & Primate Heart–Digestive–Liver Axis**
 
 [![Live Portal](https://img.shields.io/badge/Live_Web_Portal-GitHub_Pages-16a34a?style=flat-square&logo=github)](https://evocardiogi-pepatlas.github.io/)
-[![Version](https://img.shields.io/badge/Release-v2.0.0-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases/tag/v2.0.0)
+[![Version](https://img.shields.io/badge/Release-v2.0.1-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases/tag/v2.0.1)
 [![Architecture](https://img.shields.io/badge/Web_Server-Zero--Backend_Static_SPA-059669?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_CI%2FCD-2563eb?style=flat-square&logo=githubactions&logoColor=white)](https://evocardiogi-pepatlas.github.io/)
 [![sORFs Screened](https://img.shields.io/badge/Translated_sORFs-28%2C540-334155?style=flat-square)](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)
@@ -111,7 +111,7 @@ GitHub automatically parses [`CITATION.cff`](./CITATION.cff) to provide one-clic
   author       = {Yu, Z.},
   title        = {{EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis}},
   year         = {2026},
-  version      = {2.0.0},
+  version      = {2.0.1},
   publisher    = {Zenodo},
   url          = {https://evocardiogi-pepatlas.github.io/}
 }

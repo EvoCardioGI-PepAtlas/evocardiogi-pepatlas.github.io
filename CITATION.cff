@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis"
 message: "If you use EvoCardioGI-PepAtlas datasets, micropeptide constructs, or the in-browser secretome/kinome predictor in your research, please cite this resource as below."
 type: dataset
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-15"
 url: "https://evocardiogi-pepatlas.github.io/"
 repository-code: "https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io"

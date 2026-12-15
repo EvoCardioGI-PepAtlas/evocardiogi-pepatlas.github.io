@@ -1,11 +1,11 @@
 {
-  "title": "EvoCardioGI-PepAtlas (v2.0.0): Evolutionarily Stratified Bidirectional Non-Canonical Secreted Micropeptide Atlas Across the Human Heart-Digestive-Liver Axis",
-  "version": "2.0.0",
+  "title": "EvoCardioGI-PepAtlas (v2.0.1): Evolutionarily Stratified Bidirectional Non-Canonical Secreted Micropeptide Atlas Across the Human Heart-Digestive-Liver Axis",
+  "version": "2.0.1",
   "upload_type": "dataset",
   "publication_date": "2026-12-15",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "Interactive zero-backend web portal, multi-omics JSON API, 450-DPI figures, four-construct Kozak-WT/Delta-ATG/Delta-SP-3xFlag-HiBiT plasmid blueprints, multi-cohort clinical ROC diagnostics, and AlphaFold Kinome cross-organ signaling mediation atlas decoding bidirectional non-canonical secreted micropeptides across 14 human cardiovascular and digestive/hepatic organs.",
+  "description": "Official public interactive zero-backend web portal (https://evocardiogi-pepatlas.github.io/), open multi-omics JSON API, 18 publication figures (450-DPI PNG and vector PDF), falsifiable '5+1' RNA/peptide uncoupling plasmid blueprints, multi-cohort clinical ROC diagnostics, AlphaFold Kinome cross-organ signaling mediation atlas, and TCGA RPPA phosphoproteomic benchmarks decoding bidirectional non-canonical secreted micropeptides across 14 human cardiovascular and digestive/hepatic organs.",
   "creators": [
     {
       "name": "Yu, Z.",
