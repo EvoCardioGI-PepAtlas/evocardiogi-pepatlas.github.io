@@ -2,17 +2,19 @@
 
 **An Evolutionarily Stratified Multi-Omics Atlas and Zero-Backend Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human & Primate Heart–Digestive–Liver Axis**
 
-[![Version](https://img.shields.io/badge/Release-v2.0.0-0369a1?style=flat-square)](./CITATION.cff)
-[![Architecture](https://img.shields.io/badge/Web_Server-Zero--Backend_Static_SPA-059669?style=flat-square)](./index.html)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Actions_CI%2FCD_Ready-2563eb?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/deploy-pages.yml)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-Direct_Upload_Ready-f38020?style=flat-square&logo=cloudflare&logoColor=white)](./DEPLOY_GUIDE.md)
-[![sORFs Screened](https://img.shields.io/badge/Translated_sORFs-28%2C540-334155?style=flat-square)](./data/evocardiogi_atlas_v1.json)
-[![Gold Endocrine SEPs](https://img.shields.io/badge/Gold_Endocrine_SEPs-111_(49_Cardio_%7C_62_GI%2FLiver)-dc4c18?style=flat-square)](./index.html)
+[![Live Portal](https://img.shields.io/badge/Live_Web_Portal-GitHub_Pages-16a34a?style=flat-square&logo=github)](https://evocardiogi-pepatlas.github.io/)
+[![Version](https://img.shields.io/badge/Release-v2.0.0-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases/tag/v2.0.0)
+[![Architecture](https://img.shields.io/badge/Web_Server-Zero--Backend_Static_SPA-059669?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_CI%2FCD-2563eb?style=flat-square&logo=githubactions&logoColor=white)](https://evocardiogi-pepatlas.github.io/)
+[![sORFs Screened](https://img.shields.io/badge/Translated_sORFs-28%2C540-334155?style=flat-square)](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)
+[![Gold Endocrine SEPs](https://img.shields.io/badge/Gold_Endocrine_SEPs-111_(49_Cardio_%7C_62_GI%2FLiver)-dc4c18?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
 [![AlphaFold Kinome](https://img.shields.io/badge/AlphaFold_Kinome_Triads-15%2C991_(FDR%3C0.05)-7e22ce?style=flat-square)](./assets/mod5_kinome_data.js)
 [![Code License](https://img.shields.io/badge/Code_License-MIT-0f766e?style=flat-square)](./LICENSE)
 [![Data License](https://img.shields.io/badge/Data_License-CC_BY_4.0-b45309?style=flat-square)](./LICENSE)
 [![Citation](https://img.shields.io/badge/Cite-CITATION.cff-be123c?style=flat-square)](./CITATION.cff)
 
+> **Live Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
+> **Open JSON API**: [https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)  
 > **Bilingual Interactive Portal (English / 中文双语一键切换)** · Zero server maintenance · Offline & CDN compatible · Ready for *Nucleic Acids Research* Database Issue, *bioRxiv*, and Zenodo DOI archiving.
 
 ## 1. Scientific Overview | 数据库核心概览
@@ -46,15 +48,17 @@ EvoCardioGI-PepAtlas/
 ├── index.html                        # Bilingual zero-backend Single-Page Application (offline & CDN ready)
 ├── assets/
 │   ├── atlas_data.js                 # Pre-compiled zero-CORS multi-omics micropeptide database engine
-│   └── mod5_kinome_data.js           # Multi-cohort clinical ROC & AlphaFold Kinome mediation dataset
+│   └── mod5..mod12_*_data.js         # Kinome, convergence, RPPA, causal firewall, epistasis & spatial JS bundles
 ├── data/
-│   └── evocardiogi_atlas_v1.json     # Open-access programmatic JSON API (CORS-enabled via _headers)
+│   ├── evocardiogi_atlas_v1.json     # Open-access programmatic JSON API (CORS-enabled via _headers)
+│   └── mod6..mod13_*.json            # Modular convergence, RPPA, PRM-MS, Hippo/spatial & chamber/pancreas APIs
 ├── figures/
-│   └── Fig1..Fig10_*.png             # Ten 450-DPI publication figures (Funnel, GTEx, Loops, Clinical, scRNA/Visium, Wet-Lab, ROC, Kinome)
+│   ├── Graphical_Abstract_*.png      # 450-DPI Graphical Abstract
+│   └── Fig1..Fig17_*.{png,pdf}       # Seventeen 450-DPI publication figures and vector PDFs
 ├── .github/
 │   └── workflows/
 │       └── deploy-pages.yml          # Automated asset validation + GitHub Pages CI/CD deployment workflow
-├── CITATION.cff                      # GitHub native "Cite this repository" & Zenodo citation metadata (CFF v2.0.0)
+├── CITATION.cff                      # GitHub native "Cite this repository" & Zenodo citation metadata (CFF v1.2.0)
 ├── .zenodo.json                      # Automated Zenodo DOI archive metadata descriptor
 ├── _headers                          # Cloudflare Pages / Netlify HTTP security & open JSON CORS headers
 ├── .nojekyll                         # Disables Jekyll processing on GitHub Pages
@@ -68,7 +72,7 @@ EvoCardioGI-PepAtlas/
 ### Option A: GitHub Pages with Automated GitHub Actions (Recommended for Journals)
 1. Create a new public GitHub repository named `EvoCardioGI-PepAtlas` and push all files in this directory to the `main` branch.
 2. Open **Settings → Pages** in your GitHub repository, and under **Build and deployment → Source**, select **GitHub Actions**.
-3. The bundled [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) workflow automatically validates the JSON API & figures and deploys your live site to `https://<your-username>.github.io/EvoCardioGI-PepAtlas/`.
+3. The bundled [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) workflow automatically validates the JSON API & figures and deploys the live site to [`https://evocardiogi-pepatlas.github.io/`](https://evocardiogi-pepatlas.github.io/).
    *(Branch-based deployment `Deploy from a branch -> main / root` is also supported automatically via `.nojekyll`.)*
 
 ### Option B: Cloudflare Pages Direct Upload (30-Second Global CDN)
@@ -107,8 +111,9 @@ GitHub automatically parses [`CITATION.cff`](./CITATION.cff) to provide one-clic
   author       = {Yu, Z.},
   title        = {{EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis}},
   year         = {2026},
-  version      = {1.1.0},
-  publisher    = {Zenodo}
+  version      = {2.0.0},
+  publisher    = {Zenodo},
+  url          = {https://evocardiogi-pepatlas.github.io/}
 }
 ```
 
