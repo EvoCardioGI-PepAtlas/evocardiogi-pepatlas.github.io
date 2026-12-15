@@ -8,7 +8,7 @@
 
 > **Official Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
 > **NEW in v2.2.0 (Module 14)**: [`#plasma`](https://evocardiogi-pepatlas.github.io/#plasma) — UKB-PPP 54,219-Adult Population Plasma Proteome & pQTL Atlas (13 landmark 2023–2026 cohorts, 10,000-permutation matched-background convergence, GENCODE v46 coding-firewall isolating 56 Tier-1 non-coding SEP pQTLs across 9 Gold loci, Figure 18 450-DPI PNG/PDF/SVG)  
-> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions)  
+> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions) · **`v2.2.0` Version DOI**: [`10.5281/zenodo.25233456`](https://doi.org/10.5281/zenodo.25233456)  
 > **Open JSON API & SQLite**: [`data/evocardiogi_atlas_v1.json`](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json) · [`data/mod14_ukbppp_plasma_pqtl_v2_2.json`](https://evocardiogi-pepatlas.github.io/data/mod14_ukbppp_plasma_pqtl_v2_2.json) · [`pepatlas.sqlite`](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
 
 ## 打开与部署
