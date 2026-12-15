@@ -252,6 +252,16 @@
       <img loading="lazy" src="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png" alt="Figure 18" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
     </div>
 
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-title" id="mod14NetTitle">Interactive Human Genetic Causal Network · Tier-1 Isolated Gold Track-A Loci → UKB-PPP 54k Plasma Proteins → Clinical &amp; Drug Outcomes</div>
+          <div class="card-desc" id="mod14NetDesc">Click any Gold micropeptide locus on the left to open its full dossier modal. Edge color encodes trans-pQTL direction (red β &gt; 0, blue β &lt; 0).</div>
+        </div>
+      </div>
+      <div id="mod14CausalSvgWrap" style="margin-top:10px;overflow-x:auto;"></div>
+    </div>
+
     <div class="card">
       <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
         <div>
@@ -276,6 +286,50 @@
       </div>
       <div id="mod14ProvenanceFoot" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:#64748b;line-height:1.5;"></div>
     </div>
+  </section>
+
+  <!-- WS9 (v2.3.0): MODULE 15 · ROT_EVOREGEN HUMAN ENCODE CHROMATIN LOCK × EVOCARDIOGI × UKB-PPP -->
+  <section id="view-evoregen" class="advanced" hidden>
+    <div class="kpi-grid" id="mod15KpiGrid" style="margin-bottom:20px;margin-top:0;"></div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-title" id="mod15FigTitle">Figure 19 · Three-Way Synthesis: ROT_EvoRegen Human ENCODE Fetal/Adult Chromatin Lock × EvoCardioGI-PepAtlas × UKB-PPP 54k pQTLs</div>
+          <div class="card-desc" id="mod15FigDesc">Computed from 46 human hg38 ENCODE Fetal vs. Adult DNase-seq BEDs (6 organs), 1,614 native hg38 PRC2 BivProm2 promoters &amp; 56 Tier-1 UKB-PPP pQTLs. Click image to zoom.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.pdf" target="_blank" rel="noopener">Vector PDF</a>
+          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.svg" target="_blank" rel="noopener">SVG</a>
+          <a class="btn-outline" href="./data/mod15_evoregen_chromatin_v2_3.json" download="mod15_evoregen_chromatin_v2_3.json">Module 15 JSON</a>
+        </div>
+      </div>
+      <img loading="lazy" src="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png" alt="Figure 19" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
+    </div>
+
+    <div class="card">
+      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-title" id="mod15StudioTitle">Module 15 Interactive Explorer · Postnatal Heart-vs-Liver Chromatin Lock, PRC2 BivProm2 Orthogonality &amp; Three-Way Bridges</div>
+          <div class="card-desc" id="mod15StudioDesc">Switch across 4 audited epigenetic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="mod15ViewMode" class="f-ctrl" style="width:345px;" onchange="renderMod15EvoRegenTab()">
+            <option value="threeway">Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP × Human Plasma (29)</option>
+            <option value="tier1_encode">Pillar III · Tier-1 UKB-PPP pQTL SNPs in Human ENCODE DNase (56)</option>
+            <option value="chromatin_organs">Pillar I · 6-Organ Fetal-Locked vs. Adult-Gained Chromatin Table (18)</option>
+            <option value="bivprom2_perms">Pillar II · 10,000-Perm PRC2 BivProm2 Enrichment &amp; AlphaGenome Neighbors</option>
+          </select>
+          <input id="mod15Search" class="f-ctrl" style="width:185px;" placeholder="GAS1, PITX2, MEG3, SHD..." oninput="renderMod15EvoRegenTab()" />
+          <button class="btn-outline" onclick="downloadMod15ThreeWayCsv()" id="btnMod15ThreeWayCsv">Three-Way Bridges CSV (29)</button>
+          <button class="btn-outline" onclick="downloadMod15EncodePqtlCsv()" id="btnMod15EncodeCsv">ENCODE pQTL CSV (56)</button>
+        </div>
+      </div>
+      <div id="mod15SubNote" style="margin-top:8px;font-size:12px;color:#475569;line-height:1.55;"></div>
+      <div class="table-wrap" style="margin-top:10px;max-height:540px;overflow-y:auto;">
+        <table class="data-table" id="mod15DynamicTable"></table>
+      </div>
+    </div>
   </section></div></main>
 <footer></footer>
 <dialog id="detail"></dialog>
@@ -290,6 +344,7 @@
 <script src="./assets/mod11_firewall_eat_qpcr_data.js"></script>
 <script src="./assets/mod12_spatial_hippo_96well_data.js"></script>
 <script src="./assets/mod14_ukbppp_plasma_pqtl_data.js"></script>
+<script src="./assets/mod15_evoregen_chromatin_data.js"></script>
 <script src="analysis.js"></script>
 <script src="atlas.js"></script>
 </body></html>

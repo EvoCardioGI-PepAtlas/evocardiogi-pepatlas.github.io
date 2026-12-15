@@ -1252,6 +1252,13 @@ const figs = [
       zh_t: 'Figure 18 · 多队列人群血浆蛋白组硬件盲区审计、10,000 次置换跨队列汇聚与 UKB-PPP 54,219 人编码基因防火墙 pQTL 因果图谱（Module 14 · v2.2.0）',
       zh_d: '经 ENSG 核查的 Olink Explore 3072/HT、SomaScan 7K、Mag-Net 囊泡质谱与 Neat 质谱覆盖审计，实证商业亲和平台对 Track-A 微肽存在 100.0% 硬件盲区（0/110 Gold），同时证实 Gold 微肽 IDI2-AS1 (Q9NZ38) 已被质谱于人血浆直接检出并覆盖 541/993 Track-B 双编码宿主（a）；10,000 次匹配背景置换揭示 Track-B 在 Wang 2026（OR=0.33, q=0.008）、Ding 2026（OR=0.52, q=0.033）与 Oh 2025 器官衰老时钟中呈正交耗竭，而下游效应蛋白轴强汇聚于 Kjærgaard 2026 胰岛素抵抗（MWU q=0.033, OR=4.28；b）；染色体与长度匹配置换显示 Track-A 显著富集 UKB-PPP pQTL（±0 kb FE=1.38×, p=0.044），经 GENCODE v46 编码基因防火墙筛出 56 条 Tier-1 孤立非编码位点 pQTL（Eldjarn ST36 超级多效性重叠 0/56；c）；核心 Gold 因果桥包括 LINC02987→GIP（1.36 Mb 基因荒漠）、LINC00511→GAST/GHRL、MEG3→PLA2G1B/CTRB1 与 CASC19→IL15（d）。'
     }
+    ,{
+      fn: 'Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png',
+      en_t: 'Figure 19 · Three-Way Synthesis: ROT_EvoRegen Human ENCODE Fetal/Adult Chromatin Lock × EvoCardioGI-PepAtlas × UKB-PPP 54k pQTLs (Module 15 · v2.3.0)',
+      en_d: '46 human hg38 ENCODE Fetal vs. Adult DNase tracks reveal stark postnatal chromatin asymmetry across EvoCardioGI SEPs—fetal-locked/postnatally closed in non-regenerative Heart vs. adult-gained/open in regenerative Liver (Track-A OR=48.2x, p=4.6e-8; Gold OR=24.0x, p=0.0042; Track-B OR=14.0x, p=2.0e-11; a); 10,000-permutation tests establish 3.5-fold orthogonal depletion of Track-B hosts in 1,614 native hg38 PRC2 BivProm2 promoters (OR=0.285, q=1.7e-12) alongside 6-organ balance (17.0x Liver vs 0.35x Heart; b); 27/56 (48.2%) Tier-1 isolated UKB-PPP pQTL SNPs overlap active ENCODE DNase peaks (LINC00511 rs11653006 in Adult Heart; MEG3 Heart Fetal-Locked / Liver Open; LINC02987 Liver Adult-Open; c); 29 rare three-way PRC2 BivProm2 × Secreted SEP × Human Plasma bridges including Top-24 cardiac locks GAS1 (Semaglutide +0.36) and PITX2, plus SHD & HOXB8 (d).',
+      zh_t: 'Figure 19 · 三维实证整合：ROT_EvoRegen 人类 ENCODE 胎/成人染色质锁 × EvoCardioGI 微肽图谱 × UKB-PPP 54k pQTL（Module 15 · v2.3.0）',
+      zh_d: '46 套人类 hg38 ENCODE 胎期 vs 成人期 DNase-seq 峰揭示 EvoCardioGI 微肽在非再生心脏呈出生后闭锁、而在再生肝脏呈出生后开启的极端不对称（Track-A OR=48.2×, p=4.6×10^-8；Gold OR=24.0×, p=0.0042；Track-B OR=14.0×, p=2.0×10^-11；a）；10,000 次置换证实 Track-B 宿主在 1,614 个人类原生 PRC2 BivProm2 启动子中呈 3.5 倍极显著正交耗竭（OR=0.285, q=1.7×10^-12）及六器官开闭比（肝 17.0× vs 心 0.35×；b）；27/56（48.2%）Tier-1 孤立 UKB-PPP pQTL 哨兵变异直接命中 ENCODE 开放染色质调控峰（LINC00511 rs11653006 直击成人心脏峰，MEG3 心锁肝开，LINC02987 肝出生后开启；c）；29 个同时跨越 PRC2 再生锁、分泌微肽与人血浆的罕见三维桥梁含 Top-24 心脏锁 GAS1（司美格鲁肽 +0.36）、PITX2、SHD 与 HOXB8（d）。'
+    }
   ];
 
 function _m14Esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -1376,6 +1383,177 @@ function renderMod14PlasmaPqtlTab(){
       `<b>Provenance &amp; Scope Boundary:</b> ${ps.n_landmark_cohorts_ingested} open-access cohorts ingested (${ps.n_verified_files} SHA-256 verified files, ${ps.total_verified_mb} MB) + ${ps.gencode_reference}. Note: ${ps.scope_boundary_deng2025}`,
       `<b>数据溯源与透明边界：</b>已实测抓取并 SHA-256 校验 ${ps.n_landmark_cohorts_ingested} 篇高分血浆蛋白组附表（${ps.n_verified_files} 文件，${ps.total_verified_mb} MB）及 ${ps.gencode_reference}。边界声明：Deng <i>Cell</i> 2025 (PMID:39579765) 属非开放获取出版且其 GitHub 仅公开分析脚本，同尺度的 UKB-PPP 53k–54k Olink 3072 数据已通过 6 篇开放获取顶刊附表完整覆盖。`
     );
+  }
+  renderMod14CausalNetworkSVG();
+}
+
+function renderMod14CausalNetworkSVG(){
+  const wrap=document.getElementById('mod14CausalSvgWrap');
+  const M14=window.MOD14_DATA;
+  if(!wrap||!M14) return;
+  const nt=document.getElementById('mod14NetTitle'), nd=document.getElementById('mod14NetDesc');
+  if(nt) nt.textContent=L('Interactive Human Genetic Causal Network · Tier-1 Isolated Gold Loci → UKB-PPP 54k Plasma Proteins → Clinical Outcomes','交互式人类遗传因果网络图 · Tier-1 孤立 Gold 微肽位点 → UKB-PPP 54k 血浆蛋白 → 人群临床与药物结局');
+  if(nd) nd.textContent=L('Click any Gold SEP locus node on the left to inspect its full micropeptide dossier. Red edges: β > 0; Blue edges: β < 0.','点击左侧任意 Gold 微肽基因座节点即可弹出完整微肽档案。红色连线表示正向 trans-pQTL (β > 0)，蓝色表示负向 (β < 0)。');
+
+  const raw=(M14.pillar3_pqtl_firewall.tier1_isolated_pqtls||[]).filter(r=>r.is_gold && r.pqtl_type==='trans' && r.n_target_clinical_links>=1);
+  // Curated deduplicated set of flagship Gold -> Target pairs (up to 10 cleanest bridges)
+  const seen=new Set(), edges=[];
+  const priority=['LINC02987','LINC00511','MEG3','CASC19','DLEU1','DLEU2','LINC01116','LINC01270'];
+  const sorted=[...raw].sort((a,b)=>{
+    const ia=priority.indexOf(a.sep_symbol), ib=priority.indexOf(b.sep_symbol);
+    if(a.dist_to_sep_gene_bp!==b.dist_to_sep_gene_bp) return a.dist_to_sep_gene_bp-b.dist_to_sep_gene_bp;
+    if(ia!==ib) return (ia<0?99:ia)-(ib<0?99:ib);
+    return Number(b.neg_log10_p)-Number(a.neg_log10_p);
+  });
+  const perSep={};
+  for(const r of sorted){
+    const k=r.sep_symbol+'|'+r.target_protein;
+    if(seen.has(k) || (perSep[r.sep_symbol]||0)>=2) continue;
+    seen.add(k); perSep[r.sep_symbol]=(perSep[r.sep_symbol]||0)+1;
+    edges.push(r);
+    if(edges.length>=10) break;
+  }
+  const seps=[...new Set(edges.map(e=>e.sep_symbol))];
+  const prots=[...new Set(edges.map(e=>e.target_protein))];
+  const outcomes=[
+    {id:'IR',lbl:L('Insulin Resistance (Kjærgaard 2026)','胰岛素抵抗 (Kjærgaard 2026)'),col:'#d97706'},
+    {id:'Sema',lbl:L('Semaglutide STEP 1/2 (Maretty 2025)','司美格鲁肽响应 (Maretty 2025)'),col:'#059669'},
+    {id:'CD',lbl:L("16-yr Crohn's Disease (Feng 2025)",'16年克罗恩病 (Feng 2025)'),col:'#dc2626'},
+    {id:'Clock',lbl:L('Organ Aging Clocks (Wang 2026)','器官衰老时钟 (Wang 2026)'),col:'#6d28d9'}
+  ];
+  const W=1040, H=Math.max(330, prots.length*38+54);
+  const xL=22, wL=215, xM=405, wM=215, xR=765, wR=250;
+  const yMap=(arr,top=36,bot=H-26)=>Object.fromEntries(arr.map((k,i)=>[k, arr.length===1?(top+bot)/2 : top+i*(bot-top)/(arr.length-1)]));
+  const yS=yMap(seps), yP=yMap(prots), yO=yMap(outcomes.map(o=>o.id), 65, H-65);
+
+  const svgParts=[];
+  // Column headers
+  svgParts.push(`<text x="${xL+wL/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('Gold Track-A SEP Loci (≥31 kb to PC)','Gold 非编码微肽位点 (距编码基因 ≥31 kb)')}</text>`);
+  svgParts.push(`<text x="${xM+wM/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('UKB-PPP 54k Plasma Proteins','UKB-PPP 54k 反式调控血浆蛋白')}</text>`);
+  svgParts.push(`<text x="${xR+wR/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('Human Clinical & Drug Outcomes','人群临床 / 药物 / 衰老结局')}</text>`);
+
+  // Edges L -> M and M -> R
+  for(const e of edges){
+    const y1=yS[e.sep_symbol], y2=yP[e.target_protein];
+    const col=Number(e.beta)>=0?'#c0392b':'#1d4ed8';
+    const sw=Math.max(1.6, Math.min(4.2, Number(e.neg_log10_p)/9));
+    svgParts.push(`<path d="M ${xL+wL} ${y1} C ${xL+wL+75} ${y1}, ${xM-75} ${y2}, ${xM} ${y2}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-opacity="0.65"><title>${_m14Esc(e.sep_symbol)} (${_m14Esc(e.rsID)}) → ${_m14Esc(e.target_protein)}: β=${_m14Fmt(e.beta,3)}, -log10P=${_m14Fmt(e.neg_log10_p,1)}</title></path>`);
+    const outs=[];
+    if(e.target_IR_Mval_r!=null) outs.push('IR');
+    if(e.target_Sema_STEP1_eff!=null) outs.push('Sema');
+    if(e.target_Crohn16yr_HR!=null) outs.push('CD');
+    if(e.target_Wang2026_OrganClock) outs.push('Clock');
+    for(const oid of outs){
+      const oc=outcomes.find(x=>x.id===oid).col;
+      svgParts.push(`<path d="M ${xM+wM} ${y2} C ${xM+wM+60} ${y2}, ${xR-60} ${yO[oid]}, ${xR} ${yO[oid]}" fill="none" stroke="${oc}" stroke-width="1.8" stroke-opacity="0.52"/>`);
+    }
+  }
+  // Left SEP Nodes (clickable via data-id!)
+  for(const s of seps){
+    const e=edges.find(x=>x.sep_symbol===s);
+    const y=yS[s];
+    const pcD=_m14Dist(e.dist_to_nearest_pc_bp);
+    const ensg=(typeof idx==='function'&&idx(s))?idx(s).ensg:'';
+    svgParts.push(`<g data-id="${_m14Esc(ensg)}" style="cursor:pointer;"><rect x="${xL}" y="${y-15}" width="${wL}" height="30" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/><text x="${xL+10}" y="${y+1}" dominant-baseline="middle" font-size="12" font-weight="800" fill="#991b1b">${_m14Esc(s)}</text><text x="${xL+wL-8}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="#64748b">PC ${pcD}</text></g>`);
+  }
+  // Middle Protein Nodes
+  for(const p of prots){
+    const e=edges.find(x=>x.target_protein===p);
+    const y=yP[p];
+    svgParts.push(`<g><rect x="${xM}" y="${y-14}" width="${wM}" height="28" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/><text x="${xM+10}" y="${y+1}" dominant-baseline="middle" font-size="12" font-weight="800" fill="#115e59">${_m14Esc(p)}</text><text x="${xM+wM-8}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="9.8" fill="#475569">-logP ${_m14Fmt(e.neg_log10_p,1)}</text></g>`);
+  }
+  // Right Outcome Nodes
+  for(const o of outcomes){
+    const y=yO[o.id];
+    svgParts.push(`<g><rect x="${xR}" y="${y-18}" width="${wR}" height="36" rx="9" fill="${o.col}" fill-opacity="0.12" stroke="${o.col}" stroke-width="1.4"/><text x="${xR+wR/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="${o.col}">${_m14Esc(o.lbl)}</text></g>`);
+  }
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1080px;height:auto;display:block;margin:0 auto;font-family:inherit;">${svgParts.join('')}</svg>`;
+}
+
+function downloadMod15ThreeWayCsv(){
+  const M15=window.MOD15_DATA; if(!M15) return;
+  const rows=M15.pillar4_threeway_bivprom2_plasma_bridges||[];
+  if(rows.length && typeof exportCSV==='function') exportCSV(rows,Object.keys(rows[0]),'evocardiogi_mod15_threeway_bivprom2_plasma_bridges_v2_3');
+}
+function downloadMod15EncodePqtlCsv(){
+  const M15=window.MOD15_DATA; if(!M15) return;
+  const rows=M15.pillar3_tier1_pqtl_chromatin||[];
+  if(rows.length && typeof exportCSV==='function') exportCSV(rows,Object.keys(rows[0]),'evocardiogi_mod15_tier1_pqtl_encode_chromatin_v2_3');
+}
+
+function _m15Badge(st){
+  const m={
+    'Fetal_Locked_Postnatal_Closed':['#fee2e2','#991b1b',L('Fetal-Locked','胎期锁闭')],
+    'Adult_Gained_Postnatal_Open':['#d1fae5','#065f46',L('Adult-Open','成人开启')],
+    'Constitutive_Open':['#dbeafe','#1e40af',L('Const-Open','持续开放')],
+    'Constitutive_Closed':['#f1f5f9','#475569',L('Closed','关闭')]
+  }[st]||['#f1f5f9','#475569',st||'—'];
+  return `<span style="background:${m[0]};color:${m[1]};padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;">${m[2]}</span>`;
+}
+
+function renderMod15EvoRegenTab(){
+  const M15=window.MOD15_DATA; if(!M15) return;
+  const kpiEl=document.getElementById('mod15KpiGrid');
+  const tbl=document.getElementById('mod15DynamicTable');
+  const subNote=document.getElementById('mod15SubNote');
+  const modeSel=document.getElementById('mod15ViewMode');
+  const qEl=document.getElementById('mod15Search');
+  if(!kpiEl||!tbl) return;
+  const mode=(modeSel&&modeSel.value)?modeSel.value:'threeway';
+  const q=(qEl&&qEl.value)?qEl.value.trim().toUpperCase():'';
+  const K=M15.kpi_headline;
+
+  const tF=document.getElementById('mod15FigTitle'), dF=document.getElementById('mod15FigDesc');
+  const tS=document.getElementById('mod15StudioTitle'), dS=document.getElementById('mod15StudioDesc');
+  if(tF) tF.textContent=L('Figure 19 · Three-Way Synthesis: ROT_EvoRegen Human ENCODE Chromatin Lock × EvoCardioGI × UKB-PPP 54k pQTLs','Figure 19 · 三维整合图谱：ROT_EvoRegen 人类 ENCODE 胎/成人染色质锁 × EvoCardioGI × UKB-PPP 54k pQTL');
+  if(dF) dF.textContent=L('Computed from 46 human hg38 ENCODE Fetal vs. Adult DNase-seq BEDs (6 organs), 1,614 native PRC2 BivProm2 promoters & 56 Tier-1 UKB-PPP pQTLs. Click image to zoom.','100% 实测计算自 46 套人类 hg38 ENCODE 胎期 vs 成人期六器官 DNase-seq 峰、1,614 个原生 PRC2 BivProm2 启动子及 56 条 Tier-1 UKB-PPP pQTL。点击图片放大预览。');
+  if(tS) tS.textContent=L('Module 15 Interactive Explorer · Heart-vs-Liver Postnatal Chromatin Lock, PRC2 Orthogonality & Three-Way Bridges','Module 15 交互工作台 · 人类心-肝出生后染色质锁、PRC2 双价启动子正交性与三维桥梁');
+  if(dS) dS.textContent=L('Filter across 4 audited epigenetic pillars; click any EvoCardioGI host symbol to open its micropeptide dossier.','切换四大已核查表观遗传支柱；点击任意 EvoCardioGI 宿主基因符号可直接打开微肽档案。');
+  const b1=document.getElementById('btnMod15ThreeWayCsv'), b2=document.getElementById('btnMod15EncodeCsv');
+  if(b1) b1.textContent=L('Three-Way Bridges CSV (29)','导出三维桥梁 CSV (29)');
+  if(b2) b2.textContent=L('ENCODE pQTL CSV (56)','导出 ENCODE pQTL CSV (56)');
+
+  const kpis=[
+    {v:'OR 48.2×',l:L('Heart vs. Liver Chromatin Lock','心脏 vs 肝脏出生后染色质锁'),s:L('Track-A Heart 17:6 Locked vs Liver 34:2 Open (p = 4.6e-8)','Track-A 心脏 17:6 闭锁 vs 肝脏 34:2 开启 (p = 4.6×10⁻⁸)'),c:'#b91c1c'},
+    {v:`OR ${K.bivprom2_trackB_hg38_or.toFixed(2)}`,l:L('PRC2 BivProm2 Orthogonality','PRC2 双价启动子正交耗竭'),s:L('Track-B 25/991 vs 79.7 exp in hg38 BivProm2 (q = 1.7e-12)','Track-B 在 1,614 人类原生 BivProm2 呈 3.5× 耗竭 (q = 1.7×10⁻¹²)'),c:'#4338ca'},
+    {v:`${K.tier1_pqtl_in_encode_dnase_n}/${K.tier1_pqtl_total_n}`,l:L('Tier-1 pQTLs in ENCODE DNase','Tier-1 pQTL 命中 ENCODE 调控峰'),s:L('48.2% of isolated SEP pQTL SNPs sit in active human DNase (±500 bp)','48.2% 孤立非编码微肽哨兵变异直接落入人类 DNase 开放峰'),c:'#0f766e'},
+    {v:`${K.trackB_bivprom2_overlap_n} Bridges`,l:L('Rare Three-Way BivProm2 × SEP','罕见 PRC2 × 微肽 × 血浆桥梁'),s:L(`${K.trackB_bivprom2_plasma_detected_n} detected in plasma · Top-24 Cardiac Locks GAS1 (+0.36 Sema) & PITX2`,`${K.trackB_bivprom2_plasma_detected_n} 个已在人血浆检出 · 含 Top-24 心脏锁 GAS1 (+0.36 Sema) 与 PITX2`),c:'#7c3aed'}
+  ];
+  kpiEl.innerHTML=kpis.map(k=>`<div class="kpi-card" style="border-top:3px solid ${k.c};"><div class="kpi-val" style="color:${k.c};">${k.v}</div><div class="kpi-lbl">${k.l}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+  if(mode==='threeway'){
+    const rows=(M15.pillar4_threeway_bivprom2_plasma_bridges||[]).filter(r=>!q||[r.symbol,r.bivprom2_tiers,r.heart_chromatin_state,r.liver_chromatin_state,r.detected_plasma_platforms].some(x=>String(x||'').toUpperCase().includes(q)));
+    if(subNote) subNote.innerHTML=L(
+      `<b>29 Rare Three-Way Bridges:</b> Dual-coding Track-B hosts that simultaneously carry ROT_EvoRegen PRC2 BivProm2 developmental locks AND encode secreted non-canonical SEPs (${K.trackB_bivprom2_plasma_detected_n}/29 detected in human plasma; <b>GAS1</b> is a Top-24 sharpest cardiac-closing lock upregulated by Semaglutide +0.36; <b>SHD</b> &amp; <b>NLGN4X</b> are Fetal-Locked in Heart yet Adult-Open in Liver).`,
+      `<b>29 个罕见三维跨界桥梁：</b>同时受 ROT_EvoRegen PRC2 BivProm2 发育锁控制、且在 EvoCardioGI 中编码分泌微肽的 Track-B 双编码宿主（其中 <b>${K.trackB_bivprom2_plasma_detected_n}/29</b> 已在人血浆蛋白组中被检出；<b>GAS1</b> 同属 Top-24 最强心脏闭锁基因且被司美格鲁肽显著上调 +0.36；<b>SHD</b> 与 <b>NLGN4X</b> 呈现典型“心胎期锁闭 / 肝成人开启”反转）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Host Gene','宿主基因')}</th><th>${L('PRC2 BivProm2 Tiers','PRC2 BivProm2 层级')}</th><th>${L('Heart ENCODE','人类心脏染色质')}</th><th>${L('Liver ENCODE','人类肝脏染色质')}</th><th>${L('Plasma Platforms','人血浆检出平台')}</th><th>${L('Domains','表型域')}</th><th>${L('Sema STEP1','司美格鲁肽')}</th><th>${L('EvoCardioGI r','跨器官 r')}</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr><td>${_m14GeneBtn(r.symbol)}</td><td><small><b>${_m14Esc(r.bivprom2_tiers)}</b></small></td><td>${_m15Badge(r.heart_chromatin_state)}</td><td>${_m15Badge(r.liver_chromatin_state)}</td><td><small>${_m14Esc(r.detected_plasma_platforms)}</small></td><td class="mono" style="font-weight:700;">${r.n_pop_domains}/6</td><td class="mono" style="color:${r.sema_step1_eff?'#059669':'#94a3b8'};font-weight:${r.sema_step1_eff?'700':'400'};">${r.sema_step1_eff!=null?(Number(r.sema_step1_eff)>=0?'+':'')+_m14Fmt(r.sema_step1_eff,3):'—'}</td><td class="mono">${r.dirA_r!=null?_m14Fmt(r.dirA_r,3):'—'} / ${r.dirB_r!=null?_m14Fmt(r.dirB_r,3):'—'}</td></tr>`).join('')+`</tbody>`;
+  } else if(mode==='tier1_encode'){
+    const rows=(M15.pillar3_tier1_pqtl_chromatin||[]).filter(r=>!q||[r.sep_symbol,r.rsID,r.target_protein,r.snp_in_encode_adult_dnase,r.snp_in_encode_fetal_dnase].some(x=>String(x||'').toUpperCase().includes(q)));
+    if(subNote) subNote.innerHTML=L(
+      `<b>Human ENCODE DNase-seq Fine Annotation of all 56 Tier-1 UKB-PPP pQTLs (±500 bp):</b> <b>27/56 (48.2%)</b> sentinel SNPs directly intersect human Fetal or Adult open-chromatin peaks (e.g., Gold <b>LINC00511 rs11653006 → GHRL</b> sits directly inside an Adult Human Heart DNase peak; <b>MEG3</b> sORF is Fetal-Locked in Heart &amp; Constitutive-Open in Liver; <b>LINC02987 → GIP</b> sORF is Adult-Gained Open in Liver).`,
+      `<b>全部 56 条 Tier-1 UKB-PPP pQTL 哨兵变异的人类 ENCODE 开放染色质精细注释（±500 bp）：</b><b>27/56（48.2%）</b>直接命中胎期或成人期人类 DNase 开放调控峰（如 Gold <b>LINC00511 rs11653006 → GHRL</b> 直接位于成人人类心脏开放峰内；<b>MEG3</b> 微肽启动子呈心胎期锁闭 / 肝持续开放；<b>LINC02987 → GIP</b> 微肽在肝脏出生后显著开启）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('SEP Host','微肽宿主')}</th><th>${L('rsID → Target','变异 → 血浆蛋白')}</th><th>-log₁₀P</th><th>${L('SNP in Adult ENCODE DNase','变异命中成人 ENCODE 峰')}</th><th>${L('SNP in Fetal ENCODE DNase','变异命中胎期 ENCODE 峰')}</th><th>${L('Heart sORF State','心脏微肽状态')}</th><th>${L('Liver sORF State','肝脏微肽状态')}</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr><td>${_m14GeneBtn(r.sep_symbol)}${r.is_gold?' <span class="gold">Gold</span>':''}</td><td class="mono">${_m14Esc(r.rsID)} → <b>${_m14Esc(r.target_protein)}</b></td><td class="mono" style="font-weight:700;">${_m14Fmt(r.neg_log10_p,2)}</td><td><small style="color:${r.snp_in_encode_adult_dnase!=='None'?'#065f46':'#94a3b8'};font-weight:${r.snp_in_encode_adult_dnase!=='None'?'700':'400'};">${_m14Esc(r.snp_in_encode_adult_dnase)}</small></td><td><small style="color:${r.snp_in_encode_fetal_dnase!=='None'?'#1d4ed8':'#94a3b8'};">${_m14Esc(r.snp_in_encode_fetal_dnase)}</small></td><td>${_m15Badge(r.sep_heart_chromatin_state)}</td><td>${_m15Badge(r.sep_liver_chromatin_state)}</td></tr>`).join('')+`</tbody>`;
+  } else if(mode==='chromatin_organs'){
+    const rows=(M15.pillar1_encode_chromatin_dynamics.organ_summary||[]).filter(r=>!q||r.organ.toUpperCase().includes(q)||r.group.toUpperCase().includes(q));
+    if(subNote) subNote.innerHTML=L(
+      `<b>6-Organ Human Fetal vs. Adult ENCODE DNase Dynamics (±2.5 kb around sORF):</b> Non-regenerative Heart is the ONLY human organ showing a net postnatal chromatin-closing lock on Track-A SEPs (0.35× Adult:Fetal ratio, 6 vs 17), in stark contrast to regenerative Liver (17.0× Adult:Fetal ratio, 34 vs 2; exact Fisher <b>OR = 48.2, p = 4.64×10⁻⁸</b>).`,
+      `<b>人类六器官胎期 vs 成人期 ENCODE DNase 动态表（sORF ±2.5 kb）：</b>非再生心脏是全部六个器官中唯一对 Track-A 微肽呈现出生后净闭锁的器官（成人开启:胎期闭锁 = 6:17 = 0.35×），与再生肝脏形成鲜明对比（34:2 = 17.0×，精确检验 <b>OR = 48.2, p = 4.64×10⁻⁸</b>）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Organ','器官')}</th><th>${L('EvoCardioGI Group','微肽分组')}</th><th>${L('Fetal Open %','胎期开放')}</th><th>${L('Adult Open %','成人开放')}</th><th>${L('Fetal-Locked (Closed)','胎期锁闭 (出生后关)')}</th><th>${L('Adult-Gained (Opened)','成人开启 (出生后开)')}</th><th>${L('Constitutive Open','持续开放')}</th><th>${L('Open / Lock Ratio','开启/闭锁比')}</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr><td><b>${_m14Esc(r.organ)}</b></td><td>${_m14Esc(r.group)}</td><td class="mono">${r.fetal_any_pct.toFixed(1)}% (${r.fetal_any_n})</td><td class="mono">${r.adult_any_pct.toFixed(1)}% (${r.adult_any_n})</td><td class="mono" style="color:#b91c1c;font-weight:700;">${r.fetal_locked_closed_n} (${r.fetal_locked_closed_pct.toFixed(1)}%)</td><td class="mono" style="color:#059669;font-weight:700;">${r.adult_gained_open_n} (${r.adult_gained_open_pct.toFixed(1)}%)</td><td class="mono">${r.constitutive_open_n} (${r.constitutive_open_pct.toFixed(1)}%)</td><td class="mono" style="font-weight:800;color:${r.postnatal_open_to_lock_ratio<1?'#b91c1c':'#0f766e'};">${r.postnatal_open_to_lock_ratio!=null?r.postnatal_open_to_lock_ratio.toFixed(2)+'×':'—'}</td></tr>`).join('')+`</tbody>`;
+  } else {
+    const pRows=(M15.pillar2_bivprom2_enrichment||[]).filter(r=>!q||r.query.toUpperCase().includes(q)||r.biv_set.toUpperCase().includes(q));
+    const ag=M15.alphagenome_p7g_proximal_seps||[];
+    if(subNote) subNote.innerHTML=L(
+      `<b>10,000-Permutation PRC2 BivProm2 Tests (GENCODE v46 PC = 20,036) + AlphaGenome P7G Proximal SEPs:</b> Closest AlphaGenome causal enhancers/promoters: <b>MIRLET7BHG</b> (769 bp from Heart NFI_Enhancer ENH_Heart_01/PPARA), <b>LINC00963</b> (2.25 kb from Kidney NFI_Enhancer), <b>ZIC3</b> (4.84 kb from BIV_ZIC3), <b>HOXA11-AS</b> (57.2 kb from BIV_EVX1), <b>STC2</b> (94.0 kb from BIV_NKX2-5).`,
+      `<b>10,000 次 PRC2 BivProm2 置换检验（GENCODE PC = 20,036）与 AlphaGenome 因果位点近邻：</b>最近 AlphaGenome 心脏 NFI 增强子/PRC2 近邻包括 <b>MIRLET7BHG</b>（距心脏 ENH_Heart_01/PPARA 仅 769 bp）、<b>LINC00963</b>（2.25 kb）、<b>ZIC3</b>（4.84 kb）、<b>HOXA11-AS</b>（57.2 kb）与 <b>STC2</b>（距 BIV_NKX2-5 94.0 kb）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Query Set','查询集合')}</th><th>${L('ROT BivProm2 Target','ROT BivProm2 目标集')}</th><th>${L('Overlap / N','重叠 / 总数')}</th><th>${L('Expected','零模型期望')}</th><th>OR (95% CI)</th><th>Fisher P</th><th>BH-FDR q</th></tr></thead><tbody>`+
+      pRows.map(r=>`<tr><td><b>${_m14Esc(r.query)}</b></td><td>${_m14Esc(r.biv_set)}</td><td class="mono">${r.ov} / ${r.q_n}</td><td class="mono">${r.exp}</td><td class="mono" style="font-weight:700;color:${r.fdr_bh<0.05?'#1d4ed8':'#475569'};">${r.or!=null?Number(r.or).toFixed(3):'0'} [${r.ci_lo}–${r.ci_hi}]</td><td class="mono">${_m14P(r.fisher_p)}</td><td class="mono" style="font-weight:${r.fdr_bh<0.05?'800':'400'};color:${r.fdr_bh<0.05?'#1d4ed8':'#64748b'};">${_m14P(r.fdr_bh)}</td></tr>`).join('')+`</tbody>`;
   }
 }
 

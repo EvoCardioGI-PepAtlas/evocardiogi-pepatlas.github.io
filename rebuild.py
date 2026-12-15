@@ -39,15 +39,17 @@ CREATE TABLE plasma_platform_audit(platform_key TEXT PRIMARY KEY, platform_label
 CREATE TABLE plasma_convergent_protein(symbol TEXT PRIMARY KEY, evogi_role TEXT, n_pop_domains INTEGER, ir_mval_r REAL, sema_step1_eff REAL, sema_wtindep_eff REAL, crohn16yr_hr REAL, cz67_n_diseases INTEGER, protage204 INTEGER, organ_clock TEXT);
 CREATE TABLE ukbppp_tier1_pqtl(id INTEGER PRIMARY KEY, sep_symbol TEXT, sep_ensg TEXT REFERENCES host, is_gold INTEGER, evo_tier TEXT, chrom TEXT, snp_pos_hg38 INTEGER, rsID TEXT, dist_to_sep_gene_bp INTEGER, nearest_gencode_pc_gene TEXT, dist_to_nearest_pc_bp INTEGER, pqtl_type TEXT, target_protein TEXT, beta REAL, se REAL, neg_log10_p REAL, target_ir_r REAL, target_sema_eff REAL, target_crohn_hr REAL, target_organ_clock TEXT, n_target_clinical_links INTEGER);
 CREATE INDEX ukbppp_tier1_sep_idx ON ukbppp_tier1_pqtl(sep_symbol, neg_log10_p DESC);
+CREATE TABLE evoregen_encode_chromatin_summary(organ TEXT, evogi_group TEXT, n_total INTEGER, fetal_any_pct REAL, adult_any_pct REAL, fetal_locked_n INTEGER, adult_gained_n INTEGER, constitutive_open_n INTEGER, open_to_lock_ratio REAL, PRIMARY KEY(organ, evogi_group));
+CREATE TABLE evoregen_threeway_bridge(symbol TEXT PRIMARY KEY, ensg TEXT REFERENCES host, evo_tier TEXT, bivprom2_tiers TEXT, heart_chromatin_state TEXT, liver_chromatin_state TEXT, detected_plasma_platforms TEXT, n_plasma_platforms INTEGER, n_pop_domains INTEGER, sema_step1_eff REAL);
 """)
 def insert(table,records):
     keys=[r[1] for r in db.execute('PRAGMA table_info('+table+')')]
     db.executemany('INSERT INTO '+table+' VALUES('+','.join('?' for _ in keys)+')',([r[k] for k in keys] for r in records))
 db.executemany("INSERT INTO metadata VALUES (?,?)",list(d['meta'].items())+[
-    ('release_version','v2.2.0'),
+    ('release_version','v2.3.0'),
     ('source','https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io'),
     ('attribution','EvoCardioGI-PepAtlas Research Team, Z. Yu et al. 2026. Data CC BY 4.0, upstream terms apply.'),
-    ('edition','Normalized SQLite export (v2.2.0) of evocardiogi_atlas_v1.json + Module 14 UKB-PPP 54k population plasma proteome & Tier-1 pQTL tables.')])
+    ('edition','Normalized SQLite export (v2.3.0, 17 tables + 2 views) of core JSON + Module 14 UKB-PPP 54k pQTL + Module 15 ROT_EvoRegen ENCODE chromatin lock tables.')])
 db.execute('INSERT INTO provenance VALUES(?,?)',(source.name,hashlib.sha256(payload).hexdigest()))
 db.executemany('INSERT INTO tissue VALUES(?,?)',((k,'cardiovascular' if k.startswith(('Heart','Artery')) else 'blood' if k=='Whole_Blood' else 'digestive') for k in p[0]['org_tpm']))
 insert('organ_pair',d['organ_pairs'])
@@ -77,12 +79,23 @@ if mod14_src.exists():
     db.executemany('INSERT INTO ukbppp_tier1_pqtl VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
         [(i+1,r['sep_symbol'],r['sep_ensg'],1 if r['is_gold'] else 0,r['evo_tier'],r['chrom'],r['snp_pos_hg38'],r['rsID'],r['dist_to_sep_gene_bp'],r['nearest_gencode_pc_gene'],r['dist_to_nearest_pc_bp'],r['pqtl_type'],r['target_protein'],r['beta'],r['se'],r['neg_log10_p'],r.get('target_IR_Mval_r'),r.get('target_Sema_STEP1_eff'),r.get('target_Crohn16yr_HR'),r.get('target_Wang2026_OrganClock'),r.get('n_target_clinical_links'))
          for i,r in enumerate(m14['pillar3_pqtl_firewall']['tier1_isolated_pqtls'])])
+mod15_src=web/'data/mod15_evoregen_chromatin_v2_3.json'
+if mod15_src.exists():
+    m15_bytes=mod15_src.read_bytes()
+    db.execute('INSERT INTO provenance VALUES(?,?)',(mod15_src.name,hashlib.sha256(m15_bytes).hexdigest()))
+    m15=json.loads(m15_bytes)
+    db.executemany('INSERT INTO evoregen_encode_chromatin_summary VALUES(?,?,?,?,?,?,?,?,?)',
+        [(r['organ'],r['group'],r['n_total'],r['fetal_any_pct'],r['adult_any_pct'],r['fetal_locked_closed_n'],r['adult_gained_open_n'],r['constitutive_open_n'],r['postnatal_open_to_lock_ratio'])
+         for r in m15['pillar1_encode_chromatin_dynamics']['organ_summary']])
+    db.executemany('INSERT INTO evoregen_threeway_bridge VALUES(?,?,?,?,?,?,?,?,?,?)',
+        [(r['symbol'],r['ensg'],r['evo_tier'],r['bivprom2_tiers'],r['heart_chromatin_state'],r['liver_chromatin_state'],r['detected_plasma_platforms'],r['n_plasma_platforms'],r['n_pop_domains'],r.get('sema_step1_eff'))
+         for r in m15['pillar4_threeway_bivprom2_plasma_bridges']])
 db.row_factory=sqlite3.Row
 for r in db.execute('SELECT * FROM feedback_details ORDER BY id'):
     assert all(r[k]==v for k,v in d['feedback_loops'][r['id']-1].items()),r['id']
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-for q,n in [('host',1258),('peptide',1258),('clinical',11322),('feedback',350),('expression',17612),('organ_pair',36),('gold_candidates',111),('validation',61),('plasma_platform_audit',7),('plasma_convergent_protein',50),('ukbppp_tier1_pqtl',56)]:
+for q,n in [('host',1258),('peptide',1258),('clinical',11322),('feedback',350),('expression',17612),('organ_pair',36),('gold_candidates',111),('validation',61),('plasma_platform_audit',7),('plasma_convergent_protein',50),('ukbppp_tier1_pqtl',56),('evoregen_encode_chromatin_summary',18),('evoregen_threeway_bridge',29)]:
     total=db.execute('SELECT count(*) FROM '+q).fetchone()[0]
     print(q,total)
     assert total==n

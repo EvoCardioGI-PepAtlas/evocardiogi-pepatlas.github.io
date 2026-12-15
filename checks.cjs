@@ -38,19 +38,29 @@ for(const d of ['A','B'])for(const {cv:c,gi:g} of pairs){
  const matches=peptide.filter(p=>p.host_track==='Track-A'&&p['dir'+d+'_src']===(d==='A'?c:g)&&p['dir'+d+'_tgt']===(d==='A'?g:c)&&p['dir'+d+'_fdr']!=null&&p['dir'+d+'_fdr']<.05);
  assert.equal(list.length,matches.length);
 }
-assert.equal(figs.length,19);
+assert.equal(figs.length,20);
 for(const f of figs)read('figures/'+f.fn);
 for(const file of bundles)JSON.parse(read('data/'+file+'.json'));
 assert.equal(MOD14_DATA.pillar3_pqtl_firewall.tier1_isolated_pqtls.length,56);
 assert.equal(MOD14_DATA.pillar1_blindspot_audit.platform_table.length,7);
+assert.equal(MOD15_DATA.pillar4_threeway_bivprom2_plasma_bridges.length,29);
+assert.equal(MOD15_DATA.pillar1_encode_chromatin_dynamics.organ_summary.length,18);
 for(currentLang of ['zh','en']){
  for(const k of Object.keys(labels())){
   location.hash='#'+k;render();assert.ok($('#page').innerHTML.length>40,k);
-  if(k==='map')assert.equal(($('#page').innerHTML.match(/class="tile"/g)||[]).length,36);
+  if(k==='map'){
+   assert.equal(($('#page').innerHTML.match(/class="tile"/g)||[]).length,36);
+   assert.ok($('#page').innerHTML.includes('class="arcwrap"'));
+  }
   if(k==='home')assert.ok($('#featurebox').innerHTML.includes('PPP1R14B-AS1'));
   if(k==='plasma'){
    assert.ok($('#mod14DynamicTable').innerHTML.includes('LINC02987'));
    assert.ok($('#mod14DynamicTable').innerHTML.includes('GIP'));
+   assert.ok($('#mod14CausalSvgWrap').innerHTML.includes('<svg'));
+  }
+  if(k==='evoregen'){
+   assert.ok($('#mod15DynamicTable').innerHTML.includes('GAS1'));
+   assert.ok($('#mod15DynamicTable').innerHTML.includes('PITX2'));
   }
  }
  for(const p of peptide){
@@ -60,8 +70,11 @@ for(currentLang of ['zh','en']){
    assert.ok($('#detail').innerHTML.includes('rs141825592'));
    assert.ok($('#detail').innerHTML.includes('GIP'));
   }
+  if(p.symbol==='GAS1'){
+   assert.ok($('#detail').innerHTML.includes('Top-24 Closing'));
+  }
  }
 }
-console.log('All nine views (incl. Module 14 Plasma/pQTL) in both languages, 1,258 profiles, 72 directional tissue pair checks, 56 Tier-1 pQTLs, 19 figures and 10 JSON bundles passed.');
+console.log('All ten views (incl. Organ SVG Arc, Module 14 Plasma/pQTL SVG & Module 15 EvoRegen Chromatin) in both languages, 1,258 profiles, 20 figures and 11 JSON bundles passed.');
 }`,context);
 
