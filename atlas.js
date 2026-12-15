@@ -21,8 +21,8 @@ const icons={
 };
 const icon=(id,w=20)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
 const brand=()=>`<a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark.svg"><span>EvoCardioGI<span class="divider">–</span><i>PepAtlas</i></span></a>`;
-const labels=()=>({home:L('Overview','概览'),search:L('Peptide explorer','微肽检索'),map:L('Organ atlas','器官图谱'),feedback:L('Feedback loops','反馈环'),kinome:L('Kinome & scanner','激酶与序列扫描'),convergence:L('Convergence & RPPA','功能趋同与 RPPA'),wetlab:L('Validation & PRM','实验验证与 PRM'),resources:L('Resources','资源下载')});
-const sections=['feedback','kinome','convergence','wetlab'];
+const labels=()=>({home:L('Overview','概览'),search:L('Peptide explorer','微肽检索'),map:L('Organ atlas','器官图谱'),feedback:L('Feedback loops','反馈环'),kinome:L('Kinome & scanner','激酶与序列扫描'),convergence:L('Convergence & RPPA','功能趋同与 RPPA'),plasma:L('Population plasma & pQTL','人群血浆蛋白与 pQTL'),wetlab:L('Validation & PRM','实验验证与 PRM'),resources:L('Resources','资源下载')});
+const sections=['feedback','kinome','convergence','plasma','wetlab'];
 let route='home',selCV='Heart_LV',selGI='Liver',focusDir='both',loopOrg='',loopGold=false,loopQ='',pageNo=0,feature='PPP1R14B-AS1';
 const emptyFilter=()=>({q:'',scope:'',dir:'',tier:'',proof:'',organ:'',pair:'',sort:'max_score'});
 let filters=emptyFilter();
@@ -57,7 +57,7 @@ function glyph(k){
 function home(){
  const stats=[[meta.total_translated_orfs,L('Translated sORFs','已翻译 sORF')],[meta.total_secreted_seps,L('Secreted peptides','分泌微肽')],[organs.length,L('Tissue groups','组织类别')],[meta.gtex_14organ_samples,L('GTEx samples','GTEx 样本')],[meta.gtex_unique_donors,L('GTEx donors','GTEx 供体')]];
  $('#page').innerHTML=`<section class="cover"><div class="intro">
- <div class="eyebrow">${L('Human & primate atlas','人类与灵长类图谱')} <span class="version">v2.0</span></div>
+ <div class="eyebrow">${L('Human & primate atlas','人类与灵长类图谱')} <span class="version">v2.2.0</span> · <a class="textlink" href="#plasma">${L('NEW · UKB-PPP 54k pQTL Atlas','新增 · UKB-PPP 54k 血浆蛋白与 pQTL')}</a></div>
  <h1>EvoCardioGI<br><i>PepAtlas</i></h1>
  <p class="subtitle">${L('Explore secreted micropeptides and kinase signaling across the heart–gut–liver axis.','探索心脏、肠道与肝脏之间的分泌微肽及其关联的激酶信号。')}</p>
  <form id="query" class="searchbar">${icon('glass',23)}<input id="homeQ" aria-label="${L('Search the atlas','检索图谱')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','输入基因、ORF ID、Ensembl ID 或序列')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','检索')}</button></form>
@@ -229,6 +229,25 @@ function openBySymbol(sym){const hit=idx(sym);if(hit)profile(hit);else searchFor
 function openLightbox(src){showDialog(`<div class="plate"><img alt="${L('Research figure','研究图表')}" src="${esc(src)}"></div>`,true);$('.plate img').onclick=e=>e.target.classList.toggle('zoom')}
 function profile(p){
  const clin=Object.entries(p.clin).filter(([,v])=>v!=null);
+ const m14Info=window.MOD14_DATA?.dossier_lookup?.[p.symbol]||null;
+ const m14Block=(()=>{
+  if(!m14Info) return '';
+  const bits=[];
+  if(m14Info.ms_proof) bits.push(`<p style="margin:4px 0;color:#14532d;font-weight:600;">${esc(m14Info.ms_proof)}</p>`);
+  if(m14Info.tier1_pqtls&&m14Info.tier1_pqtls.length){
+   bits.push(`<p style="margin:4px 0;font-weight:700;">${L('Tier-1 Isolated UKB-PPP 54k pQTL Bridges (≥25 kb from nearest coding gene, 0 Eldjarn ST36 pleiotropy):','Tier-1 孤立 UKB-PPP 54k 人群 pQTL 因果桥（距最近编码基因 ≥25 kb，无超级多效性混杂）：')}</p><ul style="margin:4px 0 6px 18px;padding:0;font-size:12.5px;">`+
+    m14Info.tier1_pqtls.slice(0,5).map(q=>{
+     const cx=[q.ir!=null?`IR r=${q.ir}`:'',q.sema!=null?`Sema=${q.sema}`:'',q.cd_hr!=null?`CD16yr HR=${q.cd_hr}`:'',q.clock?`${q.clock} Clock`:''].filter(Boolean).join(' · ');
+     return `<li><code>${esc(q.rsID)}</code> (${q.d_sep===0?'in-gene':Math.round(q.d_sep/1000)+' kb'} · PC ${esc(q.pc_gene)} ${q.d_pc>=1e6?(q.d_pc/1e6).toFixed(2)+' Mb':Math.round(q.d_pc/1000)+' kb'}) → <b>${esc(q.target)}</b> (${esc(q.type)}, β=${Number(q.beta)>=0?'+':''}${round(q.beta,3)}, -log₁₀P=${round(q.nlp,2)})${cx?' · <small>'+esc(cx)+'</small>':''}</li>`;
+    }).join('')+`</ul>`);
+  }
+  if(m14Info.platforms&&m14Info.platforms.length){
+   const cx=[m14Info.ir_r!=null?`IR r=${m14Info.ir_r}`:'',m14Info.sema_eff!=null?`Sema STEP1=${m14Info.sema_eff}`:'',m14Info.sema_wtind!=null?`Sema Wt-Indep=${m14Info.sema_wtind}`:'',m14Info.cd_hr!=null?`CD16yr HR=${m14Info.cd_hr}`:'',m14Info.cz67_n?`UKB67=${m14Info.cz67_n} dis`:'',m14Info.protage?'ProtAge204':'',m14Info.clock?`${m14Info.clock} Clock`:''].filter(Boolean).join(' · ');
+   bits.push(`<p style="margin:4px 0;"><b>${L('Detected plasma platforms','实测检出血浆蛋白平台')}:</b> ${esc(m14Info.platforms.join(', '))}${m14Info.n_domains?` · <b>${m14Info.n_domains}/6 ${L('population domains','人群表型域')}</b>`:''}</p>`+(cx?`<p style="margin:4px 0;font-size:12.5px;color:#0f766e;">${esc(cx)}</p>`:''));
+  }
+  if(!bits.length) return '';
+  return `<div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;"><h3 style="margin-top:0;font-size:14px;color:#14532d;">${L('Population Plasma Proteome & UKB-PPP 54k pQTL (Module 14 · v2.2.0)','人群血浆蛋白组与 UKB-PPP 54k pQTL 证据（Module 14 · v2.2.0）')}</h3>${bits.join('')}</div>`;
+ })();
  const metric=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
  const axes=['A','B'].map(d=>`<div><b>${d==='A'?L('Cardio to GI','心血管至胃肠肝'):L('GI to cardio','胃肠肝至心血管')}</b> ${p['is_gold'+d]?'<span class="gold">Gold</span>':''}<p>${axis(p,d)}</p>${p['dir'+d+'_fdr']!=null&&p['dir'+d+'_fdr']<.05?`<small>${p['dir'+d+'_prog'].replaceAll('_',' ')} · n = ${p['dir'+d+'_n']}</small>`:''}</div>`).join('');
  showDialog(`<div class="dossier"><div class="over">${p.host_track} · ${p.evo_tier.split(':')[0]} ${p.is_ms_peptidein?' · MS+':''}</div>
@@ -245,6 +264,7 @@ function profile(p){
  <p>${L('Spatial niche','空间区域')} · ${p.vis_niche||'—'}</p><p>${L('Mouse ortholog','小鼠直系同源基因')} · ${p.mouse_ortholog||'—'}</p></div></div>
  <h3>${L('Clinical cohorts','临床队列')}</h3><p class="note">${L('Disease vs. control','疾病组与对照组')} · log₂FC</p>
  ${clin.length?clin.map(([key,n])=>`<div class="clinical"><small>${key.replaceAll('_',' ')}</small><div><span style="width:${Math.abs(n)*48/Math.max(1,...clin.map(x=>Math.abs(x[1])))}%;${n<0?'right:50%;background:var(--gi)':'left:50%'}"></span></div><code>${n>0?'+':''}${round(n,3)}</code></div>`).join(''):`<p>${L('No cohort values in this record.','此记录没有队列数据。')}</p>`}
+ ${m14Block}
  ${p.construct?`<button class="outline" id="validation">${L('View validation data','查看验证资料')}</button>`:''}</div>`);
  drawHydropathyCanvas('kdCanvas',p.aa_seq,p.cleavage_site);
  $('#copySeq').onclick=()=>copyText(p.mature_seq,$('#copySeq'));
@@ -261,17 +281,17 @@ async function copyText(str,b){
 }
 
 
-const bundles=['evocardiogi_atlas_v1','mod6_convergence_rppa_v1_2','mod7_causal_firewalls_v1_5','mod8_epistasis_prm_v1_6','mod9_stoich_skyline_v1_7','mod10_network_sop_v1_8','mod11_firewall_eat_qpcr_v1_9','mod12_spatial_hippo_96well_v2_0','mod13_chamber_pancreas_translation_invivo_v2_1'];
+const bundles=['evocardiogi_atlas_v1','mod6_convergence_rppa_v1_2','mod7_causal_firewalls_v1_5','mod8_epistasis_prm_v1_6','mod9_stoich_skyline_v1_7','mod10_network_sop_v1_8','mod11_firewall_eat_qpcr_v1_9','mod12_spatial_hippo_96well_v2_0','mod13_chamber_pancreas_translation_invivo_v2_1','mod14_ukbppp_plasma_pqtl_v2_2'];
 function assetPath(name){return window.embeddedURL?window.embeddedURL(name):resources+name}
 function files(){
  $('#page').innerHTML=pageTitle(L('Download the public data, browse the figures or cite the original release.','下载公开数据、浏览研究图表或引用原始版本。'))+
- `<div class="downloads"><div><h3>${L('Atlas data','图谱数据')}</h3><p class="sub">${L('1,258 hosts · 36 tissue pairs · 350 feedback records','1,258 个宿主 · 36 个组织组合 · 350 条反馈环明细')}</p>
+ `<div class="downloads"><div><h3>${L('Atlas data','图谱数据')}</h3><p class="sub">${L('1,258 hosts · 36 tissue pairs · 350 feedback records · 56 Tier-1 UKB-PPP pQTLs','1,258 个宿主 · 36 个组织组合 · 350 条反馈环 · 56 条 Tier-1 UKB-PPP pQTL')}</p>
  <div class="actions"><button class="mainbtn" id="core">JSON</button><button class="outline" id="allCsv">CSV</button><a class="outline" href="${assetPath('pepatlas.sqlite')}" download="pepatlas.sqlite">SQLite</a></div>
  <details><summary>${L('All JSON files','全部 JSON 文件')}</summary>${bundles.map(x=>`<a class="link" href="${assetPath('data/'+x+'.json')}" download="${x}.json">${x}.json</a>`).join('')}</details></div>
- <div><h3>${L('Citation','引用')}</h3><p class="sub">Yu, Z. (2026). EvoCardioGI-PepAtlas, v2.1.0. <a class="link" href="https://doi.org/10.5281/zenodo.25224068" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25224068</a> · <a class="link" href="${original}" target="_blank" rel="noopener">${L('Official portal','官方网站')}</a></p>
+ <div><h3>${L('Citation','引用')}</h3><p class="sub">Yu, Z. (2026). EvoCardioGI-PepAtlas, v2.2.0. <a class="link" href="https://doi.org/10.5281/zenodo.25224068" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25224068</a> · <a class="link" href="${original}" target="_blank" rel="noopener">${L('Official portal','官方网站')}</a></p>
  <p>${L('Data & figures','数据与图表')} · CC BY 4.0 &nbsp; ${L('Code','代码')} · MIT</p>
- <p class="note">${L('Modular web atlas and normalized SQLite release of the public dataset. Upstream annotations retain their own terms.','模块化交互图谱与规范化 SQLite 公开数据库。上游注释各自的使用条款仍适用。')}</p><a class="link" href="${assetPath('CITATION.cff')}" download="CITATION.cff">CITATION.cff</a> &nbsp; <a class="link" href="${repoURL}/blob/main/LICENSE" target="_blank" rel="noopener">${L('License','许可协议')}</a></div></div>
- <h2>${L('Research figures','研究图表')}</h2><div class="gallery">${figs.map((f,i)=>`<div><button data-pic="${i}"><img loading="lazy" src="${assetPath('figures/'+f.fn)}" alt="${esc(L(f.en_t,f.zh_t))}"><span>${esc(L(f.en_t,f.zh_t))}</span></button><div class="actions"><a href="${assetPath('figures/'+f.fn)}" target="_blank" rel="noopener" class="link">PNG</a>${i>=12?`<a class="link" href="${assetPath('figures/'+f.fn.replace('.png','.pdf'))}" target="_blank" rel="noopener">PDF</a>`:''}</div></div>`).join('')}</div>`;
+ <p class="note">${L('Modular web atlas and normalized SQLite release (15 tables, 2 views) including Module 14 UKB-PPP 54k population plasma proteome & pQTL tables. Upstream annotations retain their own terms.','模块化交互图谱与规范化 SQLite 公开数据库（15 表 2 视图），含 Module 14 UKB-PPP 54k 人群血浆蛋白组与 pQTL 因果表。上游注释各自条款继续适用。')}</p><a class="link" href="${assetPath('CITATION.cff')}" download="CITATION.cff">CITATION.cff</a> &nbsp; <a class="link" href="${repoURL}/blob/main/LICENSE" target="_blank" rel="noopener">${L('License','许可协议')}</a></div></div>
+ <h2>${L('Research figures','研究图表')}</h2><div class="gallery">${figs.map((f,i)=>`<div><button data-pic="${i}"><img loading="lazy" src="${assetPath('figures/'+f.fn)}" alt="${esc(L(f.en_t,f.zh_t))}"><span>${esc(L(f.en_t,f.zh_t))}</span></button><div class="actions"><a href="${assetPath('figures/'+f.fn)}" target="_blank" rel="noopener" class="link">PNG</a>${i>=12?`<a class="link" href="${assetPath('figures/'+f.fn.replace('.png','.pdf'))}" target="_blank" rel="noopener">PDF</a>`:''}${i===18?`<a class="link" href="${assetPath('figures/'+f.fn.replace('.png','.svg'))}" target="_blank" rel="noopener">SVG</a>`:''}</div></div>`).join('')}</div>`;
  $('#core').onclick=()=>download(bundles[0]+'.json',JSON.stringify(DATA),'application/json');
  $('#allCsv').onclick=()=>exportCSV(peptide,Object.keys(peptide[0]).filter(k=>!['clin','sc_prof','org_tpm','construct'].includes(k)),'peptide-hosts');
  $$('.gallery button').forEach(b=>b.onclick=()=>{
@@ -288,6 +308,7 @@ function advanced(){
  if(route==='convergence'){
   [renderMod6ConvergenceTab,renderMod7FirewallBlock,renderMod8EpistasisPrmBlock,renderMod9StoichSkylineBlock,renderMod10NetworkSopBlock,renderMod11FirewallEatQpcrBlock,renderMod12SpatialHippo96WellBlock].forEach(f=>f());
  }
+ if(route==='plasma')renderMod14PlasmaPqtlTab();
 }
 function render(){
  document.documentElement.lang=L('en','zh-CN');

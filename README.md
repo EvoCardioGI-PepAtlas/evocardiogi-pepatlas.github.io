@@ -1,14 +1,15 @@
-# EvoCardioGI-PepAtlas (v2.1.0)
+# EvoCardioGI-PepAtlas (v2.2.0)
 
 [![Live Portal](https://img.shields.io/badge/Live_Web_Portal-GitHub_Pages-16a34a?style=flat-square&logo=github)](https://evocardiogi-pepatlas.github.io/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25224068.svg)](https://doi.org/10.5281/zenodo.25224068)
-[![Release](https://img.shields.io/badge/Release-v2.1.0-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases)
-[![SQLite](https://img.shields.io/badge/SQLite-pepatlas.sqlite_(5.2_MB)-0f766e?style=flat-square)](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
+[![Release](https://img.shields.io/badge/Release-v2.2.0-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases)
+[![SQLite](https://img.shields.io/badge/SQLite-pepatlas.sqlite_(15_tables)-0f766e?style=flat-square)](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
 [![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-b45309?style=flat-square)](./LICENSE)
 
 > **Official Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
+> **NEW in v2.2.0 (Module 14)**: [`#plasma`](https://evocardiogi-pepatlas.github.io/#plasma) — UKB-PPP 54,219-Adult Population Plasma Proteome & pQTL Atlas (13 landmark 2023–2026 cohorts, 10,000-permutation matched-background convergence, GENCODE v46 coding-firewall isolating 56 Tier-1 non-coding SEP pQTLs across 9 Gold loci, Figure 18 450-DPI PNG/PDF/SVG)  
 > **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions)  
-> **Open JSON API & SQLite**: [`data/evocardiogi_atlas_v1.json`](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json) · [`pepatlas.sqlite`](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
+> **Open JSON API & SQLite**: [`data/evocardiogi_atlas_v1.json`](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json) · [`data/mod14_ukbppp_plasma_pqtl_v2_2.json`](https://evocardiogi-pepatlas.github.io/data/mod14_ukbppp_plasma_pqtl_v2_2.json) · [`pepatlas.sqlite`](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
 
 ## 打开与部署
 

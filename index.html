@@ -231,6 +231,51 @@
 
 
 
+  </section>
+
+  <!-- WS8 (v2.2.0): MODULE 14 · UKB-PPP 54,219-ADULT POPULATION PLASMA PROTEOME & pQTL ATLAS -->
+  <section id="view-plasma" class="advanced" hidden>
+    <div class="kpi-grid" id="mod14KpiGrid" style="margin-bottom:20px;margin-top:0;"></div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-title" id="mod14FigTitle">Figure 18 · Multi-Cohort Population Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence &amp; UKB-PPP (n = 54,219) Coding-Firewall pQTL Atlas</div>
+          <div class="card-desc" id="mod14FigDesc">Computed directly from 13 landmark 2023–2026 plasma proteomics cohorts (40 SHA-256 verified files, 717.9 MB) and GENCODE v46 hg38. Click image to zoom.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.pdf" target="_blank" rel="noopener">Vector PDF</a>
+          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.svg" target="_blank" rel="noopener">SVG</a>
+          <a class="btn-outline" href="./data/mod14_ukbppp_plasma_pqtl_v2_2.json" download="mod14_ukbppp_plasma_pqtl_v2_2.json">Module 14 JSON</a>
+        </div>
+      </div>
+      <img loading="lazy" src="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png" alt="Figure 18" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
+    </div>
+
+    <div class="card">
+      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+        <div>
+          <div class="card-title" id="mod14StudioTitle">Module 14 Interactive Explorer · Cross-Platform Blind Spot, Multi-Cohort Convergence &amp; Tier-1 Human pQTL Causal Bridges</div>
+          <div class="card-desc" id="mod14StudioDesc">Filter across all 4 forensic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="mod14ViewMode" class="f-ctrl" style="width:335px;" onchange="renderMod14PlasmaPqtlTab()">
+            <option value="tier1_pqtl">Pillar III · Tier-1 Isolated Gold/Track-A pQTL Causal Bridges (56)</option>
+            <option value="blindspot">Pillar I · Cross-Platform Blind-Spot Audit (Olink, SomaScan, Mag-Net MS)</option>
+            <option value="convergence">Pillar II · 10,000-Perm Convergence &amp; Multi-Domain Dual-Coding Hubs</option>
+            <option value="rare_exwas">Pillar IV · Track-B cis/trans-pQTLs &amp; Dhindsa 2023 Rare-Variant Collapsing</option>
+          </select>
+          <input id="mod14Search" class="f-ctrl" style="width:185px;" placeholder="LINC02987, GIP, ADGRG1..." oninput="renderMod14PlasmaPqtlTab()" />
+          <button class="btn-outline" onclick="downloadMod14Tier1Csv()" id="btnMod14Tier1Csv">Tier-1 pQTL CSV (56)</button>
+          <button class="btn-outline" onclick="downloadMod14ConvergentCsv()" id="btnMod14ConvCsv">Convergent Hubs CSV (50)</button>
+        </div>
+      </div>
+      <div id="mod14SubNote" style="margin-top:8px;font-size:12px;color:#475569;line-height:1.55;"></div>
+      <div class="table-wrap" style="margin-top:10px;max-height:540px;overflow-y:auto;">
+        <table class="data-table" id="mod14DynamicTable"></table>
+      </div>
+      <div id="mod14ProvenanceFoot" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:#64748b;line-height:1.5;"></div>
+    </div>
   </section></div></main>
 <footer></footer>
 <dialog id="detail"></dialog>
@@ -244,6 +289,7 @@
 <script src="./assets/mod10_network_sop_data.js"></script>
 <script src="./assets/mod11_firewall_eat_qpcr_data.js"></script>
 <script src="./assets/mod12_spatial_hippo_96well_data.js"></script>
+<script src="./assets/mod14_ukbppp_plasma_pqtl_data.js"></script>
 <script src="analysis.js"></script>
 <script src="atlas.js"></script>
 </body></html>

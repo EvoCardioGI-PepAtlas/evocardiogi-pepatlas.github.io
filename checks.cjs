@@ -38,20 +38,30 @@ for(const d of ['A','B'])for(const {cv:c,gi:g} of pairs){
  const matches=peptide.filter(p=>p.host_track==='Track-A'&&p['dir'+d+'_src']===(d==='A'?c:g)&&p['dir'+d+'_tgt']===(d==='A'?g:c)&&p['dir'+d+'_fdr']!=null&&p['dir'+d+'_fdr']<.05);
  assert.equal(list.length,matches.length);
 }
-assert.equal(figs.length,18);
+assert.equal(figs.length,19);
 for(const f of figs)read('figures/'+f.fn);
 for(const file of bundles)JSON.parse(read('data/'+file+'.json'));
+assert.equal(MOD14_DATA.pillar3_pqtl_firewall.tier1_isolated_pqtls.length,56);
+assert.equal(MOD14_DATA.pillar1_blindspot_audit.platform_table.length,7);
 for(currentLang of ['zh','en']){
  for(const k of Object.keys(labels())){
   location.hash='#'+k;render();assert.ok($('#page').innerHTML.length>40,k);
   if(k==='map')assert.equal(($('#page').innerHTML.match(/class="tile"/g)||[]).length,36);
   if(k==='home')assert.ok($('#featurebox').innerHTML.includes('PPP1R14B-AS1'));
+  if(k==='plasma'){
+   assert.ok($('#mod14DynamicTable').innerHTML.includes('LINC02987'));
+   assert.ok($('#mod14DynamicTable').innerHTML.includes('GIP'));
+  }
  }
  for(const p of peptide){
   profile(p);assert.ok($('#detail').innerHTML.includes(p.ensg));
   assert.ok(!$('#detail').innerHTML.includes('NaN'));
+  if(p.symbol==='LINC02987'){
+   assert.ok($('#detail').innerHTML.includes('rs141825592'));
+   assert.ok($('#detail').innerHTML.includes('GIP'));
+  }
  }
 }
-console.log('All eight views in both languages, 1,258 profiles, 72 directional tissue pair checks, query filters, figure and JSON links passed.');
+console.log('All nine views (incl. Module 14 Plasma/pQTL) in both languages, 1,258 profiles, 72 directional tissue pair checks, 56 Tier-1 pQTLs, 19 figures and 10 JSON bundles passed.');
 }`,context);
 

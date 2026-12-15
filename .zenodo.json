@@ -1,11 +1,11 @@
 {
-  "title": "EvoCardioGI-PepAtlas (v2.1.0): Evolutionarily Stratified Bidirectional Non-Canonical Secreted Micropeptide Atlas Across the Human Heart-Digestive-Liver Axis",
-  "version": "2.1.0",
+  "title": "EvoCardioGI-PepAtlas (v2.2.0): Evolutionarily Stratified Bidirectional Non-Canonical Secreted Micropeptide Atlas & UKB-PPP 54k Population Plasma Proteome/pQTL Resource",
+  "version": "2.2.0",
   "upload_type": "dataset",
   "publication_date": "2026-12-15",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "Official modular zero-backend web portal (https://evocardiogi-pepatlas.github.io/), normalized relational SQLite database (pepatlas.sqlite, 12 tables and 2 views), open multi-omics JSON APIs (mod6–mod13), 18 publication figures (450-DPI PNG and vector PDF), falsifiable '5+1' RNA/peptide uncoupling plasmid blueprints, multi-cohort clinical ROC diagnostics, AlphaFold Kinome cross-organ signaling mediation atlas, and TCGA RPPA phosphoproteomic benchmarks decoding bidirectional non-canonical secreted micropeptides across 14 human cardiovascular and digestive/hepatic organs.",
+  "description": "Official modular zero-backend web portal (https://evocardiogi-pepatlas.github.io/), normalized relational SQLite database (pepatlas.sqlite, 15 tables and 2 views), open multi-omics JSON APIs (mod6–mod14), 19 publication figures (450-DPI PNG, vector PDF and SVG), and Module 14 integrating 13 landmark 2023–2026 population plasma proteomics cohorts (UKB-PPP n=54,219, deCODE, Kjærgaard 2026 multi-platform insulin resistance, Maretty 2025 semaglutide STEP 1/2, Oh/Wang/Ding/Argentieri organ & cellular aging clocks, Carrasco-Zanini 67-disease panels, Shah heart failure, Feng 16-year Crohn's disease) with GENCODE v46 coding-firewall Tier-1 trans-pQTL causal bridges.",
   "creators": [
     {
       "name": "Yu, Z.",
@@ -20,7 +20,13 @@
     "primate evolution",
     "AlphaFold Kinome",
     "FAM20C",
-    "cardiovascular-digestive crosstalk"
+    "cardiovascular-digestive crosstalk",
+    "plasma proteomics",
+    "UKB-PPP",
+    "pQTL",
+    "Olink Explore",
+    "SomaScan",
+    "Mag-Net EV proteomics"
   ],
   "related_identifiers": [
     {

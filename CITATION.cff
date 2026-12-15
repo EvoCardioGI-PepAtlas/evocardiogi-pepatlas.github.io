@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis"
 message: "If you use EvoCardioGI-PepAtlas datasets, micropeptide constructs, or the in-browser secretome/kinome predictor in your research, please cite this resource as below."
 type: dataset
-version: "2.1.0"
+version: "2.2.0"
 doi: "10.5281/zenodo.25224068"
 date-released: "2026-12-15"
 url: "https://evocardiogi-pepatlas.github.io/"
@@ -20,8 +20,9 @@ abstract: >-
   Entero/Hepato-SEPs), covariate-residualized paired-donor cross-organ modeling
   across 5,612 transcriptomes from 919 GTEx v8 donors, 1,559,010 human cardiac
   single cells/nuclei, 14,976 spatial Visium spots, multi-cohort clinical ROC
-  diagnostics (n = 1,262), and 15,991 AlphaFold Kinome cross-organ signaling
-  mediation triads.
+  diagnostics (n = 1,262), 15,991 AlphaFold Kinome cross-organ signaling
+  mediation triads, and Module 14 population plasma proteomics & UKB-PPP (n = 54,219)
+  coding-firewall pQTL integration across 13 landmark 2023-2026 cohorts.
 keywords:
   - "non-canonical micropeptide"
   - "small open reading frame"

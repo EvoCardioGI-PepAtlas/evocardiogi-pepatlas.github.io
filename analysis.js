@@ -1245,5 +1245,138 @@ const figs = [
       zh_t: 'Figure 17 · 14,976 点心梗空间双极化与 CRISPRi/TEvar、7,303 例 RPPA NF-κB/Hippo-YAP/FOXO3a/Caveolin-1 蛋白轴、心肝双器官 PGC-1α/PINK1/酮体 BDH1 与前瞻性临床结局及 32 项试剂订购与三板 96 孔排布蓝图',
       zh_d: '14,976 点心梗 10x Visium 空间双极重塑（61.18% 黄金微肽呈梗死边界区 IZ/BZ 应激极 vs 正常心室/心外膜稳态极分离）、心肌细胞 LINC01405 CRISPRi 核糖体翻译调控（P=7.6e-16）与跨物种 TEvar（a）；7,303 例 RPPA 揭示保护微肽强抑炎性衰老总开关 NF-κB p65_pS536、拮抗 FAM20C→YAP 与 FOXO3A_pS318/321⊥FOXO3A 出核失活并偶联 Caveolin-1 内吞微区（P=1.3e-75；b）；心肝双器官线粒体生发 PGC-1α/自噬 PINK1/酮体氧化酶 BDH1 协同崩解与 Galectin-3/GDF15 激增，以及 5 折交叉验证预测 UC 静脉激素抢救（AUC=0.838）、第 4 周未缓解（0.600）与 CD 内镜深溃疡（0.696；c）；32 项试剂精确摩尔复溶体积（1.0 mg→1.0 mM）与三块标准 96 孔板排布总纲（d）。'
     }
+    ,{
+      fn: 'Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png',
+      en_t: 'Figure 18 · Multi-Cohort Human Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence & UKB-PPP (n = 54,219) Coding-Firewall pQTL Atlas (Module 14 · v2.2.0)',
+      en_d: 'ENSG-audited cross-platform coverage across Olink Explore 3072/HT, SomaScan 7K, Mag-Net EV-MS & Neat LC-MS proving a 100.0% affinity blind spot on Track-A SEPs (0/110 Gold) while empirically rescuing Gold IDI2-AS1 (Q9NZ38) by LC-MS and 541/993 Track-B dual-coding hosts (a); 10,000-permutation matched-background convergence showing orthogonal depletion of Track-B in Wang 2026 (OR=0.33, q=0.008), Ding 2026 (OR=0.52, q=0.033) & Oh 2025 organ clocks alongside strong downstream effector convergence on insulin resistance (Kjærgaard 2026 MWU q=0.033, OR=4.28; b); chromosome/length-matched UKB-PPP pQTL enrichment (FE=1.38x at 0 kb, p=0.044) & GENCODE v46 confounder firewall isolating 56 Tier-1 non-coding SEP pQTLs with 0/56 Eldjarn ST36 pleiotropy (c); prioritized Gold Track-A trans-pQTL bridges including LINC02987→GIP (1.36 Mb desert), LINC00511→GAST/GHRL, MEG3→PLA2G1B/CTRB1 & CASC19→IL15 (d).',
+      zh_t: 'Figure 18 · 多队列人群血浆蛋白组硬件盲区审计、10,000 次置换跨队列汇聚与 UKB-PPP 54,219 人编码基因防火墙 pQTL 因果图谱（Module 14 · v2.2.0）',
+      zh_d: '经 ENSG 核查的 Olink Explore 3072/HT、SomaScan 7K、Mag-Net 囊泡质谱与 Neat 质谱覆盖审计，实证商业亲和平台对 Track-A 微肽存在 100.0% 硬件盲区（0/110 Gold），同时证实 Gold 微肽 IDI2-AS1 (Q9NZ38) 已被质谱于人血浆直接检出并覆盖 541/993 Track-B 双编码宿主（a）；10,000 次匹配背景置换揭示 Track-B 在 Wang 2026（OR=0.33, q=0.008）、Ding 2026（OR=0.52, q=0.033）与 Oh 2025 器官衰老时钟中呈正交耗竭，而下游效应蛋白轴强汇聚于 Kjærgaard 2026 胰岛素抵抗（MWU q=0.033, OR=4.28；b）；染色体与长度匹配置换显示 Track-A 显著富集 UKB-PPP pQTL（±0 kb FE=1.38×, p=0.044），经 GENCODE v46 编码基因防火墙筛出 56 条 Tier-1 孤立非编码位点 pQTL（Eldjarn ST36 超级多效性重叠 0/56；c）；核心 Gold 因果桥包括 LINC02987→GIP（1.36 Mb 基因荒漠）、LINC00511→GAST/GHRL、MEG3→PLA2G1B/CTRB1 与 CASC19→IL15（d）。'
+    }
   ];
+
+function _m14Esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function _m14Fmt(v,d=3){return (v==null||Number.isNaN(Number(v)))?'—':Number(v).toFixed(d);}
+function _m14P(v){if(v==null||Number.isNaN(Number(v)))return '—';const n=Number(v);return n<0.001?n.toExponential(2):n.toFixed(4);}
+function _m14GeneBtn(sym){
+  const s=_m14Esc(sym);
+  if(typeof idx==='function' && idx(sym)) return `<button class="gene" data-id="${_m14Esc(idx(sym).ensg)}">${s}</button>`;
+  return `<b>${s}</b>`;
+}
+function _m14Dist(bp){
+  if(bp==null) return '—';
+  const n=Number(bp);
+  if(n===0) return '0 bp (in-gene)';
+  if(n>=1e6) return (n/1e6).toFixed(2)+' Mb';
+  if(n>=1e3) return (n/1e3).toFixed(1)+' kb';
+  return n+' bp';
+}
+
+function downloadMod14Tier1Csv(){
+  const M14=window.MOD14_DATA; if(!M14) return;
+  const rows=M14.pillar3_pqtl_firewall.tier1_isolated_pqtls||[];
+  if(!rows.length) return;
+  const cols=Object.keys(rows[0]);
+  if(typeof exportCSV==='function') exportCSV(rows,cols,'evocardiogi_mod14_ukbppp_tier1_isolated_pqtls_v2_2');
+}
+function downloadMod14ConvergentCsv(){
+  const M14=window.MOD14_DATA; if(!M14) return;
+  const rows=M14.pillar2_population_convergence.top_convergent_proteins||[];
+  if(!rows.length) return;
+  const cols=Object.keys(rows[0]);
+  if(typeof exportCSV==='function') exportCSV(rows,cols,'evocardiogi_mod14_multicohort_convergent_hubs_v2_2');
+}
+
+function renderMod14PlasmaPqtlTab(){
+  const M14=window.MOD14_DATA; if(!M14) return;
+  const kpiEl=document.getElementById('mod14KpiGrid');
+  const tbl=document.getElementById('mod14DynamicTable');
+  const subNote=document.getElementById('mod14SubNote');
+  const provFoot=document.getElementById('mod14ProvenanceFoot');
+  const modeSel=document.getElementById('mod14ViewMode');
+  const qEl=document.getElementById('mod14Search');
+  if(!kpiEl||!tbl) return;
+  const mode=(modeSel&&modeSel.value)?modeSel.value:'tier1_pqtl';
+  const q=(qEl&&qEl.value)?qEl.value.trim().toUpperCase():'';
+  const K=M14.kpi_headline;
+
+  // Bilingual titles & controls
+  const tFig=document.getElementById('mod14FigTitle'), dFig=document.getElementById('mod14FigDesc');
+  const tSt=document.getElementById('mod14StudioTitle'), dSt=document.getElementById('mod14StudioDesc');
+  if(tFig) tFig.textContent=L('Figure 18 · Multi-Cohort Population Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence & UKB-PPP (n = 54,219) pQTL Atlas','Figure 18 · 多队列人群血浆蛋白盲区审计、10,000 次置换汇聚与 UKB-PPP 54,219 人编码防火墙 pQTL 因果图谱');
+  if(dFig) dFig.textContent=L('Computed from 13 landmark 2023–2026 plasma cohorts (40 SHA-256 verified files, 717.9 MB) & GENCODE v46 hg38 (seed = 20261215). Click figure to zoom.','100% 实时计算自 13 篇 2023–2026 年高分人群血浆蛋白组文献原始附表（40 个 SHA-256 校验文件，717.9 MB）与 GENCODE v46 hg38。点击图片放大预览。');
+  if(tSt) tSt.textContent=L('Module 14 Interactive Studio · Cross-Platform Blind Spot, Convergence & Tier-1 Human pQTL Causal Bridges','Module 14 交互分析工作台 · 跨平台盲区、多队列人群汇聚与 Tier-1 人类 pQTL 因果桥');
+  if(dSt) dSt.textContent=L('Switch between 4 audited pillars; click any EvoCardioGI host symbol to open its full micropeptide dossier.','切换四大已核查支柱；点击任意 EvoCardioGI 宿主基因符号可直接打开完整微肽档案。');
+  const b1=document.getElementById('btnMod14Tier1Csv'), b2=document.getElementById('btnMod14ConvCsv');
+  if(b1) b1.textContent=L('Tier-1 pQTL CSV (56)','导出 Tier-1 pQTL CSV (56)');
+  if(b2) b2.textContent=L('Convergent Hubs CSV (50)','导出多域汇聚蛋白 CSV (50)');
+
+  // KPI cards
+  const kpis=[
+    {v:'100.0%',l:L('Track-A Affinity Blind Spot','Track-A 商业亲和盲区'),s:L('0/110 Gold on Olink 3072 & SomaScan 7K · IDI2-AS1 rescued by LC-MS','Olink 3072 / SomaScan 7K 覆盖 0/110 Gold · IDI2-AS1 由质谱检出'),c:'#b91c1c'},
+    {v:`${K.trackB_detected_any_n}/993`,l:L('Track-B Dual-Coding Hosts','Track-B 双编码血浆检出'),s:L(`${K.trackB_detected_any_pct}% across platforms · +${K.magnet_rescued_trackB_missed_by_olink3072} rescued by Mag-Net EV-MS`,`跨平台检出 ${K.trackB_detected_any_pct}% · Mag-Net 囊泡质谱补盲 +${K.magnet_rescued_trackB_missed_by_olink3072} 个`),c:'#1d4ed8'},
+    {v:`OR ${K.effectors_ir_5plat_or} / ${K.trackB_wang2026_clock_or}`,l:L('IR Convergence vs. Clock Orthogonality','胰岛素抵抗汇聚 vs. 时钟正交'),s:L(`Effectors IR MWU q=${K.effectors_ir_mwu_q.toFixed(3)} · Track-B Clock q=${K.trackB_wang2026_clock_q}`,`效应蛋白 IR 连续检验 q=${K.effectors_ir_mwu_q.toFixed(3)} · Track-B 衰老时钟正交耗竭 q=${K.trackB_wang2026_clock_q}`),c:'#0f766e'},
+    {v:`${K.tier1_isolated_pqtl_n} pQTLs`,l:L('Tier-1 Isolated Non-Coding SEPs','Tier-1 孤立非编码 SEP 因果桥'),s:L(`${K.tier1_isolated_loci_n} loci (${K.tier1_isolated_gold_n} Gold) · >25 kb to PC · 0/56 Eldjarn ST36 pleiotropy`,`${K.tier1_isolated_loci_n} 位点（${K.tier1_isolated_gold_n} Gold）· 距编码基因 >25 kb · 0/56 超级多效性`),c:'#15803d'}
+  ];
+  kpiEl.innerHTML=kpis.map(k=>`<div class="kpi-card" style="border-top:3px solid ${k.c};"><div class="kpi-val" style="color:${k.c};">${k.v}</div><div class="kpi-lbl">${k.l}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+  if(mode==='tier1_pqtl'){
+    const rows=(M14.pillar3_pqtl_firewall.tier1_isolated_pqtls||[]).filter(r=>!q||[r.sep_symbol,r.rsID,r.target_protein,r.nearest_gencode_pc_gene,r.target_Wang2026_OrganClock].some(x=>String(x||'').toUpperCase().includes(q)));
+    if(subNote) subNote.innerHTML=L(
+      `<b>Strict GENCODE v46 Confounder Firewall (±50 kb, 321 total Track-A associations):</b> 56 Tier-1 isolated non-coding SEP pQTLs (18 loci, 9 Gold, <b>0/56 Eldjarn ST36 pleiotropy</b>, ≥25 kb from nearest coding gene) · 51 Tier-2 shared antisense/divergent loci (&lt;25 kb) · 214 Tier-3 coding-body/MHC/pleiotropic hits excluded from causal claims. Track-A genomic enrichment vs 10,000 chr/length-matched lncRNAs: <b>FE = 1.38× (p = 0.044) at ±0 kb</b>.`,
+      `<b>严格 GENCODE v46 编码基因混杂防火墙（±50 kb 共 321 条 Track-A 关联）：</b>筛出 56 条 Tier-1 孤立非编码微肽 pQTL（18 个位点，9 个 Gold，<b>Eldjarn ST36 超级多效性重叠 0/56</b>，距最近编码基因 ≥25 kb）；其余 51 条 Tier-2 共享反义位点与 214 条 Tier-3 编码体/MHC/多效性混杂已严格分层隔离。Track-A 精确基因体（±0 kb）相对 10,000 次染色体与长度匹配 lncRNA 零模型显著富集 <b>FE = 1.38×（p = 0.044）</b>。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('SEP Host','微肽宿主')}</th><th>${L('rsID (hg38)','哨兵变异')}</th><th>${L('Dist to SEP','距微肽基因')}</th><th>${L('Nearest Coding Gene','最近蛋白编码基因')}</th><th>${L('Type','类型')}</th><th>${L('Target Plasma Protein','调控血浆蛋白')}</th><th>β</th><th>-log₁₀P</th><th>${L('Multi-Cohort Clinical / Drug Links','多队列人群临床与药物映射')}</th></tr></thead><tbody>`+
+      rows.map(r=>{
+        const tags=[];
+        if(r.target_IR_Mval_r!=null) tags.push(`<span style="background:#fef3c7;color:#92400e;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:700;">IR r=${Number(r.target_IR_Mval_r)>=0?'+':''}${Number(r.target_IR_Mval_r).toFixed(2)}</span>`);
+        if(r.target_Sema_STEP1_eff!=null) tags.push(`<span style="background:#d1fae5;color:#065f46;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:700;">Sema ${Number(r.target_Sema_STEP1_eff)>=0?'+':''}${Number(r.target_Sema_STEP1_eff).toFixed(2)}</span>`);
+        if(r.target_Crohn16yr_HR!=null) tags.push(`<span style="background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:700;">CD16yr HR=${Number(r.target_Crohn16yr_HR).toFixed(2)}</span>`);
+        if(r.target_Wang2026_OrganClock) tags.push(`<span style="background:#ede9fe;color:#5b21b6;padding:2px 6px;border-radius:6px;font-size:11px;font-weight:700;">${_m14Esc(r.target_Wang2026_OrganClock)} Clock</span>`);
+        const bCol=Number(r.beta)>=0?'#b91c1c':'#1d4ed8';
+        return `<tr><td>${_m14GeneBtn(r.sep_symbol)}${r.is_gold?' <span class="gold">Gold</span>':''}</td><td class="mono">${_m14Esc(r.rsID)}<br><small style="color:#64748b;">${_m14Esc(r.chrom)}:${r.snp_pos_hg38}</small></td><td class="mono">${_m14Dist(r.dist_to_sep_gene_bp)}</td><td class="mono">${_m14Esc(r.nearest_gencode_pc_gene)} (${_m14Dist(r.dist_to_nearest_pc_bp)})</td><td>${_m14Esc(r.pqtl_type)}</td><td><b>${_m14Esc(r.target_protein)}</b></td><td class="mono" style="color:${bCol};font-weight:700;">${Number(r.beta)>=0?'+':''}${_m14Fmt(r.beta,3)}</td><td class="mono" style="font-weight:700;">${_m14Fmt(r.neg_log10_p,2)}</td><td><div style="display:flex;gap:4px;flex-wrap:wrap;">${tags.length?tags.join(''):'<span style="color:#94a3b8;">—</span>'}</div></td></tr>`;
+      }).join('')+`</tbody>`;
+  } else if(mode==='blindspot'){
+    const rows=(M14.pillar1_blindspot_audit.platform_table||[]).filter(r=>!q||r.platform_label.toUpperCase().includes(q)||r.platform_key.toUpperCase().includes(q));
+    const fn=M14.pillar1_blindspot_audit.forensic_notes;
+    if(subNote) subNote.innerHTML=L(
+      `<b>UniProt / ENSG Forensic Audit:</b> ${fn.eif2ak3_collision_removed} Verified human-plasma lncRNA proteins: <b>${fn.verified_lncrna_plasma_proteins.join(' · ')}</b>. Mag-Net EV-MS rescues <b>103 Track-B hosts missed by Olink 3072</b> (e.g., ${fn.magnet_rescued_examples.slice(0,10).join(', ')}).`,
+      `<b>UniProt / ENSG 法医级核查：</b>已剔除 Track-A <code>EIF2AK3</code>（<code>ENSG00000287686</code>）与经典激酶 <code>PERK</code>（<code>ENSG00000172071</code>）同名碰撞；真实人血浆 lncRNA 蛋白实证包括 <b>${fn.verified_lncrna_plasma_proteins.join(' · ')}</b>；Mag-Net 囊泡质谱额外补盲 <b>103 个被 Olink 3072 遗漏的 Track-B 双编码宿主</b>（如 ${fn.magnet_rescued_examples.slice(0,10).join(', ')}）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Plasma Platform','血浆蛋白平台')}</th><th>${L('Measured Genes','实测基因数')}</th><th>${L('GENCODE PC','编码背景覆盖')}</th><th>${L('Track-A Gold (n=110)','Track-A Gold (110)')}</th><th>${L('Track-A All (n=265)','Track-A 全部 (265)')}</th><th>${L('Track-A Blind Spot','Track-A 盲区')}</th><th>${L('Track-B Dual-Coding (993)','Track-B 双编码 (993)')}</th><th>${L('Effectors (43)','效应蛋白 (43)')}</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr><td><b>${_m14Esc(r.platform_label)}</b></td><td class="mono">${r.unique_hgnc.toLocaleString('en-US')}</td><td class="mono">${r.gencode_pc_cov_pct.toFixed(1)}%</td><td class="mono" style="font-weight:700;color:${r.trackA_gold_hit>0?'#15803d':'#b91c1c'};">${r.trackA_gold_hit} (${r.trackA_gold_pct.toFixed(1)}%)</td><td class="mono">${r.trackA_all_hit} (${r.trackA_all_pct.toFixed(1)}%)</td><td class="mono" style="font-weight:800;color:#b91c1c;">${r.trackA_blindspot_pct.toFixed(2)}%</td><td class="mono" style="color:#1d4ed8;font-weight:700;">${r.trackB_hit} (${r.trackB_pct.toFixed(1)}%)</td><td class="mono" style="color:#0f766e;font-weight:700;">${r.effectors_hit} (${r.effectors_pct.toFixed(1)}%)</td></tr>`).join('')+`</tbody>`;
+  } else if(mode==='convergence'){
+    const hubs=(M14.pillar2_population_convergence.top_convergent_proteins||[]).filter(r=>!q||[r.symbol,r.evogi_role,r.CZ67_diseases,r.Wang2026_OrganClock,r.Oh2025_OrganClock].some(x=>String(x||'').toUpperCase().includes(q)));
+    if(subNote) subNote.innerHTML=L(
+      `<b>10,000-Permutation Matched-Platform Background Highlights:</b> (1) Unbiased Track-B hosts (n=993) are <b>significantly depleted</b> in canonical organ/cell aging clocks (Wang 2026 OR=0.33, q=0.0082; Ding 2026 OR=0.52, q=0.033; Oh 2025 OR=0.44, p=0.0095) → orthogonal signal layer (7/9 = 77.8% GTEx organ-origin match). (2) Downstream effectors converge strongly on <b>Kjærgaard 2026 Insulin Resistance</b> (continuous MWU p=0.0012, q=0.033; 5-plat OR=4.28, p=0.0057; acute clamp OR=3.78, p=0.0098). (3) Relay kinases (n=35) are null in circulation (all q=1.0) except secreted activator <b>FAM20A</b> (IR r=-0.505).`,
+      `<b>10,000 次严格匹配背景置换要点：</b>（1）无偏 Track-B 宿主在三大独立器官/细胞衰老时钟中呈 2–3 倍显著耗竭（Wang 2026 OR=0.33, q=0.0082；Ding 2026 OR=0.52, q=0.033；Oh 2025 OR=0.44, p=0.0095）→ 属非冗余正交调控层（重叠蛋白 7/9 = 77.8% 组织起源一致）；（2）下游效应蛋白强汇聚于 <b>Kjærgaard 2026 胰岛素抵抗</b>（连续 MWU p=0.0012, q=0.033；五平台 OR=4.28, p=0.0057；钳夹 OR=3.78）；（3）胞内接力激酶在循环血浆呈整体阴性（全部 q=1.0），惟分泌激酶激活子 <b>FAM20A</b> 与胰岛素抵抗强负相关（r=-0.505）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Protein','蛋白')}</th><th>${L('EvoCardioGI Role','EvoCardioGI 角色')}</th><th>${L('Domains','命中域')}</th><th>${L('IR M-val r','胰岛素抵抗 r')}</th><th>${L('Sema STEP1 (Wt-Indep)','司美格鲁肽 (体重独立)')}</th><th>${L('Crohn 16yr HR','16年克罗恩 HR')}</th><th>${L('UKB 67-Dis','UKB 67病预测')}</th><th>${L('Aging Clock','衰老时钟')}</th></tr></thead><tbody>`+
+      hubs.map(r=>{
+        const sema=r.Sema_STEP1_Obesity_eff!=null?`${Number(r.Sema_STEP1_Obesity_eff)>=0?'+':''}${_m14Fmt(r.Sema_STEP1_Obesity_eff,3)}`+(r.Sema_STEP1_WeightIndep_eff!=null?` (<b>${Number(r.Sema_STEP1_WeightIndep_eff)>=0?'+':''}${_m14Fmt(r.Sema_STEP1_WeightIndep_eff,3)}</b>)`:''):'—';
+        const clk=[r.Argentieri2024_ProtAge204?'ProtAge204':'',r.Wang2026_OrganClock||r.Oh2025_OrganClock||''].filter(Boolean).join(' · ')||'—';
+        return `<tr><td>${_m14GeneBtn(r.symbol)}</td><td><small>${_m14Esc(r.evogi_role)}</small></td><td class="mono" style="font-weight:800;color:#0f766e;">${r.n_pop_domains}/6</td><td class="mono">${r.IR_All5Plat_Mval_r!=null?(Number(r.IR_All5Plat_Mval_r)>=0?'+':'')+_m14Fmt(r.IR_All5Plat_Mval_r,3):'—'}</td><td class="mono">${sema}</td><td class="mono" style="color:${r.Crohn16yr_HR?'#b91c1c':'#64748b'};font-weight:${r.Crohn16yr_HR?'700':'400'};">${r.Crohn16yr_HR?_m14Fmt(r.Crohn16yr_HR,2):'—'}</td><td>${r.CZ67_n_diseases?`<b>${r.CZ67_n_diseases}</b> <small>${_m14Esc(r.CZ67_diseases||'')}</small>`:'—'}</td><td><small>${_m14Esc(clk)}</small></td></tr>`;
+      }).join('')+`</tbody>`;
+  } else {
+    const p4=M14.pillar4_trackB_and_rare_exwas;
+    const kinRows=(p4.dhindsa_rare_kinases||[]).map(r=>({cat:'Dhindsa Rare Kinase',gene:r.gene,target:r.protein,variant:r.model+` (n=${r.n_carriers})`,beta:r.beta,sig:`p=${_m14P(r.p_val)}`,note:`${r.cis_trans} · ${r.panel} · pan_p=${_m14P(r.pan_p)}`}));
+    const cisRows=(p4.top_trackB_cis_bridges||[]).slice(0,12).map(r=>({cat:'UKB-PPP Track-B cis-pQTL',gene:r.sep_symbol,target:r.target_protein,variant:r.rsID,beta:r.beta,sig:`-log10P=${_m14Fmt(r.neg_log10_p,1)}`,note:[r.target_IR_Mval_r!=null?`IR=${r.target_IR_Mval_r}`:'',r.target_Sema_STEP1_eff!=null?`Sema=${r.target_Sema_STEP1_eff}`:'',r.target_Crohn16yr_HR!=null?`CD16yr HR=${r.target_Crohn16yr_HR}`:'',r.target_Wang2026_OrganClock?`${r.target_Wang2026_OrganClock} Clock`:''].filter(Boolean).join(' · ')||'—'}));
+    const trRows=(p4.top_trackB_trans_bridges||[]).slice(0,12).map(r=>({cat:'UKB-PPP Track-B trans-pQTL',gene:r.sep_symbol,target:r.target_protein,variant:r.rsID,beta:r.beta,sig:`-log10P=${_m14Fmt(r.neg_log10_p,1)}`,note:[r.target_IR_Mval_r!=null?`IR=${r.target_IR_Mval_r}`:'',r.target_Sema_STEP1_eff!=null?`Sema=${r.target_Sema_STEP1_eff}`:'',r.target_Crohn16yr_HR!=null?`CD16yr HR=${r.target_Crohn16yr_HR}`:'',r.target_Wang2026_OrganClock?`${r.target_Wang2026_OrganClock} Clock`:''].filter(Boolean).join(' · ')||'—'}));
+    const allRows=[...kinRows,...cisRows,...trRows].filter(r=>!q||[r.cat,r.gene,r.target,r.variant,r.note].some(x=>String(x||'').toUpperCase().includes(q)));
+    if(subNote) subNote.innerHTML=L(
+      `<b>Track-B Dual-Coding pQTLs &amp; Dhindsa 2023 Rare-Variant Collapsing (n = 50,829 WES):</b> 74 Track-B hosts carry direct cis-pQTLs; 152 carry non-pleiotropic in-gene trans-pQTLs (including <b>ZHX3 / EYA1 → GFRAL</b>, the GDF15 receptor); <b>91 Track-B hosts (345 associations)</b> &amp; <b>3 Relay Kinases (FAM20A, IRAK4, CHEK2→FLT3LG)</b> show rare LoF/damaging collapsing pQTLs (p &lt; 10⁻⁶).`,
+      `<b>Track-B 双编码 pQTL 与 Dhindsa 2023 罕见变异坍塌（n = 50,829 外显子组）：</b>74 个 Track-B 宿主携带直接同源 cis-pQTL，152 个携带非多效性基因内 trans-pQTL（含 <b>ZHX3 / EYA1 → GFRAL</b>，即 GDF15 受体）；<b>91 个 Track-B 宿主（345 条关联）</b>与 <b>3 个核心接力激酶（FAM20A、IRAK4、CHEK2→FLT3LG）</b>具有罕见功能损伤变异血浆蛋白因果效应（p &lt; 10⁻⁶）。`
+    );
+    tbl.innerHTML=`<thead><tr><th>${L('Evidence Class','证据类别')}</th><th>${L('Host / Kinase','宿主 / 激酶')}</th><th>${L('Target Plasma Protein','调控血浆蛋白')}</th><th>${L('Variant / Model','变异 / 模型')}</th><th>β</th><th>${L('Significance','显著性')}</th><th>${L('Clinical / Mechanistic Context','临床与机制注释')}</th></tr></thead><tbody>`+
+      allRows.map(r=>`<tr><td><small><b>${_m14Esc(r.cat)}</b></small></td><td>${_m14GeneBtn(r.gene)}</td><td><b>${_m14Esc(r.target)}</b></td><td class="mono">${_m14Esc(r.variant)}</td><td class="mono" style="font-weight:700;color:${Number(r.beta)>=0?'#b91c1c':'#1d4ed8'};">${Number(r.beta)>=0?'+':''}${_m14Fmt(r.beta,3)}</td><td class="mono">${_m14Esc(r.sig)}</td><td><small>${_m14Esc(r.note)}</small></td></tr>`).join('')+`</tbody>`;
+  }
+
+  if(provFoot){
+    const ps=M14.provenance_summary;
+    provFoot.innerHTML=L(
+      `<b>Provenance &amp; Scope Boundary:</b> ${ps.n_landmark_cohorts_ingested} open-access cohorts ingested (${ps.n_verified_files} SHA-256 verified files, ${ps.total_verified_mb} MB) + ${ps.gencode_reference}. Note: ${ps.scope_boundary_deng2025}`,
+      `<b>数据溯源与透明边界：</b>已实测抓取并 SHA-256 校验 ${ps.n_landmark_cohorts_ingested} 篇高分血浆蛋白组附表（${ps.n_verified_files} 文件，${ps.total_verified_mb} MB）及 ${ps.gencode_reference}。边界声明：Deng <i>Cell</i> 2025 (PMID:39579765) 属非开放获取出版且其 GitHub 仅公开分析脚本，同尺度的 UKB-PPP 53k–54k Olink 3072 数据已通过 6 篇开放获取顶刊附表完整覆盖。`
+    );
+  }
+}
+
   

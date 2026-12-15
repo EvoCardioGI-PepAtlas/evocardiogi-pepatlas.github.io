@@ -35,14 +35,19 @@ CREATE TABLE feedback(id INTEGER PRIMARY KEY,cardio_organ TEXT REFERENCES tissue
 CREATE INDEX feedback_pair ON feedback(cardio_organ,digestive_organ);
 CREATE VIEW gold_candidates AS SELECT h.ensg,h.symbol,p.orf_id,p.mature_len,a.direction,a.src,a.tgt,a.partial_r,a.bh_fdr,a.n FROM host h JOIN peptide p USING(ensg) JOIN top_axis a USING(ensg) WHERE a.is_gold=1;
 CREATE VIEW feedback_details AS SELECT f.*,ca.symbol AS cardio_sep_symbol,cb.symbol AS digestive_sep_symbol,pa.orf_uid AS cardio_sep_orf,pb.orf_uid AS digestive_sep_orf,pa.evo_tier AS cardio_evo_tier,pb.evo_tier AS digestive_evo_tier FROM feedback f JOIN host ca ON ca.ensg=f.cardio_sep_ensg JOIN host cb ON cb.ensg=f.digestive_sep_ensg JOIN peptide pa ON pa.ensg=ca.ensg JOIN peptide pb ON pb.ensg=cb.ensg;
+CREATE TABLE plasma_platform_audit(platform_key TEXT PRIMARY KEY, platform_label TEXT, unique_hgnc INTEGER, gencode_pc_cov_pct REAL, trackA_gold_hit INTEGER, trackA_all_hit INTEGER, trackA_blindspot_pct REAL, trackB_hit INTEGER, trackB_pct REAL, effectors_hit INTEGER, effectors_pct REAL);
+CREATE TABLE plasma_convergent_protein(symbol TEXT PRIMARY KEY, evogi_role TEXT, n_pop_domains INTEGER, ir_mval_r REAL, sema_step1_eff REAL, sema_wtindep_eff REAL, crohn16yr_hr REAL, cz67_n_diseases INTEGER, protage204 INTEGER, organ_clock TEXT);
+CREATE TABLE ukbppp_tier1_pqtl(id INTEGER PRIMARY KEY, sep_symbol TEXT, sep_ensg TEXT REFERENCES host, is_gold INTEGER, evo_tier TEXT, chrom TEXT, snp_pos_hg38 INTEGER, rsID TEXT, dist_to_sep_gene_bp INTEGER, nearest_gencode_pc_gene TEXT, dist_to_nearest_pc_bp INTEGER, pqtl_type TEXT, target_protein TEXT, beta REAL, se REAL, neg_log10_p REAL, target_ir_r REAL, target_sema_eff REAL, target_crohn_hr REAL, target_organ_clock TEXT, n_target_clinical_links INTEGER);
+CREATE INDEX ukbppp_tier1_sep_idx ON ukbppp_tier1_pqtl(sep_symbol, neg_log10_p DESC);
 """)
 def insert(table,records):
     keys=[r[1] for r in db.execute('PRAGMA table_info('+table+')')]
     db.executemany('INSERT INTO '+table+' VALUES('+','.join('?' for _ in keys)+')',([r[k] for k in keys] for r in records))
 db.executemany("INSERT INTO metadata VALUES (?,?)",list(d['meta'].items())+[
-    ('source','https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/tree/0e830da3e4d619c53adf85d0f317d17447ba0a29'),
+    ('release_version','v2.2.0'),
+    ('source','https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io'),
     ('attribution','EvoCardioGI-PepAtlas Research Team, Z. Yu et al. 2026. Data CC BY 4.0, upstream terms apply.'),
-    ('edition','Reconstructed SQLite export of the core public JSON. No additional unpublished rows.')])
+    ('edition','Normalized SQLite export (v2.2.0) of evocardiogi_atlas_v1.json + Module 14 UKB-PPP 54k population plasma proteome & Tier-1 pQTL tables.')])
 db.execute('INSERT INTO provenance VALUES(?,?)',(source.name,hashlib.sha256(payload).hexdigest()))
 db.executemany('INSERT INTO tissue VALUES(?,?)',((k,'cardiovascular' if k.startswith(('Heart','Artery')) else 'blood' if k=='Whole_Blood' else 'digestive') for k in p[0]['org_tpm']))
 insert('organ_pair',d['organ_pairs'])
@@ -58,12 +63,26 @@ for x in p:
         a,b,prog,r,fdr,n=[x['dir'+direction+'_'+k] for k in ('src','tgt','prog','r','fdr','n')]
         db.execute('INSERT INTO top_axis VALUES(?,?,?,?,?,?,?,?,?,?)',(uid,direction,a or None,b or None,prog or None,r,fdr,n,x['score'+direction],x['is_gold'+direction]))
 insert('feedback',[dict(r,id=i+1) for i,r in enumerate(d['feedback_loops'])])
+mod14_src=web/'data/mod14_ukbppp_plasma_pqtl_v2_2.json'
+if mod14_src.exists():
+    m14_bytes=mod14_src.read_bytes()
+    db.execute('INSERT INTO provenance VALUES(?,?)',(mod14_src.name,hashlib.sha256(m14_bytes).hexdigest()))
+    m14=json.loads(m14_bytes)
+    db.executemany('INSERT INTO plasma_platform_audit VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+        [(r['platform_key'],r['platform_label'],r['unique_hgnc'],r['gencode_pc_cov_pct'],r['trackA_gold_hit'],r['trackA_all_hit'],r['trackA_blindspot_pct'],r['trackB_hit'],r['trackB_pct'],r['effectors_hit'],r['effectors_pct'])
+         for r in m14['pillar1_blindspot_audit']['platform_table']])
+    db.executemany('INSERT INTO plasma_convergent_protein VALUES(?,?,?,?,?,?,?,?,?,?)',
+        [(r['symbol'],r['evogi_role'],r['n_pop_domains'],r.get('IR_All5Plat_Mval_r'),r.get('Sema_STEP1_Obesity_eff'),r.get('Sema_STEP1_WeightIndep_eff'),r.get('Crohn16yr_HR'),r.get('CZ67_n_diseases'),1 if r.get('Argentieri2024_ProtAge204') else 0,r.get('Wang2026_OrganClock') or r.get('Oh2025_OrganClock'))
+         for r in m14['pillar2_population_convergence']['top_convergent_proteins']])
+    db.executemany('INSERT INTO ukbppp_tier1_pqtl VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+        [(i+1,r['sep_symbol'],r['sep_ensg'],1 if r['is_gold'] else 0,r['evo_tier'],r['chrom'],r['snp_pos_hg38'],r['rsID'],r['dist_to_sep_gene_bp'],r['nearest_gencode_pc_gene'],r['dist_to_nearest_pc_bp'],r['pqtl_type'],r['target_protein'],r['beta'],r['se'],r['neg_log10_p'],r.get('target_IR_Mval_r'),r.get('target_Sema_STEP1_eff'),r.get('target_Crohn16yr_HR'),r.get('target_Wang2026_OrganClock'),r.get('n_target_clinical_links'))
+         for i,r in enumerate(m14['pillar3_pqtl_firewall']['tier1_isolated_pqtls'])])
 db.row_factory=sqlite3.Row
 for r in db.execute('SELECT * FROM feedback_details ORDER BY id'):
     assert all(r[k]==v for k,v in d['feedback_loops'][r['id']-1].items()),r['id']
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-for q,n in [('host',1258),('peptide',1258),('clinical',11322),('feedback',350),('expression',17612),('organ_pair',36),('gold_candidates',111),('validation',61)]:
+for q,n in [('host',1258),('peptide',1258),('clinical',11322),('feedback',350),('expression',17612),('organ_pair',36),('gold_candidates',111),('validation',61),('plasma_platform_audit',7),('plasma_convergent_protein',50),('ukbppp_tier1_pqtl',56)]:
     total=db.execute('SELECT count(*) FROM '+q).fetchone()[0]
     print(q,total)
     assert total==n
