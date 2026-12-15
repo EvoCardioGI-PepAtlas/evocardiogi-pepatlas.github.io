@@ -3,6 +3,7 @@
 **An Evolutionarily Stratified Multi-Omics Atlas and Zero-Backend Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human & Primate Heart–Digestive–Liver Axis**
 
 [![Live Portal](https://img.shields.io/badge/Live_Web_Portal-GitHub_Pages-16a34a?style=flat-square&logo=github)](https://evocardiogi-pepatlas.github.io/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25224068.svg)](https://doi.org/10.5281/zenodo.25224068)
 [![Version](https://img.shields.io/badge/Release-v2.0.1-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases/tag/v2.0.1)
 [![Architecture](https://img.shields.io/badge/Web_Server-Zero--Backend_Static_SPA-059669?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_CI%2FCD-2563eb?style=flat-square&logo=githubactions&logoColor=white)](https://evocardiogi-pepatlas.github.io/)
@@ -14,6 +15,7 @@
 [![Citation](https://img.shields.io/badge/Cite-CITATION.cff-be123c?style=flat-square)](./CITATION.cff)
 
 > **Live Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
+> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (All versions) · [`10.5281/zenodo.25224069`](https://doi.org/10.5281/zenodo.25224069) (`v2.0.1`)  
 > **Open JSON API**: [https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)  
 > **Bilingual Interactive Portal (English / 中文双语一键切换)** · Zero server maintenance · Offline & CDN compatible · Ready for *Nucleic Acids Research* Database Issue, *bioRxiv*, and Zenodo DOI archiving.
 
@@ -107,12 +109,13 @@ names(atlas)
 GitHub automatically parses [`CITATION.cff`](./CITATION.cff) to provide one-click **APA** and **BibTeX** citations via the **"Cite this repository"** button in the top-right sidebar. After enabling this repository in [Zenodo](https://zenodo.org) and publishing GitHub Release `v2.0.0`, Zenodo automatically reads [`.zenodo.json`](./.zenodo.json) and mints a permanent `10.5281/zenodo.*` DOI.
 
 ```bibtex
-@misc{yu2026evocardiogi,
+@dataset{yu2026evocardiogi,
   author       = {Yu, Z.},
   title        = {{EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis}},
   year         = {2026},
   version      = {2.0.1},
   publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25224068},
   url          = {https://evocardiogi-pepatlas.github.io/}
 }
 ```

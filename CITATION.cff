@@ -3,6 +3,7 @@ title: "EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive
 message: "If you use EvoCardioGI-PepAtlas datasets, micropeptide constructs, or the in-browser secretome/kinome predictor in your research, please cite this resource as below."
 type: dataset
 version: "2.0.1"
+doi: "10.5281/zenodo.25224068"
 date-released: "2026-12-15"
 url: "https://evocardiogi-pepatlas.github.io/"
 repository-code: "https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io"
