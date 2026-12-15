@@ -269,11 +269,11 @@
           <div class="card-desc" id="mod14StudioDesc">Filter across all 4 forensic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="mod14ViewMode" class="f-ctrl" style="width:335px;" onchange="renderMod14PlasmaPqtlTab()">
-            <option value="tier1_pqtl">Pillar III · Tier-1 Isolated Gold/Track-A pQTL Causal Bridges (56)</option>
-            <option value="blindspot">Pillar I · Cross-Platform Blind-Spot Audit (Olink, SomaScan, Mag-Net MS)</option>
-            <option value="convergence">Pillar II · 10,000-Perm Convergence &amp; Multi-Domain Dual-Coding Hubs</option>
-            <option value="rare_exwas">Pillar IV · Track-B cis/trans-pQTLs &amp; Dhindsa 2023 Rare-Variant Collapsing</option>
+          <select id="mod14ViewMode" class="f-ctrl" style="width:370px;" onchange="renderMod14PlasmaPqtlTab()">
+            <option value="tier1_pqtl">Pillar III · Tier-1 Isolated SEP pQTL Bridges (56)</option>
+            <option value="blindspot">Pillar I · Cross-Platform Blind-Spot Audit (7)</option>
+            <option value="convergence">Pillar II · 10,000-Perm Convergence &amp; Dual-Coding Hubs</option>
+            <option value="rare_exwas">Pillar IV · Track-B pQTLs &amp; Rare-Variant Collapsing</option>
           </select>
           <input id="mod14Search" class="f-ctrl" style="width:185px;" placeholder="LINC02987, GIP, ADGRG1..." oninput="renderMod14PlasmaPqtlTab()" />
           <button class="btn-outline" onclick="downloadMod14Tier1Csv()" id="btnMod14Tier1Csv">Tier-1 pQTL CSV (56)</button>
@@ -314,11 +314,11 @@
           <div class="card-desc" id="mod15StudioDesc">Switch across 4 audited epigenetic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="mod15ViewMode" class="f-ctrl" style="width:345px;" onchange="renderMod15EvoRegenTab()">
-            <option value="threeway">Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP × Human Plasma (29)</option>
-            <option value="tier1_encode">Pillar III · Tier-1 UKB-PPP pQTL SNPs in Human ENCODE DNase (56)</option>
-            <option value="chromatin_organs">Pillar I · 6-Organ Fetal-Locked vs. Adult-Gained Chromatin Table (18)</option>
-            <option value="bivprom2_perms">Pillar II · 10,000-Perm PRC2 BivProm2 Enrichment &amp; AlphaGenome Neighbors</option>
+          <select id="mod15ViewMode" class="f-ctrl" style="width:370px;" onchange="renderMod15EvoRegenTab()">
+            <option value="threeway">Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP (29)</option>
+            <option value="tier1_encode">Pillar III · Tier-1 pQTL SNPs in ENCODE DNase (56)</option>
+            <option value="chromatin_organs">Pillar I · 6-Organ Fetal vs. Adult Chromatin Table (18)</option>
+            <option value="bivprom2_perms">Pillar II · 10,000-Perm PRC2 BivProm2 &amp; AlphaGenome</option>
           </select>
           <input id="mod15Search" class="f-ctrl" style="width:185px;" placeholder="GAS1, PITX2, MEG3, SHD..." oninput="renderMod15EvoRegenTab()" />
           <button class="btn-outline" onclick="downloadMod15ThreeWayCsv()" id="btnMod15ThreeWayCsv">Three-Way Bridges CSV (29)</button>

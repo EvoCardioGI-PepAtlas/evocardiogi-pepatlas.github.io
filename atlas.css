@@ -303,36 +303,24 @@ nav > a[aria-current]::after, nav .active::after {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(540px, 44vw, 668px);
-  padding: clamp(44px, 4.2vw, 72px) 0;
-  isolation: isolate;
+  min-height: clamp(490px, 40vw, 596px);
+  padding: clamp(32px, 3vw, 52px) 0;
 }
 .intro {
-  width: 50%;
+  width: 51%;
   position: relative;
   z-index: 2;
 }
 .drawing {
   position: absolute;
-  width: 56%;
+  width: 55%;
   height: 94%;
-  left: 46%;
+  left: 47%;
   top: 3%;
   pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.drawing::before {
-  content: '';
-  position: absolute;
-  inset: 8% 10%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 40% 34%, rgba(184, 50, 39, 0.11) 0%, transparent 56%),
-    radial-gradient(circle at 64% 66%, rgba(13, 110, 122, 0.11) 0%, transparent 58%);
-  filter: blur(26px);
-  z-index: -1;
 }
 .drawing img {
   width: 100%;
@@ -340,8 +328,7 @@ nav > a[aria-current]::after, nav .active::after {
   object-fit: contain;
   display: block;
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 74% 76% at 50% 50%, #000 62%, transparent 99%);
-  mask-image: radial-gradient(ellipse 74% 76% at 50% 50%, #000 62%, transparent 99%);
+  filter: contrast(1.03) brightness(1.015);
 }
 
 .eyebrow, .over {
@@ -527,20 +514,21 @@ h1, h2, h3, h4 {
 .hero-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-top: 14px;
 }
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
+  gap: 7px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 650;
   border: 1px solid transparent;
   background: #ffffff;
   box-shadow: var(--shadow-xs);
+  white-space: nowrap;
 }
 .hero-badge .dot {
   width: 7px;
@@ -958,11 +946,11 @@ select, .f-ctrl:is(select) {
   overflow-wrap: normal;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 0 36px 0 12px;
+  padding: 0 38px 0 13px;
   height: 40px;
-  line-height: 1.2;
+  line-height: normal;
   color: var(--ink);
-  font-size: 0.89rem;
+  font-size: 0.86rem;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   cursor: pointer;
@@ -1600,7 +1588,8 @@ details a {
   max-width: 100%;
 }
 .advanced table th, .advanced table td {
-  font-size: 0.83rem;
+  font-size: 0.81rem;
+  padding: 10px 10px;
 }
 .advanced img {
   cursor: zoom-in;
