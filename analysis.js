@@ -1421,23 +1421,27 @@ function renderMod14CausalNetworkSVG(){
     {id:'CD',lbl:L("16-yr Crohn's Disease (Feng 2025)",'16年克罗恩病 (Feng 2025)'),col:'#dc2626'},
     {id:'Clock',lbl:L('Organ Aging Clocks (Wang 2026)','器官衰老时钟 (Wang 2026)'),col:'#6d28d9'}
   ];
-  const W=1040, H=Math.max(330, prots.length*38+54);
-  const xL=22, wL=215, xM=405, wM=215, xR=765, wR=250;
-  const yMap=(arr,top=36,bot=H-26)=>Object.fromEntries(arr.map((k,i)=>[k, arr.length===1?(top+bot)/2 : top+i*(bot-top)/(arr.length-1)]));
-  const yS=yMap(seps), yP=yMap(prots), yO=yMap(outcomes.map(o=>o.id), 65, H-65);
+  const W=1040, H=Math.max(368, prots.length*40+74);
+  const xL=20, wL=224, xM=402, wM=220, xR=764, wR=256;
+  const yMap=(arr,top=58,bot=H-26)=>Object.fromEntries(arr.map((k,i)=>[k, arr.length===1?(top+bot)/2 : top+i*(bot-top)/(arr.length-1)]));
+  const yS=yMap(seps), yP=yMap(prots), yO=yMap(outcomes.map(o=>o.id), 82, H-62);
 
   const svgParts=[];
-  // Column headers
-  svgParts.push(`<text x="${xL+wL/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('Gold Track-A SEP Loci (≥31 kb to PC)','Gold 非编码微肽位点 (距编码基因 ≥31 kb)')}</text>`);
-  svgParts.push(`<text x="${xM+wM/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('UKB-PPP 54k Plasma Proteins','UKB-PPP 54k 反式调控血浆蛋白')}</text>`);
-  svgParts.push(`<text x="${xR+wR/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${L('Human Clinical & Drug Outcomes','人群临床 / 药物 / 衰老结局')}</text>`);
+  svgParts.push(`<defs>
+    <filter id="m14NodeShadow" x="-12%" y="-25%" width="124%" height="165%"><feDropShadow dx="0" dy="2.5" stdDeviation="3.5" flood-color="#0d2630" flood-opacity="0.09"/></filter>
+    <style>.m14-edge{transition:stroke-opacity .18s ease,stroke-width .18s ease}.m14-edge:hover{stroke-opacity:.96!important}.m14-node{transition:transform .18s ease}.m14-node:hover rect{stroke-width:2px}</style>
+  </defs>`);
+  // Column headers as crisp tinted pills
+  svgParts.push(`<g><rect x="${xL}" y="8" width="${wL}" height="26" rx="13" fill="#fdf0ec"/><text x="${xL+wL/2}" y="22" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#991b1b">${L('Gold Track-A SEP Loci (≥31 kb to PC)','Gold 非编码微肽位点 (距编码基因 ≥31 kb)')}</text></g>`);
+  svgParts.push(`<g><rect x="${xM}" y="8" width="${wM}" height="26" rx="13" fill="#e6f4f2"/><text x="${xM+wM/2}" y="22" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0d6e7a">${L('UKB-PPP 54k Plasma Proteins','UKB-PPP 54k 反式调控血浆蛋白')}</text></g>`);
+  svgParts.push(`<g><rect x="${xR}" y="8" width="${wR}" height="26" rx="13" fill="#f3f4f6"/><text x="${xR+wR/2}" y="22" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#334155">${L('Human Clinical & Drug Outcomes','人群临床 / 药物 / 衰老结局')}</text></g>`);
 
   // Edges L -> M and M -> R
   for(const e of edges){
     const y1=yS[e.sep_symbol], y2=yP[e.target_protein];
-    const col=Number(e.beta)>=0?'#c0392b':'#1d4ed8';
-    const sw=Math.max(1.6, Math.min(4.2, Number(e.neg_log10_p)/9));
-    svgParts.push(`<path d="M ${xL+wL} ${y1} C ${xL+wL+75} ${y1}, ${xM-75} ${y2}, ${xM} ${y2}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-opacity="0.65"><title>${_m14Esc(e.sep_symbol)} (${_m14Esc(e.rsID)}) → ${_m14Esc(e.target_protein)}: β=${_m14Fmt(e.beta,3)}, -log10P=${_m14Fmt(e.neg_log10_p,1)}</title></path>`);
+    const col=Number(e.beta)>=0?'#b83227':'#1d4ed8';
+    const sw=Math.max(1.8, Math.min(4.2, Number(e.neg_log10_p)/9));
+    svgParts.push(`<path class="m14-edge" d="M ${xL+wL} ${y1} C ${xL+wL+78} ${y1}, ${xM-78} ${y2}, ${xM} ${y2}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-opacity="0.62" stroke-linecap="round"><title>${_m14Esc(e.sep_symbol)} (${_m14Esc(e.rsID)}) → ${_m14Esc(e.target_protein)}: β=${_m14Fmt(e.beta,3)}, -log10P=${_m14Fmt(e.neg_log10_p,1)}</title></path>`);
     const outs=[];
     if(e.target_IR_Mval_r!=null) outs.push('IR');
     if(e.target_Sema_STEP1_eff!=null) outs.push('Sema');
@@ -1445,7 +1449,7 @@ function renderMod14CausalNetworkSVG(){
     if(e.target_Wang2026_OrganClock) outs.push('Clock');
     for(const oid of outs){
       const oc=outcomes.find(x=>x.id===oid).col;
-      svgParts.push(`<path d="M ${xM+wM} ${y2} C ${xM+wM+60} ${y2}, ${xR-60} ${yO[oid]}, ${xR} ${yO[oid]}" fill="none" stroke="${oc}" stroke-width="1.8" stroke-opacity="0.52"/>`);
+      svgParts.push(`<path class="m14-edge" d="M ${xM+wM} ${y2} C ${xM+wM+62} ${y2}, ${xR-62} ${yO[oid]}, ${xR} ${yO[oid]}" fill="none" stroke="${oc}" stroke-width="1.9" stroke-opacity="0.48" stroke-linecap="round"/>`);
     }
   }
   // Left SEP Nodes (clickable via data-id!)
@@ -1454,20 +1458,20 @@ function renderMod14CausalNetworkSVG(){
     const y=yS[s];
     const pcD=_m14Dist(e.dist_to_nearest_pc_bp);
     const ensg=(typeof idx==='function'&&idx(s))?idx(s).ensg:'';
-    svgParts.push(`<g data-id="${_m14Esc(ensg)}" style="cursor:pointer;"><rect x="${xL}" y="${y-15}" width="${wL}" height="30" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/><text x="${xL+10}" y="${y+1}" dominant-baseline="middle" font-size="12" font-weight="800" fill="#991b1b">${_m14Esc(s)}</text><text x="${xL+wL-8}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="#64748b">PC ${pcD}</text></g>`);
+    svgParts.push(`<g class="m14-node" data-id="${_m14Esc(ensg)}" style="cursor:pointer;" filter="url(#m14NodeShadow)"><rect x="${xL}" y="${y-16}" width="${wL}" height="32" rx="10" fill="#ffffff" stroke="#b83227" stroke-width="1.35"/><rect x="${xL}" y="${y-16}" width="5" height="32" rx="2.5" fill="#b83227"/><text x="${xL+14}" y="${y+1}" dominant-baseline="middle" font-size="12" font-weight="800" fill="#8f2219">${_m14Esc(s)}</text><text x="${xL+wL-10}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="#64748b">PC ${pcD}</text></g>`);
   }
   // Middle Protein Nodes
   for(const p of prots){
     const e=edges.find(x=>x.target_protein===p);
     const y=yP[p];
-    svgParts.push(`<g><rect x="${xM}" y="${y-14}" width="${wM}" height="28" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.2"/><text x="${xM+10}" y="${y+1}" dominant-baseline="middle" font-size="12" font-weight="800" fill="#115e59">${_m14Esc(p)}</text><text x="${xM+wM-8}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="9.8" fill="#475569">-logP ${_m14Fmt(e.neg_log10_p,1)}</text></g>`);
+    svgParts.push(`<g class="m14-node" filter="url(#m14NodeShadow)"><rect x="${xM}" y="${y-14.5}" width="${wM}" height="29" rx="9" fill="#ffffff" stroke="#0d6e7a" stroke-width="1.25"/><rect x="${xM}" y="${y-14.5}" width="5" height="29" rx="2.5" fill="#0d6e7a"/><text x="${xM+14}" y="${y+1}" dominant-baseline="middle" font-size="11.8" font-weight="800" fill="#09525c">${_m14Esc(p)}</text><text x="${xM+wM-10}" y="${y+1}" text-anchor="end" dominant-baseline="middle" font-size="9.8" fill="#50656d">-logP ${_m14Fmt(e.neg_log10_p,1)}</text></g>`);
   }
   // Right Outcome Nodes
   for(const o of outcomes){
     const y=yO[o.id];
-    svgParts.push(`<g><rect x="${xR}" y="${y-18}" width="${wR}" height="36" rx="9" fill="${o.col}" fill-opacity="0.12" stroke="${o.col}" stroke-width="1.4"/><text x="${xR+wR/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="${o.col}">${_m14Esc(o.lbl)}</text></g>`);
+    svgParts.push(`<g filter="url(#m14NodeShadow)"><rect x="${xR}" y="${y-19}" width="${wR}" height="38" rx="11" fill="#ffffff" stroke="${o.col}" stroke-width="1.5"/><rect x="${xR}" y="${y-19}" width="${wR}" height="38" rx="11" fill="${o.col}" fill-opacity="0.09"/><text x="${xR+wR/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="${o.col}">${_m14Esc(o.lbl)}</text></g>`);
   }
-  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1080px;height:auto;display:block;margin:0 auto;font-family:inherit;">${svgParts.join('')}</svg>`;
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1080px;height:auto;display:block;margin:4px auto 0;font-family:inherit;">${svgParts.join('')}</svg>`;
 }
 
 function downloadMod15ThreeWayCsv(){

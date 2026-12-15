@@ -56,16 +56,42 @@ function glyph(k){
 }
 function home(){
  const stats=[[meta.total_translated_orfs,L('Translated sORFs','已翻译 sORF')],[meta.total_secreted_seps,L('Secreted peptides','分泌微肽')],[organs.length,L('Tissue groups','组织类别')],[meta.gtex_14organ_samples,L('GTEx samples','GTEx 样本')],[meta.gtex_unique_donors,L('GTEx donors','GTEx 供体')]];
+ const pillars=[
+  {href:'#map',accent:'var(--red)',soft:'var(--cardio-soft)',glow:'rgba(184,50,39,0.12)',border:'rgba(184,50,39,0.28)',
+   tag:L('Core Axis · GTEx v8','核心轴线 · GTEx v8'),
+   title:L('Heart ⇄ GI/Liver Bidirectional Atlas','心脏 ⇄ 胃肠肝双向通讯图谱'),
+   desc:L('Same-donor 4-covariate residualized partial correlations across 14 human organs, mapping 110 Gold endocrine SEPs and 10,259 coupled feedback loops.','919 位同供体 14 器官四协变量残差偏相关网络，系统解析 110 个 Gold 内分泌微肽与 10,259 条跨器官反馈回路。'),
+   chips:[L('36 Organ Pairs','36 器官组合'),L('110 Gold SEPs','110 Gold 微肽'),L('Interactive SVG','交互式流图')],
+   cta:L('Open organ atlas →','进入器官图谱 →')},
+  {href:'#plasma',accent:'var(--gi)',soft:'var(--gi-soft)',glow:'rgba(13,110,122,0.12)',border:'rgba(13,110,122,0.30)',
+   tag:L('Module 14 · UKB-PPP 54k','Module 14 · UKB-PPP 54k'),
+   title:L('Population Plasma Proteome & pQTLs','人群血浆蛋白组与 pQTL 因果桥'),
+   desc:L('Audited across 13 landmark 2023–2026 cohorts (717.9 MB). Documents the 100% affinity blind spot on Track-A SEPs and isolates 56 non-pleiotropic Tier-1 pQTLs.','整合 13 篇 2023–2026 高分血浆蛋白队列（717.9 MB），实证商业亲和平台 100% 盲区并经编码防火墙筛出 56 条 Tier-1 因果 pQTL。'),
+   chips:[L('100% Track-A Blind Spot','100% 亲和盲区'),L('56 Tier-1 pQTLs','56 条 Tier-1 pQTL'),L('0/56 Pleiotropy','0/56 超级多效性')],
+   cta:L('Explore plasma & pQTLs →','进入血浆与 pQTL →')},
+  {href:'#evoregen',accent:'var(--indigo)',soft:'var(--indigo-soft)',glow:'rgba(67,56,202,0.12)',border:'rgba(67,56,202,0.28)',
+   tag:L('NEW · Module 15 · v2.3.0','新增 · Module 15 · v2.3.0'),
+   title:L('EvoRegen Human Chromatin Lock','跨物种再生与人类染色质锁'),
+   desc:L('Synthesizes 46 human hg38 ENCODE Fetal/Adult DNase tracks and 1,614 PRC2 BivProm2 promoters—revealing 48.2× Heart-lock vs Liver-open asymmetry and 29 3-way bridges.','整合 46 套人类 ENCODE 胎/成人 DNase 轨道与 1,614 个 PRC2 双价启动子，揭示心脏闭锁 vs 肝脏开启 48.2× 不对称与 29 条三维桥梁。'),
+   chips:[L('OR 48.2× Heart Lock','心脏锁 OR 48.2×'),L('27/56 DNase pQTLs','27/56 命中开放峰'),L('29 Three-Way Bridges','29 个三维桥梁')],
+   cta:L('Inspect chromatin lock →','进入再生染色质锁 →')}
+ ];
  $('#page').innerHTML=`<section class="cover"><div class="intro">
- <div class="eyebrow">${L('Human & primate atlas','人类与灵长类图谱')} <span class="version">v2.3.0</span> · <a class="textlink" href="#plasma">${L('UKB-PPP 54k pQTL','UKB-PPP 54k pQTL')}</a> · <a class="textlink" href="#evoregen">${L('NEW · EvoRegen Chromatin Lock','新增 · 跨物种再生染色质锁')}</a></div>
+ <div class="eyebrow">${L('Human & primate atlas','人类与灵长类图谱')} <span class="version">v2.3.0</span></div>
  <h1>EvoCardioGI<br><i>PepAtlas</i></h1>
  <p class="subtitle">${L('Explore secreted micropeptides and kinase signaling across the heart–gut–liver axis.','探索心脏、肠道与肝脏之间的分泌微肽及其关联的激酶信号。')}</p>
- <form id="query" class="searchbar">${icon('glass',23)}<input id="homeQ" aria-label="${L('Search the atlas','检索图谱')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','输入基因、ORF ID、Ensembl ID 或序列')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','检索')}</button></form>
- <div class="examples"><span>${L('Try','示例')}</span>${examples.map(s=>`<button data-gene="${s}">${s}</button>`).join('')}</div></div>
+ <form id="query" class="searchbar">${icon('glass',22)}<input id="homeQ" aria-label="${L('Search the atlas','检索图谱')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','输入基因、ORF ID、Ensembl ID 或序列')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','检索')}</button></form>
+ <div class="examples"><span>${L('Try','示例')}</span>${examples.map(s=>`<button data-gene="${s}">${s}</button>`).join('')}</div>
+ <div class="hero-badges">
+  <a class="hero-badge badge-plasma" href="#plasma"><span class="dot"></span>${L('Module 14 · UKB-PPP 54k pQTL','Module 14 · UKB-PPP 54k 血浆 pQTL')}</a>
+  <a class="hero-badge badge-evoregen" href="#evoregen"><span class="dot"></span>${L('NEW · Module 15 · EvoRegen Chromatin Lock','新增 · Module 15 · 跨物种再生染色质锁')}</a>
+ </div></div>
  <div class="drawing"><img alt="${L('Engraved heart, liver and intestine linked by circulating peptides','心脏、肝脏与肠道之间的微肽交流艺术插画')}" src="assets/axis.jpg" width="1374" height="1145" fetchpriority="high">
  ${[['heart','Heart_LV','Liver'],['liver','Heart_LV','Liver'],['gut','Heart_LV','Small_Intestine_Ileum']].map(([key,c,g])=>`<button class="spot ${key}" data-pick="${key}" aria-label="${organ(c)} × ${organ(g)}"><span>${organ(c)} × ${organ(g)}</span></button>`).join('')}</div></section>
  <section class="stats">${stats.map(([num,txt],i)=>`<div>${glyph(i)}<div><strong>${fmt(num)}</strong><span>${txt}</span></div></div>`).join('')}</section>
- <section class="featured"><div class="row"><h2>${L('Featured micropeptides','重点微肽')}</h2><a class="outline" href="#search">${L('Browse all','查看全部')} ${fmt(peptide.length)}</a></div><div id="featurebox"></div></section>`;
+ <section class="pillars-section"><div class="pillars-head"><div><div class="over">${L('Multi-modal discoveries','多模态实证架构')}</div><h2>${L('Three Research Pillars','三大核心研究支柱')}</h2><p>${L('From tissue-paired transcriptomic discovery to 54,219-adult population pQTL genetics and fetal-to-adult human chromatin dynamics.','从同供体跨器官微肽发现，到 54,219 人群血浆蛋白遗传因果，再到人类胎期至成人期染色质锁三维整合。')}</p></div><a class="outline" href="#resources">${L('20 Figures & SQLite','20 幅高清图表与 SQLite')}</a></div>
+ <div class="pillars-grid">${pillars.map(c=>`<a class="pillar-card" href="${c.href}" style="--pillar-accent:${c.accent};--pillar-soft:${c.soft};--pillar-glow:${c.glow};--pillar-border:${c.border};"><div><span class="pillar-tag">${c.tag}</span><h3>${c.title}</h3><p>${c.desc}</p></div><div><div class="pillar-metrics">${c.chips.map(ch=>`<span class="pillar-chip">${ch}</span>`).join('')}</div><span class="pillar-cta">${c.cta}</span></div></a>`).join('')}</div></section>
+ <section class="featured"><div class="row"><div><div class="over">${L('Interactive tissue expression','交互式多器官表达谱')}</div><h2 style="margin-top:10px;">${L('Featured micropeptides','重点微肽')}</h2></div><a class="outline" href="#search">${L('Browse all','查看全部')} ${fmt(peptide.length)}</a></div><div id="featurebox"></div></section>`;
  const ph=$('#homeQ').placeholder;
  const compact=()=>{if($('#homeQ'))$('#homeQ').placeholder=window.innerWidth<500?L('Gene, ORF or sequence','基因、ORF 或序列'):ph};
  compact();
@@ -78,7 +104,10 @@ function home(){
 }
 function expression(p){
  const max=Math.max(...Object.values(p.org_tpm),0.001);
- return `<div class="expression">${organs.map(o=>`<div><span>${organ(o)}</span><div class="track"><div style="width:${100*p.org_tpm[o]/max}%;background:var(--${cv.includes(o)?'red':o==='Whole_Blood'?'muted':'gi'})"></div></div><code>${p.org_tpm[o].toFixed(3)}</code></div>`).join('')}</div>`;
+ return `<div class="expression">${organs.map(o=>{
+  const fill=cv.includes(o)?'linear-gradient(90deg,#b83227,#dd5c4e)':o==='Whole_Blood'?'#7d9096':'linear-gradient(90deg,#0d6e7a,#1aa1a8)';
+  return `<div><span>${organ(o)}</span><div class="track"><div style="width:${100*p.org_tpm[o]/max}%;background:${fill}"></div></div><code>${p.org_tpm[o].toFixed(3)}</code></div>`;
+ }).join('')}</div>`;
 }
 function drawFeature(){
  const p=idx(feature);
@@ -194,34 +223,40 @@ function feedback(){
 
 
 function organArcSVG(item,current,peak){
- const W=760,H=382,xL=14,wL=174,xR=564,wR=182;
- const yCV=Object.fromEntries(cv.map((o,i)=>[o,76+i*76]));
- const yGI=Object.fromEntries(gi.map((o,i)=>[o,46+i*38]));
+ const W=760,H=408,xL=14,wL=174,xR=564,wR=182;
+ const yCV=Object.fromEntries(cv.map((o,i)=>[o,88+i*78]));
+ const yGI=Object.fromEntries(gi.map((o,i)=>[o,56+i*40]));
  const parts=[];
- parts.push(`<text x="${xL+wL/2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">${L('Cardiovascular (4)','心血管器官 (4)')}</text>`);
- parts.push(`<text x="${xR+wR/2}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">${L('Digestive · Liver · Pancreas (9)','消化 · 肝 · 胰器官 (9)')}</text>`);
+ parts.push(`<defs>
+  <linearGradient id="arcGradA" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b83227"/><stop offset="100%" stop-color="#e05a47"/></linearGradient>
+  <linearGradient id="arcGradB" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0d6e7a"/><stop offset="100%" stop-color="#1ca3a8"/></linearGradient>
+  <filter id="arcPillShadow" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0d2630" flood-opacity="0.14"/></filter>
+  <style>.arc-path{transition:stroke-opacity .18s ease,stroke-width .18s ease}.arc-path:hover{stroke-opacity:.95!important}.arc-node rect{transition:filter .18s ease,stroke-width .18s ease}.arc-node:hover rect{filter:brightness(0.97)}</style>
+ </defs>`);
+ parts.push(`<g><rect x="${xL}" y="6" width="${wL}" height="24" rx="12" fill="#fdf0ec"/><text x="${xL+wL/2}" y="19" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#991b1b">${L('Cardiovascular (4)','心血管器官 (4)')}</text></g>`);
+ parts.push(`<g><rect x="${xR}" y="6" width="${wR}" height="24" rx="12" fill="#e6f4f2"/><text x="${xR+wR/2}" y="19" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0d6e7a">${L('Digestive · Liver · Pancreas (9)','消化 · 肝 · 胰器官 (9)')}</text></g>`);
  for(const x of pairs){
   const v=x[current]; if(!v) continue;
   const active=(x===item);
   const w=v/peak;
   const y1=yCV[x.cv], y2=yGI[x.gi];
-  const col=focusDir==='A'?'#b91c1c':focusDir==='B'?'#0f766e':(x.n_dirA>=x.n_dirB?'#b91c1c':'#0f766e');
-  const sw=active?Math.max(3.4,1.6+w*4.4):(0.7+w*2.1);
-  const op=active?0.92:(x.cv===selCV||x.gi===selGI?0.36:0.11);
-  parts.push(`<path data-cv="${x.cv}" data-gi="${x.gi}" d="M ${xL+wL} ${y1} C ${xL+wL+125} ${y1}, ${xR-125} ${y2}, ${xR} ${y2}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-opacity="${op.toFixed(2)}" style="cursor:pointer;"><title>${organ(x.cv)} × ${organ(x.gi)}: A=${x.n_dirA}, B=${x.n_dirB} (total ${x.total})</title></path>`);
+  const isRed=focusDir==='A'?true:focusDir==='B'?false:(x.n_dirA>=x.n_dirB);
+  const col=active?(isRed?'url(#arcGradA)':'url(#arcGradB)'):(isRed?'#b83227':'#0d6e7a');
+  const sw=active?Math.max(3.6,1.8+w*4.4):(0.75+w*2.1);
+  const op=active?0.94:(x.cv===selCV||x.gi===selGI?0.34:0.10);
+  parts.push(`<path class="arc-path" data-cv="${x.cv}" data-gi="${x.gi}" d="M ${xL+wL} ${y1} C ${xL+wL+130} ${y1}, ${xR-130} ${y2}, ${xR} ${y2}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-opacity="${op.toFixed(2)}" stroke-linecap="round" style="cursor:pointer;"><title>${organ(x.cv)} × ${organ(x.gi)}: A=${x.n_dirA}, B=${x.n_dirB} (total ${x.total})</title></path>`);
  }
- // Active pair floating midpoint badge
  const ym=(yCV[item.cv]+yGI[item.gi])/2;
- parts.push(`<g><rect x="308" y="${ym-13}" width="144" height="26" rx="13" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/><text x="380" y="${ym+1}" text-anchor="middle" dominant-baseline="middle" font-size="10.8" font-weight="800" fill="#0f172a">A: ${item.n_dirA} · B: ${item.n_dirB}</text></g>`);
+ parts.push(`<g filter="url(#arcPillShadow)"><rect x="302" y="${ym-14}" width="156" height="28" rx="14" fill="#ffffff" stroke="#0d2630" stroke-width="1.25"/><text x="380" y="${ym+1}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="750" fill="#0d2630">A: ${item.n_dirA}  ·  B: ${item.n_dirB}</text></g>`);
  for(const o of cv){
   const y=yCV[o], act=o===selCV;
-  parts.push(`<g data-tissue="${o}" style="cursor:pointer;"><rect x="${xL}" y="${y-16}" width="${wL}" height="32" rx="8" fill="${act?'#b91c1c':'#fef2f2'}" stroke="#b91c1c" stroke-width="${act?2:1.1}"/><text x="${xL+wL/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="${act?'#ffffff':'#7f1d1d'}">${esc(organ(o))}</text></g>`);
+  parts.push(`<g class="arc-node" data-tissue="${o}" style="cursor:pointer;" ${act?'filter="url(#arcPillShadow)"':''}><rect x="${xL}" y="${y-16}" width="${wL}" height="32" rx="10" fill="${act?'#b83227':'#fff7f5'}" stroke="#b83227" stroke-width="${act?2:1.1}"/><text x="${xL+wL/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="${act?'#ffffff':'#8f2219'}">${esc(organ(o))}</text></g>`);
  }
  for(const o of gi){
   const y=yGI[o], act=o===selGI;
-  parts.push(`<g data-tissue="${o}" style="cursor:pointer;"><rect x="${xR}" y="${y-13}" width="${wR}" height="26" rx="7" fill="${act?'#0f766e':'#f0fdfa'}" stroke="#0f766e" stroke-width="${act?2:1.0}"/><text x="${xR+wR/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="${act?'#ffffff':'#115e59'}">${esc(organ(o))}</text></g>`);
+  parts.push(`<g class="arc-node" data-tissue="${o}" style="cursor:pointer;" ${act?'filter="url(#arcPillShadow)"':''}><rect x="${xR}" y="${y-13}" width="${wR}" height="26" rx="8" fill="${act?'#0d6e7a':'#f3faf9'}" stroke="#0d6e7a" stroke-width="${act?2:1.0}"/><text x="${xR+wR/2}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="${act?'#ffffff':'#09525c'}">${esc(organ(o))}</text></g>`);
  }
- return `<div class="arcwrap" style="margin-top:16px;padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:#ffffff;"><div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px;">${L('Interactive Cross-Organ Signaling Flow (click any organ node or arc)','交互式双向跨器官通讯流图（点击任意器官节点或连线同步联动）')}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${parts.join('')}</svg></div>`;
+ return `<div class="arcwrap"><div class="arcwrap-title"><span>${L('Interactive Cross-Organ Signaling Flow','交互式双向跨器官通讯流图')}</span><span class="arcwrap-hint">${L('Click any organ node or curve to synchronize','点击任意器官节点或连线同步联动')}</span></div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${parts.join('')}</svg></div>`;
 }
 function organMap(){
  const item=pairs.find(x=>x.cv===selCV&&x.gi===selGI);
@@ -277,14 +312,14 @@ function profile(p){
    bits.push(`<p style="margin:4px 0;"><b>${L('Detected plasma platforms','实测检出血浆蛋白平台')}:</b> ${esc(m14Info.platforms.join(', '))}${m14Info.n_domains?` · <b>${m14Info.n_domains}/6 ${L('population domains','人群表型域')}</b>`:''}</p>`+(cx?`<p style="margin:4px 0;font-size:12.5px;color:#0f766e;">${esc(cx)}</p>`:''));
   }
   if(!bits.length) return '';
-  return `<div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;"><h3 style="margin-top:0;font-size:14px;color:#14532d;">${L('Population Plasma Proteome & UKB-PPP 54k pQTL (Module 14 · v2.2.0)','人群血浆蛋白组与 UKB-PPP 54k pQTL 证据（Module 14 · v2.2.0）')}</h3>${bits.join('')}</div>`;
+  return `<div style="margin-top:18px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#f0fdf6 0%,#f7fefb 100%);border:1px solid rgba(15,118,110,0.22);border-left:4px solid #0f766e;"><h3 style="margin-top:0;font-size:15px;font-family:var(--sans);font-weight:700;color:#0f5132;">${L('Population Plasma Proteome & UKB-PPP 54k pQTL (Module 14 · v2.2.0)','人群血浆蛋白组与 UKB-PPP 54k pQTL 证据（Module 14 · v2.2.0）')}</h3>${bits.join('')}</div>`;
  })();
  const m15Info=window.MOD15_DATA?.dossier_lookup?.[p.symbol]||null;
  const m15Block=(()=>{
   if(!m15Info) return '';
-  const bivHtml=(m15Info.bivprom2&&m15Info.bivprom2.length)?`<p style="margin:4px 0;color:#4c1d95;font-weight:700;">${L('ROT_EvoRegen PRC2 BivProm2 Regeneration Lock','ROT_EvoRegen PRC2 BivProm2 再生锁定层级')}: ${esc(m15Info.bivprom2.join(' · '))}</p>`:'';
+  const bivHtml=(m15Info.bivprom2&&m15Info.bivprom2.length)?`<p style="margin:6px 0 0;color:#4338ca;font-weight:700;">${L('ROT_EvoRegen PRC2 BivProm2 Regeneration Lock','ROT_EvoRegen PRC2 BivProm2 再生锁定层级')}: ${esc(m15Info.bivprom2.join(' · '))}</p>`:'';
   const stMap=s=>({'Fetal_Locked_Postnatal_Closed':L('Fetal-Locked (Postnatal Closed)','胎期锁闭（出生后关闭）'),'Adult_Gained_Postnatal_Open':L('Adult-Gained (Postnatal Open)','成人开启（出生后开放）'),'Constitutive_Open':L('Constitutive Open','持续开放'),'Constitutive_Closed':L('Closed','关闭')}[s]||s);
-  return `<div style="margin-top:10px;padding:11px 14px;border-radius:10px;background:#f5f3ff;border:1px solid #ddd6fe;"><h3 style="margin-top:0;font-size:14px;color:#4c1d95;">${L('Human ENCODE Chromatin & ROT_EvoRegen Lock (Module 15 · v2.3.0)','人类 ENCODE 染色质锁与跨物种再生注释（Module 15 · v2.3.0）')}</h3><p style="margin:4px 0;font-size:12.5px;"><b>${L('Human Heart DNase (±2.5 kb)','人类心脏 DNase (±2.5 kb)')}:</b> ${esc(stMap(m15Info.heart_state))} &nbsp;·&nbsp; <b>${L('Human Liver DNase','人类肝脏 DNase')}:</b> ${esc(stMap(m15Info.liver_state))}</p>${bivHtml}</div>`;
+  return `<div style="margin-top:12px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#f5f3ff 0%,#faf9ff 100%);border:1px solid rgba(67,56,202,0.22);border-left:4px solid #4338ca;"><h3 style="margin-top:0;font-size:15px;font-family:var(--sans);font-weight:700;color:#3730a3;">${L('Human ENCODE Chromatin & ROT_EvoRegen Lock (Module 15 · v2.3.0)','人类 ENCODE 染色质锁与跨物种再生注释（Module 15 · v2.3.0）')}</h3><p style="margin:6px 0 0;font-size:13px;"><b>${L('Human Heart DNase (±2.5 kb)','人类心脏 DNase (±2.5 kb)')}:</b> ${esc(stMap(m15Info.heart_state))} &nbsp;·&nbsp; <b>${L('Human Liver DNase','人类肝脏 DNase')}:</b> ${esc(stMap(m15Info.liver_state))}</p>${bivHtml}</div>`;
  })();
  const metric=(k,v)=>`<div><small>${k}</small><b>${v}</b></div>`;
  const axes=['A','B'].map(d=>`<div><b>${d==='A'?L('Cardio to GI','心血管至胃肠肝'):L('GI to cardio','胃肠肝至心血管')}</b> ${p['is_gold'+d]?'<span class="gold">Gold</span>':''}<p>${axis(p,d)}</p>${p['dir'+d+'_fdr']!=null&&p['dir'+d+'_fdr']<.05?`<small>${p['dir'+d+'_prog'].replaceAll('_',' ')} · n = ${p['dir'+d+'_n']}</small>`:''}</div>`).join('');
