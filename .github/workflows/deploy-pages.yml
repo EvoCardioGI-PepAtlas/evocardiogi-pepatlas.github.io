@@ -27,6 +27,8 @@ jobs:
         run: |
           set -euo pipefail
           test -f index.html
+          node checks.cjs
+          test -f pepatlas.sqlite
           test -f assets/atlas_data.js
           test -f assets/mod5_kinome_data.js
           test -f assets/mod6_convergence_rppa_data.js
@@ -41,7 +43,7 @@ jobs:
       - name: Stage clean static web artifact
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _headers README.md CITATION.cff LICENSE _site/
+          cp index.html analysis.js atlas.js analysis.css atlas.css pepatlas.sqlite .nojekyll _headers README.md CITATION.cff LICENSE _site/
           cp -r assets data figures _site/
 
       - name: Upload GitHub Pages artifact

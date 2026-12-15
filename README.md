@@ -1,128 +1,40 @@
-# EvoCardioGI-PepAtlas (v2.0.1)
-
-**An Evolutionarily Stratified Multi-Omics Atlas and Zero-Backend Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human & Primate Heart–Digestive–Liver Axis**
+# EvoCardioGI-PepAtlas (v2.1.0)
 
 [![Live Portal](https://img.shields.io/badge/Live_Web_Portal-GitHub_Pages-16a34a?style=flat-square&logo=github)](https://evocardiogi-pepatlas.github.io/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25224068.svg)](https://doi.org/10.5281/zenodo.25224068)
-[![Version](https://img.shields.io/badge/Release-v2.0.1-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases/tag/v2.0.1)
-[![Architecture](https://img.shields.io/badge/Web_Server-Zero--Backend_Static_SPA-059669?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_CI%2FCD-2563eb?style=flat-square&logo=githubactions&logoColor=white)](https://evocardiogi-pepatlas.github.io/)
-[![sORFs Screened](https://img.shields.io/badge/Translated_sORFs-28%2C540-334155?style=flat-square)](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)
-[![Gold Endocrine SEPs](https://img.shields.io/badge/Gold_Endocrine_SEPs-111_(49_Cardio_%7C_62_GI%2FLiver)-dc4c18?style=flat-square)](https://evocardiogi-pepatlas.github.io/)
-[![AlphaFold Kinome](https://img.shields.io/badge/AlphaFold_Kinome_Triads-15%2C991_(FDR%3C0.05)-7e22ce?style=flat-square)](./assets/mod5_kinome_data.js)
-[![Code License](https://img.shields.io/badge/Code_License-MIT-0f766e?style=flat-square)](./LICENSE)
-[![Data License](https://img.shields.io/badge/Data_License-CC_BY_4.0-b45309?style=flat-square)](./LICENSE)
-[![Citation](https://img.shields.io/badge/Cite-CITATION.cff-be123c?style=flat-square)](./CITATION.cff)
+[![Release](https://img.shields.io/badge/Release-v2.1.0-0369a1?style=flat-square)](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io/releases)
+[![SQLite](https://img.shields.io/badge/SQLite-pepatlas.sqlite_(5.2_MB)-0f766e?style=flat-square)](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
+[![License: MIT / CC BY 4.0](https://img.shields.io/badge/License-MIT_%2F_CC_BY_4.0-b45309?style=flat-square)](./LICENSE)
 
-> **Live Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
-> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (All versions) · [`10.5281/zenodo.25224069`](https://doi.org/10.5281/zenodo.25224069) (`v2.0.1`)  
-> **Open JSON API**: [https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json)  
-> **Bilingual Interactive Portal (English / 中文双语一键切换)** · Zero server maintenance · Offline & CDN compatible · Ready for *Nucleic Acids Research* Database Issue, *bioRxiv*, and Zenodo DOI archiving.
+> **Official Web Server**: [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/)  
+> **Permanent Zenodo DOI**: [`10.5281/zenodo.25224068`](https://doi.org/10.5281/zenodo.25224068) (Concept DOI, all versions)  
+> **Open JSON API & SQLite**: [`data/evocardiogi_atlas_v1.json`](https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json) · [`pepatlas.sqlite`](https://evocardiogi-pepatlas.github.io/pepatlas.sqlite)
 
-## 1. Scientific Overview | 数据库核心概览
+## 打开与部署
 
-**EvoCardioGI-PepAtlas** decodes bidirectional blood-borne non-canonical secreted micropeptides (`sORF/lncORF-SEPs`, 24–140 aa) mediating inter-organ communication between **4 cardiovascular compartments** (`Heart_LV`, `Heart_AA`, `Artery_Coronary`, `Artery_Aorta`), **circulating Whole Blood**, and **9 digestive/hepatobiliary organs** (`Liver`, `Small_Intestine_Ileum`, `Colon_Transverse`, `Colon_Sigmoid`, `Stomach`, `Pancreas`, `Esophagus_Mucosa`, `Esophagus_GEJ`, `Esophagus_Muscularis`).
+在线访问 [https://evocardiogi-pepatlas.github.io/](https://evocardiogi-pepatlas.github.io/) 或打开网站根目录的 `index.html` 即可离线使用（保留同级所有文件和目录）。首页默认英文，右上角切换中文，查询参数 `?lang=zh` 直接进入中文；按 `/` 定位搜索框，按 `Esc` 关闭档案。
 
-| Atlas Dimension | Quantitative Scale | Key Biological & Translational Highlights |
-| :--- | :--- | :--- |
-| **Unified Human & Primate sORFs** | `28,540` translated sORFs (`63,187` GENCODE v45 genes) | Integrates GENCODE Phase 1/2 Ribo-seq, 6-species primate/rodent heart translatomes (*Nat Cardiovasc Res* 2024), & *Nature* 2026 MS Peptideins |
-| **4-Gate Soluble Secretome (`TM = 0`)** | `1,554` soluble SEPs (`1,258` hosts; `362` Track-A non-coding) | `73.2%` (`265/362`) of independent lncRNA/pseudogene SEPs are `Tier-2 Primate-Emerged`; `97` are `Tier-1 Mammalian-Conserved` |
-| **Gold Organ-Enriched Endocrine Leads** | `111` directional leads (`110` hosts: `49` Cardio + `62` GI/Liver) | Stringent `54`-tissue Yanai `Tau >= 0.35`, nuclear housekeeping RNAs excluded, BH-FDR < `0.05` |
-| **Paired-Donor 14-Organ Modeling** | `919` GTEx v8 donors (`5,612` paired transcriptomes) | `644` Dir A (Heart→GI/Liver) & `417` Dir B (GI/Liver→Heart) Track-A axes + `10,259` coupled feedback loops (residualized for AGE, SEX, SMRIN, SMTSISCH) |
-| **Single-Cell & Spatial Niches** | `1,559,010` human cardiac cells/nuclei + `14,976` Visium spots | Deconvolves endothelial (`S1PR1-DT`), pericyte (`TRAF3IP2-AS1`), fibroblast (`FAM131B-AS2`), & MI border-zone (`CCDC144NL-AS1` `5.4x`, `PPP1R14B-AS1` `12.4x`) niches |
-| **Multi-Cohort Clinical ROC Panels** | `6` diagnostic biopsy cohorts (`n = 1,262` clinical samples) | 5-fold CV 8-peptide Gold panels: Failing LV `AUC = 0.983`, MAGNet HF `0.869`, Ulcerative Colitis `0.999`, Ileal Crohn's `0.725`, MASLD F3–F4 `0.696` |
-| **AlphaFold Kinome Mediation Atlas** | `15,991` cross-organ Sobel triads (`398` Ser/Thr & secreted kinases) | `18/110` (`16.4%`) Gold mature SEPs carry `FAM20C` `S-x-E/D` switches; `20` carry MAPK `D-motifs`; resolves `PPP1R14B-AS1 → ACVR1B/FAM20C/STK4 → NR4A3` |
+本仓库通过 `.github/workflows/deploy-pages.yml` 自动执行 `node checks.cjs` 回归测试并部署 `index.html`、`atlas.js`、`analysis.js`、`atlas.css`、`analysis.css`、`pepatlas.sqlite` 以及 `assets/`、`data/`、`figures/` 等全量资源至 GitHub Pages。
 
-## 2. Seven Interactive Web Workspaces | 七大交互式功能模块
+## 数据边界
 
-1. **14-Organ Bidirectional Anatomical Circuit Explorer**: Interactive SVG Bezier organ network with 1-click organ pair filtering and Gold Endocrine priority leaderboards.
-2. **Multi-Omics Micropeptide Search & Filter Engine**: Instant search across `1,258` hosts by symbol, ORF ID, peptide motif, evolutionary tier (`Tier-1/2/3`), Ribo-seq/MS evidence, and CSV/FASTA export.
-3. **Holographic Candidate Dossier Modal**: Residue-level cleavage site viewer, HTML5 Canvas Kyte–Doolittle hydropathy curve, 14-organ TPM profile, clinical forest plots, and single-cell/spatial niche tags.
-4. **Same-Donor Coupled Feedback Loop Registry**: Interactive browser of paired Cardio-SEP ⇄ Entero/Hepato-SEP reciprocal endocrine loops.
-5. **Wet-Lab Four-Construct & Synthetic Peptide Studio**: Ready-to-order human codon-optimized `Kozak-WT-3xFlag-HiBiT`, translation-dead `Kozak-Delta-ATG`, secretion-deficient `Kozak-Delta-SP`, and `>=95%` HPLC synthetic mature peptides + PRM-MS transitions.
-6. **Clinical Diagnostics, AlphaFold Kinome Explorer & Live 4-Gate Predictor**: Interactive ROC benchmark explorer, cross-organ kinase mediation browser, and zero-upload client-side predictor scanning custom DNA/RNA/AA sequences for signal peptides, `FAM20C` `S-x-E/D` phospho-switches, MAPK `D-motifs`, and CDK `RxL` grooves.
-7. **Evolutionary Functional Convergence, Cross-Stress XGBoost & TCGA RPPA/Survival Explorer (`v2.0.0`)**: Interactive exploration of dual-layer phylostratigraphic asymmetry (`OR = 270.2`), `643.4x` cross-organ functional convergence, `36`-pair pathway-projected `XGBoost` transfer benchmarks (`n = 1,262`), `TCGA RPPA` site-specific phospho-couplings (`n = 1,263`), multivariable `Cox` survival rankings (`n = 1,737`), and `10` zoomable `450-DPI` figures.
+- 公开数据快照基于 [EvoCardioGI-PepAtlas](https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io) v2.0.0 升级重构为 v2.1.0，由 Z. Yu 等提供数据与研究图表。首页艺术图仅作主题插画，组织矩阵和表达图使用公开记录作图。
+- 28,540 个翻译 sORF 和 1,554 个分泌微肽是原项目的汇总数。可检索 1,258 条代表 ORF 记录，每条由 Ensembl ID 标识。EIF2AK3 有两个同名宿主，按 ID 分开保留。Gold A 49 条，Gold B 62 条，双向重叠 1 条，去重后 110 条。反馈环公开明细为 350 条，其中 Gold 配对 180 条，研究汇总 10,259 条。
+- 4 × 9 矩阵使用 organ_pairs 的 Track-A 汇总，A 为心血管至消化系统，B 为反向，全血在表达谱中展示。筛选使用宿主记录的同方向最强关联并要求 BH-FDR < 0.05。每个方向最多一条，不可用筛出的宿主数代替矩阵的关联总数。偏相关与预测结果不能证明因果。页面中的 0* 表示来源文件中 FDR 写为 0，不能推断原始精度。
+- 公开 JSON 与图表放在 data 和 figures。分析脚本沿用原站模块并调整排版与输入显示。mod5_kinome_data.js 中 40 处非标准 NaN 转为 null。未重新分析实验数据或独立复核论文结论。模块内部分原始术语沿用英文。
+- 按原站 LICENSE，代码以 MIT 授权，图谱数据和研究图表为 CC BY 4.0，上游数据各自条款继续适用。保留原 CITATION.cff 和 LICENSE，二次发布时一并署名并标明改动。
 
-## 3. Repository Structure | 仓库目录结构
+## SQLite 与验证
 
-```text
-EvoCardioGI-PepAtlas/
-├── index.html                        # Bilingual zero-backend Single-Page Application (offline & CDN ready)
-├── assets/
-│   ├── atlas_data.js                 # Pre-compiled zero-CORS multi-omics micropeptide database engine
-│   └── mod5..mod12_*_data.js         # Kinome, convergence, RPPA, causal firewall, epistasis & spatial JS bundles
-├── data/
-│   ├── evocardiogi_atlas_v1.json     # Open-access programmatic JSON API (CORS-enabled via _headers)
-│   └── mod6..mod13_*.json            # Modular convergence, RPPA, PRM-MS, Hippo/spatial & chamber/pancreas APIs
-├── figures/
-│   ├── Graphical_Abstract_*.png      # 450-DPI Graphical Abstract
-│   └── Fig1..Fig17_*.{png,pdf}       # Seventeen 450-DPI publication figures and vector PDFs
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml          # Automated asset validation + GitHub Pages CI/CD deployment workflow
-├── CITATION.cff                      # GitHub native "Cite this repository" & Zenodo citation metadata (CFF v1.2.0)
-├── .zenodo.json                      # Automated Zenodo DOI archive metadata descriptor
-├── _headers                          # Cloudflare Pages / Netlify HTTP security & open JSON CORS headers
-├── .nojekyll                         # Disables Jekyll processing on GitHub Pages
-├── CNAME.example                     # Template for binding a custom academic domain
-├── DEPLOY_GUIDE.md                   # Step-by-step Chinese/English deployment & Zenodo DOI guide
-└── LICENSE                           # Dual MIT (Code) & CC BY 4.0 (Curated Data) open-science license
+pepatlas.sqlite 根据 data/evocardiogi_atlas_v1.json 创建，未使用或假定有原研究的完整 SQLite。其他专题资料仍在原 JSON 和脚本中。使用 Python 3.9+ 运行 python3 rebuild.py 可重建数据库并核对数量、外键、完整性及反馈环。使用 Node.js 20+ 运行 node checks.cjs 可执行页面模板与筛选逻辑测试。两项均无需安装第三方库。
+
+host 和 peptide 保存宿主与代表 ORF。expression 保存 14 组织中位 TPM。top_axis 保存各方向摘要，缺失来源和目标为 NULL。clinical 的 NULL 为未报告。cell_profile 和 validation 分别保存细胞谱与原始验证条目。gold_candidates 与 feedback_details 为便于联查的视图。metadata 和 provenance 保存原始汇总及核心文件 SHA-256。
+
+```sql
+SELECT direction, count(*) FROM gold_candidates GROUP BY direction;
+SELECT count(DISTINCT ensg) FROM gold_candidates;
+SELECT h.symbol, h.ensg, e.tissue, e.median_tpm
+FROM host h JOIN expression e USING(ensg)
+WHERE h.symbol='PPP1R14B-AS1' ORDER BY e.median_tpm DESC;
 ```
 
-## 4. Zero-Cost Deployment in Under 3 Minutes | 零成本极速上线指南
-
-### Option A: GitHub Pages with Automated GitHub Actions (Recommended for Journals)
-1. Create a new public GitHub repository named `EvoCardioGI-PepAtlas` and push all files in this directory to the `main` branch.
-2. Open **Settings → Pages** in your GitHub repository, and under **Build and deployment → Source**, select **GitHub Actions**.
-3. The bundled [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml) workflow automatically validates the JSON API & figures and deploys the live site to [`https://evocardiogi-pepatlas.github.io/`](https://evocardiogi-pepatlas.github.io/).
-   *(Branch-based deployment `Deploy from a branch -> main / root` is also supported automatically via `.nojekyll`.)*
-
-### Option B: Cloudflare Pages Direct Upload (30-Second Global CDN)
-1. Log in to Cloudflare Dashboard → **Workers & Pages → Create → Pages → Upload assets**.
-2. Drag and drop `EvoCardioGI_PepAtlas_GitHub_Release_v2.0.zip` (or this folder) and click **Deploy site** to obtain `https://evocardiogi-pepatlas.pages.dev` with global HTTPS acceleration and CORS-enabled JSON API headers (`_headers`).
-
-### Option C: Local Offline Execution (Zero Server Required)
-Unzip the package and double-click `index.html` in Chrome, Safari, Edge, or Firefox—all search, Canvas hydropathy plotting, and sequence prediction functions run 100% offline without `file://` CORS errors.
-
-## 5. Programmatic JSON API Access | 编程读取开放 JSON 数据
-
-Bioinformaticians can load the full curated atlas directly in **Python** or **R**:
-
-```python
-import json
-from pathlib import Path
-
-with open(Path("data/evocardiogi_atlas_v1.json"), "r", encoding="utf-8") as f:
-    atlas = json.load(f)
-
-print("Top-level keys:", list(atlas.keys()))
-```
-
-```r
-library(jsonlite)
-atlas <- fromJSON("data/evocardiogi_atlas_v1.json")
-names(atlas)
-```
-
-## 6. Citation & Zenodo Permanent DOI | 学术引用规范
-
-GitHub automatically parses [`CITATION.cff`](./CITATION.cff) to provide one-click **APA** and **BibTeX** citations via the **"Cite this repository"** button in the top-right sidebar. After enabling this repository in [Zenodo](https://zenodo.org) and publishing GitHub Release `v2.0.0`, Zenodo automatically reads [`.zenodo.json`](./.zenodo.json) and mints a permanent `10.5281/zenodo.*` DOI.
-
-```bibtex
-@dataset{yu2026evocardiogi,
-  author       = {Yu, Z.},
-  title        = {{EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart-Digestive-Liver Axis}},
-  year         = {2026},
-  version      = {2.0.1},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.25224068},
-  url          = {https://evocardiogi-pepatlas.github.io/}
-}
-```
-
-
-## What's New in v2.0.0 (Evolutionary Functional Convergence & TCGA RPPA/Survival)
-- **Dual-Layer Evolutionary Asymmetry (`Table_S8A`, `Fig9a`)**: Quantifies primate-emerged innovation in upstream Track-A secreted micropeptides (`73.2%` ORFs / `74.3%` hosts; `79.1%` Gold SEPs) vs. mammalian/vertebrate conservation in downstream mediating Ser/Thr kinases (`98.94%`, `373/377`; Fisher `OR = 270.2`, `P = 2.4e-99`).
-- **Non-Homologous Kinome/GO Semantic Convergence (`Fig9b-c`)**: Across `5,995` Gold mature micropeptide pairs (mean sequence identity `19.31%`), `1,407` non-homologous pairs (`SeqID < 20%`) converge onto shared mediating kinases and effector pathways (`10,000`-permutation `P = 0.035`; `643.4x` cross-organ functional Jaccard convergence over micropeptide-ID overlap).
-- **Orthology-Free Pathway-Projected `XGBoost` (`Table_S8B`, `Fig9d`)**: Benchmarks conserved kinase-pathway projection against naive micropeptide-ID transfer across `6` clinical biopsy cohorts (`n = 1,262`), reaching zero-shot cross-organ `ROC-AUC = 0.952` (`NASH Liver -> UC Colon`) and `0.811` (`Failing Heart -> UC Colon`).
-- **TCGA PanCanAtlas RPPA Phosphoproteome & Clinical Survival (`Table_S9`, `Fig10a-d`)**: Pairs `1,263` triple-matched primary digestive/liver tumors (`51` site-specific RPPA phospho-antibodies) and `1,737` `TCGA-CDR` survival profiles (`692` significant mRNA-phosphoprotein couplings at `FDR < 0.05`; Integrated `SEP-FAM20C-AMPK` Phospho-Axis `PFI` `Log-rank P = 4.6e-18`, multivariable `Age/Sex/Stage`-adjusted `Cox HR = 1.62`, `P = 4.2e-23`).
