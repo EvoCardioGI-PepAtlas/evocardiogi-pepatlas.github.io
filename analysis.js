@@ -2877,14 +2877,14 @@ function renderMod14CausalNetworkSVG() {
   // Explicit Bilingual SVG Footer Legend Bar
   const ly = topY + contentH + 6;
   svgParts.push(`<g>
-    <rect x="${xL}" y="${ly}" width="${W - 36}" height="40" rx="8" fill="#faf9f6" stroke="#dfe3e8"/>
+    <rect x="${xL}" y="${ly}" width="${W - 36}" height="40" rx="6" fill="#f6f7f9" stroke="#eaeaea"/>
     <line x1="${xL + 14}" y1="${ly + 14}" x2="${xL + 38}" y2="${ly + 14}" stroke="#b53812" stroke-width="3" stroke-linecap="round"/>
-    <text x="${xL + 44}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#13202a">${escHtml(L('β > 0 (positive trans-pQTL)', 'β > 0（正向反式 pQTL）'))}</text>
-    <line x1="${xL + 205}" y1="${ly + 14}" x2="${xL + 229}" y2="${ly + 14}" stroke="#035388" stroke-width="3" stroke-linecap="round"/>
-    <text x="${xL + 235}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#13202a">${escHtml(L('β < 0 (inverse trans-pQTL)', 'β < 0（负向反式 pQTL）'))}</text>
+    <text x="${xL + 44}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#1c2127">${escHtml(L('β > 0 (positive trans-pQTL)', 'β > 0（正向反式 pQTL）'))}</text>
+    <line x1="${xL + 205}" y1="${ly + 14}" x2="${xL + 229}" y2="${ly + 14}" stroke="#0056c6" stroke-width="3" stroke-linecap="round"/>
+    <text x="${xL + 235}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#1c2127">${escHtml(L('β < 0 (inverse trans-pQTL)', 'β < 0（负向反式 pQTL）'))}</text>
     <line x1="${xL + 395}" y1="${ly + 14}" x2="${xL + 419}" y2="${ly + 14}" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/>
     <line x1="${xL + 425}" y1="${ly + 14}" x2="${xL + 449}" y2="${ly + 14}" stroke="#475569" stroke-width="4.8" stroke-linecap="round"/>
-    <text x="${xL + 457}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#13202a">${escHtml(L(`Width ∝ −log₁₀ P (${fmtStat(minNlp, 1)}–${fmtStat(maxNlp, 1)}) & |β|`, `线宽 ∝ −log₁₀ P（${fmtStat(minNlp, 1)}–${fmtStat(maxNlp, 1)}）与 |β|`))}</text>
+    <text x="${xL + 457}" y="${ly + 15}" dominant-baseline="middle" font-size="11" font-weight="600" fill="#1c2127">${escHtml(L(`Width ∝ −log₁₀ P (${fmtStat(minNlp, 1)}–${fmtStat(maxNlp, 1)}) & |β|`, `线宽 ∝ −log₁₀ P（${fmtStat(minNlp, 1)}–${fmtStat(maxNlp, 1)}）与 |β|`))}</text>
     <text x="${xL + 14}" y="${ly + 31}" dominant-baseline="middle" font-size="10.5" fill="#475569">${escHtml(L(`Showing curated subset of ${edges.length} flagship Gold trans-pQTLs (of 56 Tier-1 associations). PC = distance to nearest GENCODE v46 protein-coding gene. Right edges use distinct dash patterns per outcome.`, `展示 56 条 Tier-1 关联中精选的 ${edges.length} 条 Gold 级旗舰反式 pQTL。PC = 距最近 GENCODE v46 蛋白编码基因距离；右侧连线以不同虚线样式区分临床结局。`))}</text>
   </g>`);
 

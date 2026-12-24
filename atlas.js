@@ -340,6 +340,8 @@ function renderHomeShowcase(){
 }
 
 function home(){
+ const pHL=pairs.find(x=>x.cv==='Heart_LV'&&x.gi==='Liver')||{n_dirA:0,n_dirB:0};
+ const pHI=pairs.find(x=>x.cv==='Heart_LV'&&x.gi==='Small_Intestine_Ileum')||{n_dirA:0,n_dirB:0};
  const kpis=[
   [fmt(meta.total_translated_orfs),L('Translated sORFs','\u5df2\u7ffb\u8bd1 sORF')],
   [fmt(peptide.length),L('Searchable Hosts','\u53ef\u68c0\u7d22\u5bbf\u4e3b')],
@@ -373,7 +375,11 @@ function home(){
       ${spots.map(([key,c,g,dir,lbl])=>`<button type="button" class="spot ${key}" data-pick="${key}" data-cv="${c}" data-gi="${g}" data-dir="${dir}" aria-label="${esc(lbl)} (${dir==='A'?L('Cardio to GI','\u5fc3\u8840\u7ba1\u2192\u80c3\u80a0\u809d'):L('GI to Cardio','\u80c3\u80a0\u809d\u2192\u5fc3\u8840\u7ba1')})"><span>${esc(lbl)}</span></button>`).join('')}
      </div>
      <div class="cxg-frame-foot">
-      <span>${L('Click Heart, Liver, or Gut hotspots to jump directly to matched organ pairs','\u70b9\u51fb\u5fc3\u810f\u3001\u809d\u810f\u6216\u80a0\u9053\u70ed\u70b9\u76f4\u8fbe\u5bf9\u5e94\u5668\u5b98\u914d\u5bf9')}</span>
+      <div class="cxg-frame-pills">
+       <button type="button" class="cxg-frame-pill" data-jump-cv="Heart_LV" data-jump-gi="Liver" data-jump-dir="A">${L('Heart \u2192 Liver','\u5fc3\u810f \u2192 \u809d\u810f')} (${pHL.n_dirA})</button>
+       <button type="button" class="cxg-frame-pill" data-jump-cv="Heart_LV" data-jump-gi="Liver" data-jump-dir="B">${L('Liver \u2192 Heart','\u809d\u810f \u2192 \u5fc3\u810f')} (${pHL.n_dirB})</button>
+       <button type="button" class="cxg-frame-pill" data-jump-cv="Heart_LV" data-jump-gi="Small_Intestine_Ileum" data-jump-dir="B">${L('Ileum \u2192 Heart','\u56de\u80a0 \u2192 \u5fc3\u810f')} (${pHI.n_dirB})</button>
+      </div>
       <span class="mono-num">110 Gold \u00b7 36 Pairs</span>
      </div>
     </div>
@@ -435,6 +441,10 @@ function home(){
  $('#query').onsubmit=e=>{e.preventDefault();searchFor({q:$('#homeQ').value.trim()});};
  $$('.spot').forEach(b=>b.onclick=()=>{
   selCV=b.dataset.cv||'Heart_LV';selGI=b.dataset.gi||'Liver';focusDir=b.dataset.dir||'A';
+  location.hash=buildMapHash();
+ });
+ $$('[data-jump-cv]').forEach(b=>b.onclick=()=>{
+  selCV=b.dataset.jumpCv||'Heart_LV';selGI=b.dataset.jumpGi||'Liver';focusDir=b.dataset.jumpDir||'A';
   location.hash=buildMapHash();
  });
  $$('[data-hometab]').forEach(btn=>btn.onclick=()=>{
@@ -1341,6 +1351,11 @@ function advanced(params=null){
  }
  if(route==='plasma'&&typeof renderMod14PlasmaPqtlTab==='function')renderMod14PlasmaPqtlTab();
  if(route==='evoregen'&&typeof renderMod15EvoRegenTab==='function')renderMod15EvoRegenTab();
+ const navEl=$('.switches[role="navigation"]');
+ const actTab=navEl?.querySelector?.('[aria-current="page"]');
+ if(navEl&&actTab&&navEl.scrollWidth>navEl.clientWidth){
+  navEl.scrollLeft=Math.max(0,actTab.offsetLeft-(navEl.clientWidth-actTab.offsetWidth)/2);
+ }
 }
 
 function parseHashState(){
