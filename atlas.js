@@ -53,11 +53,12 @@ const icons={
  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
  dl:'<path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/>',
  left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+ sliders:'<path d="M4 6h16M7 12h10M10 18h4"/>',
  zoom:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4.35-4.35M11 8v6M8 11h6"/>',
  git:'<path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.23-1.61-1.23-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.27-.49-1.39.11-2.9 0 0 .93-.3 3.03 1.13a10.62 10.62 0 0 1 5.51 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.9.71.77 1.14 1.75 1.14 2.95 0 4.23-2.57 5.16-5.03 5.43.4.35.75 1.01.75 2.04v3.01c0 .3.2.64.75.53A11 11 0 0 0 12 1Z"/>'
 };
 const icon=(id,w=20)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
-const brand=()=>`<a class="brand" href="#home"><img width="42" height="42" alt="" src="assets/mark.svg"><span>EvoCardioGI<span class="divider">\u2013</span><i>PepAtlas</i></span></a>`;
+const brand=()=>`<a class="brand" href="#home"><span class="brand-emblem"><img width="24" height="24" alt="" src="assets/mark.svg"></span><span class="brand-text"><b>EvoCardioGI</b><span class="brand-sub">PepAtlas</span></span></a>`;
 const labels=()=>({
  home:L('Overview','\u6982\u89c8'),
  search:L('Peptide explorer','\u5fae\u80bd\u68c0\u7d22'),
@@ -71,7 +72,8 @@ const labels=()=>({
  resources:L('Resources','\u8d44\u6e90\u4e0e\u6587\u6863')
 });
 const sections=['feedback','kinome','convergence','plasma','evoregen','wetlab'];
-let route='home',selCV='Heart_LV',selGI='Liver',focusDir='both',loopOrg='',loopGold=false,loopQ='',loopSort='',loopOrder='desc',pageNo=0,feature='PPP1R14B-AS1',tpmLogScale=false;
+const dropdownSections=['feedback','kinome','convergence','wetlab'];
+let route='home',selCV='Heart_LV',selGI='Liver',focusDir='both',loopOrg='',loopGold=false,loopQ='',loopSort='',loopOrder='desc',pageNo=0,feature='PPP1R14B-AS1',tpmLogScale=false,homeTab='peptides',filtersCollapsed=false;
 const emptyFilter=()=>({q:'',scope:'',dir:'',tier:'',proof:'',organ:'',pair:'',sort:'max_score',order:''});
 let filters=emptyFilter();
 
@@ -210,11 +212,34 @@ function translateStaticNodes(){
 
 function navigation(){
  const names=labels();
- const link=k=>`<a href="#${k}" ${k===route?'aria-current="page"':''}>${names[k]}</a>`;
- $('#mast').innerHTML=`<div class="wrap navrow">${brand()}<nav id="primary" aria-label="${L('Primary navigation','\u4e3b\u5bfc\u822a')}">${['home','search','map'].map(link).join('')}
- <div class="dropdown"><button type="button" id="analysisBtn" aria-expanded="false" aria-haspopup="true" aria-controls="analysisMenu" class="${sections.includes(route)?'active':''}">${L('Analysis','\u5206\u6790\u5de5\u5177')}${icon('chev',15)}</button>
- <div class="submenu" id="analysisMenu" hidden>${sections.map(link).join('')}</div></div>${link('resources')}</nav>
- <div class="utilities"><button type="button" id="language" aria-label="${L('Switch language to Chinese','\u5207\u6362\u8bed\u8a00\u4e3a\u82f1\u6587')}">${icon('globe',18)}${L('\u4e2d\u6587','EN')}</button><a aria-label="GitHub" title="GitHub" target="_blank" rel="noopener" href="${repoURL}">${icon('git',23)}</a><button type="button" id="hamburger" aria-expanded="false" aria-controls="primary" aria-label="${L('Menu','\u83dc\u5355')}">${icon('menu',23)}</button></div></div>`;
+ const navShort={
+  home:L('Overview','\u6982\u89c8'),
+  search:L('Peptides','\u5fae\u80bd\u68c0\u7d22'),
+  map:L('Organ Atlas','\u5668\u5b98\u56fe\u8c31'),
+  plasma:L('Plasma pQTL','\u8840\u6d46 pQTL'),
+  evoregen:L('EvoRegen','\u518d\u751f\u67d3\u8272\u8d28'),
+  resources:L('API & Docs','\u63a5\u53e3\u4e0e\u6587\u6863')
+ };
+ const topLink=(k,badge='')=>`<a href="#${k}" ${k===route?'aria-current="page"':''}><span>${navShort[k]||names[k]}</span>${badge}</a>`;
+ const subLink=k=>`<a href="#${k}" ${k===route?'aria-current="page"':''}>${names[k]}</a>`;
+ $('#mast').innerHTML=`<div class="cxg-header-inner">${brand()}<nav id="primary" aria-label="${L('Primary navigation','\u4e3b\u5bfc\u822a')}">
+  <div class="cxg-nav-group">
+   <span class="cxg-nav-eyebrow">${L('ATLAS','\u6838\u5fc3\u56fe\u8c31')}</span>
+   <div class="cxg-nav-items">
+    ${topLink('home')}${topLink('search')}${topLink('map')}${topLink('plasma')}${topLink('evoregen','<span class="cxg-new">NEW</span>')}
+   </div>
+  </div>
+  <span class="cxg-nav-sep" aria-hidden="true"></span>
+  <div class="cxg-nav-group">
+   <span class="cxg-nav-eyebrow">${L('ANALYSIS & API','\u5206\u6790\u4e0e\u63a5\u53e3')}</span>
+   <div class="cxg-nav-items">
+    <div class="dropdown"><button type="button" id="analysisBtn" aria-expanded="false" aria-haspopup="true" aria-controls="analysisMenu" class="${dropdownSections.includes(route)?'active':''}">${L('Analysis','\u5206\u6790\u5de5\u5177')}${icon('chev',14)}</button>
+    <div class="submenu" id="analysisMenu" hidden>${sections.map(subLink).join('')}</div></div>
+    ${topLink('resources')}
+   </div>
+  </div>
+ </nav>
+ <div class="utilities"><button type="button" id="language" aria-label="${L('Switch language to Chinese','\u5207\u6362\u8bed\u8a00\u4e3a\u82f1\u6587')}">${icon('globe',15)}${L('\u4e2d\u6587','EN')}</button><a aria-label="GitHub" title="GitHub" target="_blank" rel="noopener" href="${repoURL}">${icon('git',19)}</a><button type="button" id="hamburger" aria-expanded="false" aria-controls="primary" aria-label="${L('Menu','\u83dc\u5355')}">${icon('menu',20)}</button></div></div>`;
  const ab=$('#analysisBtn'), sm=$('#analysisMenu'), dd=$('.dropdown'), hb=$('#hamburger'), pri=$('#primary');
  if(ab&&sm)ab.onclick=()=>{sm.hidden=!sm.hidden;ab.setAttribute?.('aria-expanded',String(!sm.hidden));};
  if(dd&&sm&&dd.addEventListener)dd.addEventListener('focusout',e=>{
@@ -234,70 +259,170 @@ function navigation(){
   render();
   if(q!=null&&$('#homeQ'))$('#homeQ').value=q;
  };
- $('footer').innerHTML=`<div class="wrap foot">${brand()}<p>\u00a9 2026 EvoCardioGI-PepAtlas \u00b7 ${L('Zhangyi Yu et al.','\u4e8e\u7ae0\u6bc5\u7b49')}</p><a href="#resources">${L('Data & citation','\u6570\u636e\u4e0e\u5f15\u7528')}</a><a href="${assetPath('LICENSE')}" target="_blank" rel="noopener">MIT / CC BY 4.0</a><a href="${repoURL}" target="_blank" rel="noopener">GitHub</a><a href="${repoURL}/issues/new" target="_blank" rel="noopener">${L('Report issue','\u53cd\u9988\u95ee\u9898')}</a></div>`;
+ $('footer').innerHTML=`<div class="cxg-foot-wrap"><div class="cxg-foot-top">${brand()}<div class="cxg-foot-links"><a href="#home">${navShort.home}</a><a href="#search">${navShort.search}</a><a href="#map">${navShort.map}</a><a href="#plasma">${navShort.plasma}</a><a href="#evoregen">${navShort.evoregen}</a><a href="#resources">${navShort.resources}</a><a href="${repoURL}" target="_blank" rel="noopener">GitHub</a></div></div><div class="cxg-foot-bottom"><p>\u00a9 2026 EvoCardioGI-PepAtlas \u00b7 ${L('Zhangyi Yu et al.','\u4e8e\u7ae0\u6bc5\u7b49')} \u00b7 v2.3.0</p><div class="cxg-foot-legal"><a href="https://doi.org/${versionDOI}" target="_blank" rel="noopener">DOI ${versionDOI}</a><a href="${assetPath('LICENSE')}" target="_blank" rel="noopener">MIT / CC BY 4.0</a><a href="${repoURL}/issues/new" target="_blank" rel="noopener">${L('Report issue','\u53cd\u9988\u95ee\u9898')}</a></div></div></div>`;
 }
 
-const examples=['PPP1R14B-AS1','DLEU1','HOTAIRM1','S1PR1-DT','EIF2AK3','c1riboseqorf1648','QSLVALRSHPG'];
-function glyph(k){
- const shape=[
-  '<path d="M8 4c0 26 36 17 36 44M44 4c0 26-36 17-36 44M9 10h34M13 17h26M13 35h26M9 42h34M20 22h12M20 30h12"/>',
-  '<path d="m10 28 9-12 13 6 8-12M10 28l12 11 12-6 9 8"/>'+[[10,28],[19,16],[32,22],[40,10],[22,39],[34,33],[43,41]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="var(--paper)"/>`).join(''),
-  '<path d="M14 15l23-3 5 22-21 9-12-14zM14 15l28 19M37 12 21 43M9 29l28-17M21 43l-7-28M9 29l33 5"/>'+[[14,15],[37,12],[42,34],[21,43],[9,29],[26,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.7" fill="var(--paper)"/>`).join(''),
-  '<path d="M26 6 5 17l21 11 21-11zM5 26l21 11 21-11M5 35l21 11 21-11M17 16l9-4 9 5-9 4z"/>',
-  '<path d="M11 43c1-18 29-18 30 0M4 35q1-10 10-10M48 35q-1-10-10-10"/><circle cx="26" cy="16" r="8"/><path d="M13 11a6 6 0 0 0 0 12M39 11a6 6 0 0 1 0 12"/>'
- ];
- return `<svg aria-hidden="true" class="metric-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65">${shape[k]}</svg>`;
+const examples=['PPP1R14B-AS1','DLEU1','HOTAIRM1','S1PR1-DT','EIF2AK3'];
+
+function renderHomeShowcase(){
+ const panel=$('#cxgShowcasePanel');
+ if(!panel)return;
+ const figObj=(idxVal,fallbackFn)=>((typeof figs!=='undefined'&&figs[idxVal])?figs[idxVal]:{fn:fallbackFn,en_t:'Figure',zh_t:'\u56fe\u8868',en_d:'',zh_d:''});
+ const fGA=figObj(0,'Graphical_Abstract_EvoCardioGI_PepAtlas_450DPI.png');
+ const f3=figObj(3,'Fig3_54Tissue_Specificity_and_Coupled_Feedback_Loops.png');
+ const f18=figObj(18,'Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png');
+ const f19=figObj(19,'Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png');
+ const tabs={
+  peptides:{
+   eyebrow:L('PEPTIDE EXPLORER \u00b7 4-GATE TRIAGE','\u5fae\u80bd\u68c0\u7d22 \u00b7 \u56db\u91cd\u5916\u6ccc\u95e8\u63a7'),
+   title:L('Filter 1,258 secreted micropeptide hosts with biophysical & MS proof','\u591a\u7ef4\u7b5b\u9009 1,258 \u4e2a\u5206\u6ccc\u5fae\u80bd\u5bbf\u4e3b\u4e0e\u8d28\u8c31\u8bc1\u636e'),
+   desc:L('Screen 265 non-coding Track-A hosts (362 translated sORFs) and 993 conservation-control Track-B hosts by evolutionary age, Yanai \u03c4 specificity, mature peptide length, Kyte\u2013Doolittle hydropathy, and clinical cohort fold change.','\u652f\u6301\u6309\u6f14\u5316\u5206\u5c42\u300154 \u7ec4\u7ec7 Yanai \u03c4 \u7279\u5f02\u6027\u3001\u6210\u719f\u80bd\u957f\u5ea6\u3001\u758f\u6c34\u6027\u66f2\u7ebf\u4e0e\u4e34\u5e8a\u961f\u5217 log\u2082FC\uff0c\u7cbe\u51c6\u68c0\u7d22 265 \u4e2a Track-A \u975e\u7f16\u7801\u5bbf\u4e3b\uff08362 sORFs\uff09\u4e0e 993 \u4e2a Track-B \u4fdd\u5b88\u5185\u53c2\u3002'),
+   chips:[L('110 Unique Gold Leads','110 \u552f\u4e00 Gold \u5bbf\u4e3b'),L('13 MS+ Peptideins','13 \u4e2a\u8d28\u8c31\u786e\u8bc1'),L('CSV & FASTA Export','CSV / FASTA \u5bfc\u51fa')],
+   ctaHref:'#search',ctaLbl:L('Explore Peptides','\u8fdb\u5165\u5fae\u80bd\u68c0\u7d22'),
+   secHref:'#wetlab',secLbl:L('5+1 Validation Studio','5+1 \u5b9e\u9a8c\u9a8c\u8bc1'),
+   figIdx:0,fig:fGA
+  },
+  organmap:{
+   eyebrow:L('ORGAN ATLAS \u00b7 GTEX V8 SAME-DONOR','\u5668\u5b98\u56fe\u8c31 \u00b7 GTEx v8 \u540c\u4f9b\u4f53'),
+   title:L('Map bidirectional heart \u21c4 gut\u2013liver endocrine axes across 36 tissue pairs','\u89e3\u6790 36 \u5bf9\u5fc3\u810f \u21c4 \u80c3\u80a0\u809d\u53cc\u5411\u5185\u5206\u6ccc\u901a\u8baf\u8f74'),
+   desc:L('Interactively inspect 4-covariate residualized partial correlations across 919 matched GTEx v8 donors (5,612 biopsies), synchronized between a 4\u00d79 heatmap matrix, an exportable SVG signaling arc diagram, and 10,259 reciprocal feedback loops.','\u57fa\u4e8e 919 \u4f4d\u540c\u4f9b\u4f53\uff085,612 \u4efd\u7ec4\u7ec7\u6d3b\u68c0\uff09\u56db\u534f\u53d8\u91cf\u6b8b\u5dee\u504f\u76f8\u5173\uff0c\u8054\u52a8\u5c55\u793a 4\u00d79 \u5668\u5b98\u70ed\u56fe\u3001\u53ef\u5bfc\u51fa\u77e2\u91cf SVG \u901a\u8baf\u6d41\u56fe\u4e0e 10,259 \u6761\u53cc\u5411\u53cd\u9988\u73af\u3002'),
+   chips:[L('4 CV \u00d7 9 GI/Liver','4 \u5fc3\u8840\u7ba1 \u00d7 9 \u80c3\u80a0\u809d'),L('10,259 Feedback Loops','10,259 \u53cd\u9988\u73af'),L('Vector SVG Export','\u77e2\u91cf SVG \u5bfc\u51fa')],
+   ctaHref:'#map',ctaLbl:L('Open Organ Atlas','\u6253\u5f00\u5668\u5b98\u56fe\u8c31'),
+   secHref:'#feedback',secLbl:L('Feedback Loops','\u67e5\u770b\u53cd\u9988\u73af'),
+   figIdx:3,fig:f3
+  },
+  plasma:{
+   eyebrow:L('MODULE 14 \u00b7 UKB-PPP 54,219 ADULTS','\u6a21\u5757 14 \u00b7 UKB-PPP 54,219 \u4eba\u7fa4'),
+   title:L('Population plasma blind-spot audit & 56 isolated Tier-1 genetic pQTLs','\u4eba\u7fa4\u8840\u6d46\u86cb\u767d\u76f2\u533a\u5ba1\u8ba1\u4e0e 56 \u6761 Tier-1 \u9057\u4f20 pQTL'),
+   desc:L('Audited across 13 landmark 2023\u20132026 plasma cohorts (717.9 MB). Quantifies the 98.9%\u2013100% commercial affinity blind spot on non-coding SEPs (0/110 Gold) and isolates 56 non-pleiotropic Tier-1 pQTL bridges linking micropeptide loci to circulating proteins like GIP.','\u6574\u5408 13 \u9879 2023\u20132026 \u8840\u6d46\u86cb\u767d\u961f\u5217\uff08717.9 MB\uff09\uff0c\u5b9e\u8bc1\u5546\u4e1a\u4eb2\u548c\u5e73\u53f0\u5bf9 Track-A \u5fae\u80bd\u7684 98.9%\u2013100% \u76f2\u533a\uff080/110 Gold\uff09\uff0c\u5e76\u7b5b\u51fa 56 \u6761\u96f6\u8d85\u7ea7\u591a\u6548\u6027 Tier-1 pQTL \u6865\u6881\u3002'),
+   chips:[L('0/110 Gold Affinity','0/110 Gold \u4eb2\u548c\u68c0\u51fa'),L('56 Tier-1 pQTLs','56 \u6761 Tier-1 pQTL'),L('0/56 Pleiotropy','0/56 \u8d85\u7ea7\u591a\u6548\u6027')],
+   ctaHref:'#plasma',ctaLbl:L('Explore Plasma pQTLs','\u8fdb\u5165\u8840\u6d46\u4e0e pQTL'),
+   secHref:'#convergence',secLbl:L('RPPA & Survival','RPPA \u4e0e\u751f\u5b58'),
+   figIdx:18,fig:f18
+  },
+  evoregen:{
+   eyebrow:L('MODULE 15 \u00b7 NEW IN v2.3.0','\u6a21\u5757 15 \u00b7 v2.3.0 \u65b0\u589e'),
+   title:L('Human ENCODE chromatin lock & 29 Three-Way regeneration bridges','\u4eba\u7c7b ENCODE \u67d3\u8272\u8d28\u9501\u4e0e 29 \u6761\u4e09\u7ef4\u518d\u751f\u6865\u6881'),
+   desc:L('Synthesizes 46 hg38 ENCODE Fetal vs. Adult DNase tracks with 1,614 PRC2 BivProm2 bivalent promoters, revealing a 48.2\u00d7 postnatal heart-closed vs. liver-open accessibility asymmetry and 27/56 Tier-1 pQTLs hitting human open chromatin peaks.','\u6574\u5408 46 \u5957\u4eba\u7c7b ENCODE \u80ce\u671f/\u6210\u4eba DNase \u8f68\u9053\u4e0e 1,614 \u4e2a PRC2 \u53cc\u4ef7\u542f\u52a8\u5b50\uff0c\u63ed\u793a\u5fc3\u810f\u51fa\u751f\u540e\u95ed\u9501 vs \u809d\u810f\u5f00\u653e 48.2\u00d7 \u4e0d\u5bf9\u79f0\u4e0e 29 \u6761\u4e09\u7ef4\u6865\u6881\u3002'),
+   chips:[L('48.2\u00d7 Heart Lock OR','\u5fc3\u810f\u95ed\u9501 OR 48.2\u00d7'),L('46 ENCODE Tracks','46 \u5957 ENCODE \u8f68\u9053'),L('29 Three-Way Bridges','29 \u6761\u4e09\u7ef4\u6865\u6881')],
+   ctaHref:'#evoregen',ctaLbl:L('Inspect EvoRegen','\u8fdb\u5165\u518d\u751f\u67d3\u8272\u8d28\u9501'),
+   secHref:'#resources',secLbl:L('Download SQLite','\u4e0b\u8f7d SQLite'),
+   figIdx:19,fig:f19
+  },
+  api:{
+   eyebrow:L('KINOME SCANNER & OPEN API','\u6fc0\u9176\u626b\u63cf\u4e0e\u5f00\u653e\u63a5\u53e3'),
+   title:L('Run zero-upload sequence triage or query 17-table SQLite & JSON APIs','\u96f6\u4e0a\u4f20\u6d4f\u89c8\u5668\u5e8f\u5217\u626b\u63cf\u4e0e 17 \u8868 SQLite / JSON \u63a5\u53e3'),
+   desc:L('Paste DNA, RNA, or amino-acid FASTA locally in browser RAM for 4-gate secretome + FAM20C/MAPK/CDK motif scoring across 15,991 AlphaFold Kinome triads, or pull CORS-open JSON bundles and pepatlas.sqlite programmatically in Python, R, or SQL.','\u5728\u6d4f\u89c8\u5668\u672c\u5730\u5185\u5b58\u6267\u884c\u56db\u91cd\u5916\u6ccc\u95e8\u63a7\u4e0e 15,991 \u6761 AlphaFold \u6fc0\u9176\u4e09\u5143\u7ec4\u57fa\u5e8f\u626b\u63cf\uff0c\u6216\u901a\u8fc7 Python / R / SQL \u514d\u9274\u6743\u8c03\u7528 12 \u4e2a JSON \u6570\u636e\u5305\u4e0e 17 \u8868 SQLite \u6570\u636e\u5e93\u3002'),
+   chips:[L('15,991 Kinome Triads','15,991 \u6fc0\u9176\u4e09\u5143\u7ec4'),L('17-Table SQLite','17 \u8868 SQLite'),L('Zero Auth \u00b7 CORS *','\u514d\u9274\u6743 \u00b7 CORS *')],
+   ctaHref:'#kinome',ctaLbl:L('Launch Sequence Scanner','\u6253\u5f00\u5e8f\u5217\u626b\u63cf\u5668'),
+   secHref:'#resources',secLbl:L('API & SQLite Docs','API \u4e0e SQLite \u6587\u6863'),
+   code:true
+  }
+ };
+ const t=tabs[homeTab]||tabs.peptides;
+ const rightHtml=t.code
+  ? `<div class="cxg-code-card"><div class="cxg-code-hdr"><span>Python \u00b7 CORS-Open HTTPS &amp; SQLite</span><button type="button" class="cxg-code-copy" id="homeCopyApi">${icon('copy',13)} ${L('Copy','\u590d\u5236')}</button></div><pre><code>${esc(API_SNIPPETS.python)}</code></pre></div>`
+  : `<div class="cxg-preview-card"><button type="button" class="cxg-preview-fig" data-home-fig="${t.figIdx}" aria-label="${esc(L(t.fig.en_t,t.fig.zh_t))}"><img loading="lazy" src="${assetPath('figures/'+t.fig.fn)}" alt="${esc(L(t.fig.en_t,t.fig.zh_t))}"><span class="cxg-preview-cap"><span>${esc(L(t.fig.en_t,t.fig.zh_t))}</span><b>${L('Inspect 450-DPI \u2197','\u653e\u5927 450-DPI \u2197')}</b></span></button></div>`;
+ panel.innerHTML=`<div class="cxg-showcase-grid">
+  <div class="cxg-showcase-copy">
+   <span class="cxg-kicker">${t.eyebrow}</span>
+   <h2>${t.title}</h2>
+   <p>${t.desc}</p>
+   <div class="cxg-chip-row">${t.chips.map(ch=>`<span class="cxg-metric-pill">${ch}</span>`).join('')}</div>
+   <div class="cxg-cta-row"><a class="mainbtn" href="${t.ctaHref}">${t.ctaLbl} \u2192</a><a class="outline" href="${t.secHref}">${t.secLbl}</a></div>
+  </div>
+  ${rightHtml}
+ </div>`;
+ const figBtn=$('[data-home-fig]');
+ if(figBtn)figBtn.onclick=()=>openLightbox(Number(figBtn.dataset.homeFig));
+ const cp=$('#homeCopyApi');
+ if(cp)cp.onclick=()=>copyText(API_SNIPPETS.python,cp,L('Copied Python API recipe','\u5df2\u590d\u5236 Python \u63a5\u53e3\u793a\u4f8b'));
 }
 
 function home(){
- const stats=[
-  [meta.total_translated_orfs,L('Translated sORFs','\u5df2\u7ffb\u8bd1 sORF')],
-  [meta.total_secreted_seps,L('Secreted peptides','\u5206\u6ccc\u5fae\u80bd')],
-  [organs.length,L('Tissue groups','\u7ec4\u7ec7\u7c7b\u522b')],
-  [meta.gtex_14organ_samples,L('GTEx samples','GTEx \u6837\u672c')],
-  [meta.gtex_unique_donors,L('GTEx donors','GTEx \u4f9b\u4f53')]
- ];
- const pillars=[
-  {href:'#map',accent:'var(--cardio,var(--red))',soft:'var(--cardio-soft)',glow:'rgba(181,56,18,0.12)',border:'rgba(181,56,18,0.28)',
-   tag:L('Core Axis \u00b7 GTEx v8','\u6838\u5fc3\u8f74\u7ebf \u00b7 GTEx v8'),
-   title:L('Heart \u21c4 GI/Liver Bidirectional Atlas','\u5fc3\u810f \u21c4 \u80c3\u80a0\u809d\u53cc\u5411\u901a\u8baf\u56fe\u8c31'),
-   desc:L('Same-donor 4-covariate residualized partial correlations across 14 human organs, mapping 110 unique Gold endocrine SEPs (111 directional leads) and 10,259 coupled feedback loops.','919 \u4f4d\u540c\u4f9b\u4f53 14 \u5668\u5b98\u56db\u534f\u53d8\u91cf\u6b8b\u5dee\u504f\u76f8\u5173\u7f51\u7edc\uff0c\u7cfb\u7edf\u89e3\u6790 110 \u4e2a\u552f\u4e00 Gold \u5185\u5206\u6ccc\u5fae\u80bd\uff08111 \u6761\u65b9\u5411\u6027\u9886\u5148\u8f74\uff09\u4e0e 10,259 \u6761\u8de8\u5668\u5b98\u53cd\u9988\u56de\u8def\u3002'),
-   chips:[L('36 Organ Pairs','36 \u5668\u5b98\u7ec4\u5408'),L('110 Gold Hosts','110 Gold \u5bbf\u4e3b'),L('Interactive SVG','\u4ea4\u4e92\u5f0f\u6d41\u56fe')],
-   cta:L('Open organ atlas \u2192','\u8fdb\u5165\u5668\u5b98\u56fe\u8c31 \u2192')},
-  {href:'#plasma',accent:'var(--gi)',soft:'var(--gi-soft)',glow:'rgba(4,108,78,0.12)',border:'rgba(4,108,78,0.30)',
-   tag:L('Module 14 \u00b7 UKB-PPP 54k','\u6a21\u5757 14 \u00b7 UKB-PPP 54k'),
-   title:L('Population Plasma Proteome & pQTLs','\u4eba\u7fa4\u8840\u6d46\u86cb\u767d\u7ec4\u4e0e pQTL \u9057\u4f20\u6865'),
-   desc:L('Audited across 13 landmark 2023\u20132026 cohorts (717.9 MB). Documents the 98.9%\u2013100% affinity blind spot on Track-A SEPs (0/110 Gold) and isolates 56 non-pleiotropic Tier-1 genetic pQTLs.','\u6574\u5408 13 \u9879 2023\u20132026 \u8840\u6d46\u86cb\u767d\u961f\u5217\uff08717.9 MB\uff09\uff0c\u5b9e\u8bc1\u5546\u4e1a\u4eb2\u548c\u5e73\u53f0\u5bf9 Track-A \u5fae\u80bd\u7684 98.9%\u2013100% \u76f2\u533a\uff080/110 Gold\uff09\u5e76\u7b5b\u51fa 56 \u6761 Tier-1 \u5b64\u7acb\u9057\u4f20 pQTL\u3002'),
-   chips:[L('0/110 Gold Affinity','0/110 Gold \u4eb2\u548c\u68c0\u51fa'),L('56 Tier-1 pQTLs','56 \u6761 Tier-1 pQTL'),L('0/56 Pleiotropy','0/56 \u8d85\u7ea7\u591a\u6548\u6027')],
-   cta:L('Explore plasma & pQTLs \u2192','\u8fdb\u5165\u8840\u6d46\u4e0e pQTL \u2192')},
-  {href:'#evoregen',accent:'var(--violet,var(--indigo))',soft:'var(--indigo-soft)',glow:'rgba(107,33,168,0.12)',border:'rgba(107,33,168,0.28)',
-   tag:L('Module 15 \u00b7 v2.3.0','\u6a21\u5757 15 \u00b7 v2.3.0'),
-   title:L('EvoRegen Human Chromatin Lock','\u8de8\u7269\u79cd\u518d\u751f\u4e0e\u4eba\u7c7b\u67d3\u8272\u8d28\u9501'),
-   desc:L('Synthesizes 46 human hg38 ENCODE Fetal/Adult DNase tracks and 1,614 PRC2 BivProm2 promoters\u2014revealing 48.2\u00d7 Heart-closed vs. Liver-open asymmetry and 29 Three-Way bridges.','\u6574\u5408 46 \u5957\u4eba\u7c7b ENCODE \u80ce\u671f/\u6210\u4eba DNase \u8f68\u9053\u4e0e 1,614 \u4e2a PRC2 \u53cc\u4ef7\u542f\u52a8\u5b50\uff0c\u63ed\u793a\u5fc3\u810f\u51fa\u751f\u540e\u95ed\u9501 vs \u809d\u810f\u5f00\u653e 48.2\u00d7 \u4e0d\u5bf9\u79f0\u4e0e 29 \u6761\u4e09\u7ef4\u6865\u6881\u3002'),
-   chips:[L('OR 48.2\u00d7 Heart Lock','\u5fc3\u810f\u95ed\u9501 OR 48.2\u00d7'),L('27/56 DNase pQTLs','27/56 \u547d\u4e2d\u5f00\u653e\u5cf0'),L('29 Three-Way Bridges','29 \u4e2a\u4e09\u7ef4\u6865\u6881')],
-   cta:L('Inspect chromatin lock \u2192','\u8fdb\u5165\u518d\u751f\u67d3\u8272\u8d28\u9501 \u2192')}
+ const kpis=[
+  [fmt(meta.total_translated_orfs),L('Translated sORFs','\u5df2\u7ffb\u8bd1 sORF')],
+  [fmt(peptide.length),L('Searchable Hosts','\u53ef\u68c0\u7d22\u5bbf\u4e3b')],
+  [fmt(meta.gtex_14organ_samples),L('GTEx Biopsies','GTEx \u7ec4\u7ec7\u6837\u672c')],
+  ['54,219',L('UKB-PPP Adults','UKB-PPP \u4eba\u7fa4\u8840\u6d46')]
  ];
  const spots=[
   ['heart','Heart_LV','Liver','A',`${organ('Heart_LV')} \u2192 ${organ('Liver')}`],
   ['liver','Heart_LV','Liver','B',`${organ('Liver')} \u2192 ${organ('Heart_LV')}`],
   ['gut','Heart_LV','Small_Intestine_Ileum','B',`${organ('Small_Intestine_Ileum')} \u2192 ${organ('Heart_LV')}`]
  ];
- $('#page').innerHTML=`<section class="cover"><div class="intro">
- <div class="eyebrow">${L('Human & primate atlas','\u4eba\u7c7b\u4e0e\u7075\u957f\u7c7b\u56fe\u8c31')} <span class="version">v2.3.0</span></div>
- <h1>EvoCardioGI<br><i>PepAtlas</i></h1>
- <p class="subtitle">${L('Explore secreted micropeptides and conserved kinase signaling across the human heart\u2013gut\u2013liver axis.','\u63a2\u7d22\u4eba\u7c7b\u5fc3\u810f\u3001\u80a0\u9053\u4e0e\u809d\u810f\u4e4b\u95f4\u7684\u5206\u6ccc\u5fae\u80bd\u53ca\u4fdd\u5b88\u6fc0\u9176\u4fe1\u53f7\u7f51\u7edc\u3002')}</p>
- <form id="query" class="searchbar">${icon('glass',22)}<input id="homeQ" aria-label="${L('Search the atlas','\u68c0\u7d22\u56fe\u8c31')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','\u68c0\u7d22')}</button></form>
- <div class="examples example-bar"><span>${L('Try','\u793a\u4f8b')}</span>${examples.map(s=>`<button type="button" class="chip-example" data-gene="${esc(s)}">${esc(s)}</button>`).join('')}<a class="chip-example" href="#kinome" title="${L('Explore FAM20C extracellular kinase mediation in Module 5','\u5728\u6a21\u5757 5 \u67e5\u770b FAM20C \u80de\u5916\u6fc0\u9176\u4ecb\u5bfc\u7f51\u7edc')}">FAM20C \u00b7 ${L('Kinase','\u6fc0\u9176')}</a></div>
- <div class="hero-badges">
-  <a class="hero-badge badge-plasma" href="#plasma"><span class="dot"></span>${L('Module 14 \u00b7 UKB-PPP 54k pQTL','\u6a21\u5757 14 \u00b7 UKB-PPP 54k \u8840\u6d46 pQTL')}</a>
-  <a class="hero-badge badge-evoregen" href="#evoregen"><span class="dot"></span>${L('Module 15 \u00b7 EvoRegen Chromatin Lock','\u6a21\u5757 15 \u00b7 \u8de8\u7269\u79cd\u518d\u751f\u67d3\u8272\u8d28\u9501')}</a>
- </div></div>
- <div class="drawing"><img alt="${L('Engraved heart, liver and intestine linked by circulating peptides','\u5fc3\u810f\u3001\u809d\u810f\u4e0e\u80a0\u9053\u4e4b\u95f4\u7684\u5fae\u80bd\u4ea4\u6d41\u827a\u672f\u63d2\u753b')}" src="assets/axis.jpg" width="1374" height="1145" fetchpriority="high">
- ${spots.map(([key,c,g,dir,lbl])=>`<button type="button" class="spot ${key}" data-pick="${key}" data-cv="${c}" data-gi="${g}" data-dir="${dir}" aria-label="${esc(lbl)} (${dir==='A'?L('Cardio to GI','\u5fc3\u8840\u7ba1\u2192\u80c3\u80a0\u809d'):L('GI to Cardio','\u80c3\u80a0\u809d\u2192\u5fc3\u8840\u7ba1')})"><span>${esc(lbl)}</span></button>`).join('')}</div></section>
- <section class="stats">${stats.map(([num,txt],i)=>`<div>${glyph(i)}<div><strong>${fmt(num)}</strong><span>${txt}</span></div></div>`).join('')}</section>
- <section class="pillars-section"><div class="pillars-head"><div><div class="over">${L('Multi-modal discoveries','\u591a\u6a21\u6001\u5b9e\u8bc1\u67b6\u6784')}</div><h2>${L('Three Research Pillars','\u4e09\u5927\u6838\u5fc3\u7814\u7a76\u652f\u67f1')}</h2><p>${L('From tissue-paired transcriptomic discovery to 54,219-adult population pQTL genetics and fetal-to-adult human chromatin dynamics.','\u4ece\u540c\u4f9b\u4f53\u8de8\u5668\u5b98\u5fae\u80bd\u53d1\u73b0\uff0c\u5230 54,219 \u4eba\u7fa4\u8840\u6d46\u86cb\u767d\u9057\u4f20\u5173\u8054\uff0c\u518d\u5230\u4eba\u7c7b\u80ce\u671f\u81f3\u6210\u4eba\u671f\u67d3\u8272\u8d28\u9501\u4e09\u7ef4\u6574\u5408\u3002')}</p></div><a class="outline" href="#resources">${L('20 Figures & SQLite','20 \u5e45\u9ad8\u6e05\u56fe\u8868\u4e0e SQLite')}</a></div>
- <div class="pillars-grid">${pillars.map(c=>`<a class="pillar-card" href="${c.href}" style="--pillar-accent:${c.accent};--pillar-soft:${c.soft};--pillar-glow:${c.glow};--pillar-border:${c.border};"><div><span class="pillar-tag">${c.tag}</span><h3>${c.title}</h3><p>${c.desc}</p></div><div><div class="pillar-metrics">${c.chips.map(ch=>`<span class="pillar-chip">${ch}</span>`).join('')}</div><span class="pillar-cta">${c.cta}</span></div></a>`).join('')}</div></section>
- <section class="featured"><div class="row"><div><div class="over">${L('Interactive tissue expression','\u4ea4\u4e92\u5f0f\u591a\u5668\u5b98\u8868\u8fbe\u8c31')}</div><h2 style="margin-top:10px;">${L('Featured micropeptides','\u91cd\u70b9\u5fae\u80bd')}</h2></div><a class="outline" href="#search">${L('Browse all','\u67e5\u770b\u5168\u90e8')} ${fmt(peptide.length)}</a></div><div id="featurebox"></div></section>`;
+ const tabDefs=[
+  ['peptides',L('Peptide Explorer','\u5fae\u80bd\u68c0\u7d22'),''],
+  ['organmap',L('Organ Atlas','\u5668\u5b98\u56fe\u8c31'),''],
+  ['plasma',L('Plasma pQTL','\u8840\u6d46 pQTL'),''],
+  ['evoregen',L('EvoRegen','\u518d\u751f\u67d3\u8272\u8d28'),'<span class="cxg-new">NEW</span>'],
+  ['api',L('Kinome & API','\u6fc0\u9176\u4e0e\u63a5\u53e3'),'']
+ ];
+ $('#page').innerHTML=`
+ <section class="cxg-hero-band">
+  <div class="cxg-hero-inner">
+   <div class="cxg-hero-visual">
+    <div class="cxg-hero-frame">
+     <div class="cxg-frame-bar">
+      <span class="cxg-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="cxg-frame-title">${L('Heart \u21c4 Gut \u21c4 Liver Interactive Axis','\u5fc3\u810f \u21c4 \u80a0\u9053 \u21c4 \u809d\u810f\u4ea4\u4e92\u56fe\u8c31')}</span>
+      <a class="cxg-frame-link" href="#map">${L('Open Map \u2197','\u6253\u5f00\u56fe\u8c31 \u2197')}</a>
+     </div>
+     <div class="cxg-frame-canvas">
+      <img alt="${L('Engraved heart, liver and intestine linked by circulating peptides','\u5fc3\u810f\u3001\u809d\u810f\u4e0e\u80a0\u9053\u4e4b\u95f4\u7684\u5fae\u80bd\u4ea4\u6d41\u79d1\u5b66\u63d2\u56fe')}" src="assets/axis.jpg" width="1374" height="1145" fetchpriority="high">
+      ${spots.map(([key,c,g,dir,lbl])=>`<button type="button" class="spot ${key}" data-pick="${key}" data-cv="${c}" data-gi="${g}" data-dir="${dir}" aria-label="${esc(lbl)} (${dir==='A'?L('Cardio to GI','\u5fc3\u8840\u7ba1\u2192\u80c3\u80a0\u809d'):L('GI to Cardio','\u80c3\u80a0\u809d\u2192\u5fc3\u8840\u7ba1')})"><span>${esc(lbl)}</span></button>`).join('')}
+     </div>
+     <div class="cxg-frame-foot">
+      <span>${L('Click Heart, Liver, or Gut hotspots to jump directly to matched organ pairs','\u70b9\u51fb\u5fc3\u810f\u3001\u809d\u810f\u6216\u80a0\u9053\u70ed\u70b9\u76f4\u8fbe\u5bf9\u5e94\u5668\u5b98\u914d\u5bf9')}</span>
+      <span class="mono-num">110 Gold \u00b7 36 Pairs</span>
+     </div>
+    </div>
+   </div>
+   <div class="cxg-hero-copy">
+    <div class="cxg-hero-kicker"><span>EVOCARDIOGI-PEPATLAS</span><span class="cxg-new">v2.3.0</span><span class="cxg-hero-subtag">${L('Human & Primate Multi-Omics','\u4eba\u7c7b\u4e0e\u7075\u957f\u7c7b\u591a\u7ec4\u5b66')}</span></div>
+    <h1>${L('Discover secreted micropeptides across the heart\u2013gut\u2013liver axis','\u63a2\u7d22\u4eba\u7c7b<span style="white-space:nowrap;">\u5fc3\u2013\u80a0\u2013\u809d\u8f74</span><br>\u53cc\u5411\u5206\u6ccc\u5fae\u80bd\u56fe\u8c31')}</h1>
+    <p class="cxg-hero-lead">${L('Open-access atlas integrating 1,554 soluble secreted micropeptides, 15,991 AlphaFold Kinome triads, 56 isolated UKB-PPP 54k plasma pQTLs, and 46 human ENCODE chromatin tracks.','\u5f00\u653e\u83b7\u53d6\u591a\u7ec4\u5b66\u56fe\u8c31\uff0c\u6574\u5408 1,554 \u4e2a\u53ef\u6eb6\u5206\u6ccc\u5fae\u80bd\u300115,991 \u6761 AlphaFold \u6fc0\u9176\u4e09\u5143\u7ec4\u300156 \u6761 UKB-PPP 54k \u8840\u6d46 pQTL \u4e0e 46 \u5957\u4eba\u7c7b ENCODE \u67d3\u8272\u8d28\u8f68\u9053\u3002')}</p>
+    <form id="query" class="searchbar cxg-hero-search">${icon('glass',19)}<input id="homeQ" aria-label="${L('Search the atlas','\u68c0\u7d22\u56fe\u8c31')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','\u68c0\u7d22')}</button></form>
+    <div class="examples cxg-hero-examples"><span>${L('Try:','\u793a\u4f8b\uff1a')}</span>${examples.map(s=>`<button type="button" class="cxg-dark-chip" data-gene="${esc(s)}">${esc(s)}</button>`).join('')}<a class="cxg-dark-chip" href="#kinome">FAM20C</a></div>
+    <div class="cxg-kpi-bar">${kpis.map(([v,lbl])=>`<div class="cxg-kpi-item"><strong class="mono-num">${v}</strong><span>${lbl}</span></div>`).join('')}</div>
+   </div>
+  </div>
+ </section>
+
+ <nav class="cxg-tool-tabs-wrap" aria-label="${L('Platform modules','\u5e73\u53f0\u6838\u5fc3\u6a21\u5757')}">
+  <div class="cxg-tool-tabs" role="tablist">
+   ${tabDefs.map(([id,lbl,badge])=>`<button type="button" role="tab" class="cxg-tool-tab" data-hometab="${id}" aria-selected="${id===homeTab}">${lbl}${badge}</button>`).join('')}
+  </div>
+ </nav>
+
+ <section class="cxg-showcase-band">
+  <div class="wrap" id="cxgShowcasePanel"></div>
+ </section>
+
+ <section class="cxg-expr-band">
+  <div class="wrap">
+   <div class="cxg-section-head">
+    <div><span class="cxg-kicker">${L('LIVE GTEX V8 EXPRESSION','\u5b9e\u65f6 GTEx v8 \u8868\u8fbe\u8c31')}</span><h2>${L('Featured secreted micropeptides','\u91cd\u70b9\u5206\u6ccc\u5fae\u80bd\u591a\u5668\u5b98\u8868\u8fbe')}</h2></div>
+    <a class="outline" href="#search">${L('Browse all','\u67e5\u770b\u5168\u90e8')} ${fmt(peptide.length)} \u2192</a>
+   </div>
+   <div id="featurebox"></div>
+  </div>
+ </section>
+
+ <section class="cxg-ice-band">
+  <div class="wrap cxg-ice-inner">
+   <div class="cxg-ice-copy">
+    <span class="cxg-kicker">${L('OPEN SCIENCE & FAIR DATA','\u5f00\u653e\u79d1\u5b66\u4e0e FAIR \u6570\u636e')}</span>
+    <h2>${L('Built for reproducible computational & wet-lab discovery','\u9762\u5411\u53ef\u590d\u73b0\u8ba1\u7b97\u4e0e\u6e7f\u5b9e\u9a8c\u9a8c\u8bc1\u7684\u5f00\u653e\u6570\u636e\u5e93')}</h2>
+    <p>${L('All 12 strict JSON bundles, the normalized 17-table pepatlas.sqlite database, 20 450-DPI figures (17 editable Arial vector PDFs), and codon-matched 5+1 construct blueprints are freely available under CC BY 4.0 / MIT with zero login required.','\u5168\u90e8 12 \u4e2a JSON \u6570\u636e\u5305\u300117 \u8868\u89c4\u8303\u5316 pepatlas.sqlite \u6570\u636e\u5e93\u300120 \u5e45 450-DPI \u56fe\u8868\uff0817 \u4efd\u53ef\u7f16\u8f91 Arial \u77e2\u91cf PDF\uff09\u4e0e 5+1 \u6784\u5efa\u4f53\u84dd\u56fe\u5747\u4ee5 CC BY 4.0 / MIT \u514d\u767b\u5f55\u5f00\u653e\u83b7\u53d6\u3002')}</p>
+   </div>
+   <div class="cxg-ice-actions">
+    <a class="mainbtn" href="#resources">${L('Downloads, Citation & API','\u4e0b\u8f7d\u3001\u5f15\u7528\u4e0e API')} \u2192</a>
+    <a class="outline" href="${assetPath('pepatlas.sqlite')}" download="pepatlas.sqlite">${icon('dl',15)} SQLite (6.0 MiB)</a>
+    <a class="outline" href="${repoURL}" target="_blank" rel="noopener">GitHub \u2197</a>
+   </div>
+  </div>
+ </section>`;
  const compact=()=>{
   const el=$('#homeQ');if(!el)return;
   el.placeholder=(typeof window!=='undefined'&&window.innerWidth&&window.innerWidth<500)?L('Gene, ORF or sequence','\u57fa\u56e0\u3001ORF \u6216\u5e8f\u5217'):L('Gene, ORF, Ensembl ID or sequence','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217');
@@ -312,6 +437,12 @@ function home(){
   selCV=b.dataset.cv||'Heart_LV';selGI=b.dataset.gi||'Liver';focusDir=b.dataset.dir||'A';
   location.hash=buildMapHash();
  });
+ $$('[data-hometab]').forEach(btn=>btn.onclick=()=>{
+  homeTab=btn.dataset.hometab;
+  $$('[data-hometab]').forEach(x=>x.setAttribute?.('aria-selected',String(x===btn)));
+  renderHomeShowcase();
+ });
+ renderHomeShowcase();
  drawFeature();
 }
 
@@ -389,21 +520,49 @@ function searchPage(){
   {q:'QSLVALRSHPG',lbl:'QSLVALRSHPG'},
   {q:'ENSG00000225938',lbl:'ENSG00000225938'}
  ];
- $('#page').innerHTML=pageTitle(L('Search 1,258 host records (265 Track-A non-coding hosts covering 362 sORFs; 993 Track-B hosts) by gene, ORF, Ensembl ID or amino acid sequence.','\u6309\u57fa\u56e0\u3001ORF\u3001Ensembl ID \u6216\u6c28\u57fa\u9178\u5e8f\u5217\u68c0\u7d22 1,258 \u6761\u5bbf\u4e3b\u8bb0\u5f55\uff08265 \u4e2a Track-A \u975e\u7f16\u7801\u5bbf\u4e3b\u5bf9\u5e94 362 \u4e2a sORF\uff1b993 \u4e2a Track-B \u5bbf\u4e3b\uff09\u3002'))+`
- <div class="row">${queryBox('keyword',f.q,L('Gene, ORF, Ensembl ID or sequence','\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217'))}
- <div class="actions"><button type="button" class="outline" id="csv">${L('Export CSV','\u5bfc\u51fa CSV')}</button><button type="button" class="outline" id="fasta">${L('Mature FASTA','\u6210\u719f\u80bd FASTA')}</button></div></div>
- <div class="examples example-bar" style="margin:10px 0 14px;"><span>${L('Worked examples','\u793a\u4f8b\u68c0\u7d22')}</span>${searchChips.map(c=>`<button type="button" class="chip-example" data-gene="${esc(c.q)}">${esc(c.lbl)}</button>`).join('')}<button type="button" class="chip-example" data-preset="goldA">${L('Gold Cardio \u2192 GI (49)','Gold \u5fc3\u2192\u80c3\u80a0\u809d (49)')}</button><button type="button" class="chip-example" data-preset="ms">${L('MS+ Peptideins (13)','\u8d28\u8c31\u786e\u8bc1 (13)')}</button><a class="chip-example" href="#kinome">FAM20C \u00b7 ${L('Kinome','\u6fc0\u9176\u7ec4')}</a></div>
- <div class="filters">
- ${selector(L('Collection','\u96c6\u5408'),'scope',[['',L('All hosts (1,258)','\u6240\u6709\u5bbf\u4e3b (1,258)')],['gold',L('Gold candidates (110)','Gold \u5019\u9009 (110)')],['track',L('Track-A non-coding (265)','Track-A \u975e\u7f16\u7801 (265)')],['trackB',L('Track-B coding (993)','Track-B \u7f16\u7801 (993)')]],f.scope)}
- ${selector(L('Direction','\u5173\u8054\u65b9\u5411'),'dir',[['',L('Both directions','\u65b9\u5411\u4e0d\u9650')],['A',L('Cardio \u2192 GI/Liver','\u5fc3\u8840\u7ba1 \u2192 \u80c3\u80a0\u809d')],['B',L('GI/Liver \u2192 Cardio','\u80c3\u80a0\u809d \u2192 \u5fc3\u8840\u7ba1')]],f.dir)}
- ${selector(L('Evolution','\u6f14\u5316\u5206\u5c42'),'tier',[['',L('All tiers','\u6240\u6709\u5c42\u7ea7')],['Tier-1',L('Tier-1 \u00b7 Mammalian','Tier-1 \u00b7 \u54fa\u4e73\u7c7b\u4fdd\u5b88')],['Tier-2',L('Tier-2 \u00b7 Primate','Tier-2 \u00b7 \u7075\u957f\u7c7b\u65b0\u751f')]],f.tier)}
- ${selector(L('Evidence','\u8bc1\u636e'),'proof',[['',L('All evidence','\u8bc1\u636e\u4e0d\u9650')],['ms',L('MS-confirmed peptideins (13 hosts / 16 ORFs)','\u8d28\u8c31\u786e\u8bc1\u80bd\u6bb5\uff0813 \u5bbf\u4e3b / 16 ORF\uff09')],['ribo',L('Primary Ribo-seq > 0.2 CPM','\u539f\u4ee3 Ribo-seq > 0.2 CPM')]],f.proof)}
- ${selector(L('Tissue','\u7ec4\u7ec7'),'organ',optionsOrg(false),f.organ)}
- <button type="button" id="reset" class="textlink">${L('Reset','\u91cd\u7f6e')}</button></div>
- ${f.pair?`<button type="button" id="clearPair" class="outline">${f.pair.split('|').map(organ).join(' \u00d7 ')} ${icon('close',16)}</button>`:''}
- <p class="note">${L('Tissue and direction filters match the same top association (BH-FDR < 0.05). 110 unique Gold hosts span 111 directional leads (49 Cardio \u2192 GI + 62 GI \u2192 Cardio; ENSG00000247934 qualifies in both). BH-FDR values rounded to zero in source tables are shown as < 1\u00d710\u207b\u2074. Click any column header to sort.','\u7ec4\u7ec7\u4e0e\u65b9\u5411\u7b5b\u9009\u987b\u5339\u914d\u540c\u4e00\u6761\u6700\u5f3a\u5173\u8054\uff08BH-FDR < 0.05\uff09\u3002110 \u4e2a\u552f\u4e00 Gold \u5bbf\u4e3b\u5bf9\u5e94 111 \u6761\u65b9\u5411\u9886\u5148\u8f74\uff0849 \u5fc3\u2192\u80c3\u80a0\u809d + 62 \u80c3\u80a0\u809d\u2192\u5fc3\uff1bENSG00000247934 \u53cc\u5411\u5747\u5165\u9009\uff09\u3002\u539f\u8868\u4e2d\u820d\u5165\u4e3a 0 \u7684 BH-FDR \u663e\u793a\u4e3a < 1\u00d710\u207b\u2074\u3002\u70b9\u51fb\u5217\u6807\u9898\u53ef\u5347/\u964d\u5e8f\u6392\u5e8f\u3002')}</p>
- <div class="row tabletop"><div id="total" aria-live="polite"></div>${selector(L('Sort by','\u6392\u5e8f'),'sort',[['max_score',L('Priority','\u4f18\u5148\u7ea7')],['symbol',L('Gene A\u2013Z','\u57fa\u56e0 A\u2013Z')],['sep_score',L('SEP score','SEP \u8bc4\u5206')],['mature_len',L('Mature length','\u6210\u719f\u80bd\u957f\u5ea6')],['tau54',L('Specificity \u03c4','\u7ec4\u7ec7\u7279\u5f02\u6027 \u03c4')]],['max_score','symbol','sep_score','mature_len','tau54'].includes(f.sort)?f.sort:'max_score')}</div>
- <div id="results"></div><div id="pages"></div>`;
+ $('#page').innerHTML=`<div class="cxg-workspace${filtersCollapsed?' is-collapsed':''}">
+  <aside class="cxg-sidebar" aria-label="${L('Peptide filters','\u5fae\u80bd\u7b5b\u9009\u680f')}">
+   <div class="cxg-sidebar-hdr">
+    <span class="cxg-sidebar-title">${L('Filters','\u7b5b\u9009\u6761\u4ef6')}<span id="filterBadge" class="cxg-filter-badge" hidden></span></span>
+    <button type="button" id="toggleFilters" class="cxg-collapse-btn" aria-expanded="${!filtersCollapsed}" aria-label="${L('Toggle filters sidebar','\u6298\u53e0\u6216\u5c55\u5f00\u7b5b\u9009\u680f')}">${icon('left',16)}</button>
+   </div>
+   <div class="cxg-sidebar-body">
+    ${selector(L('Collection','\u6570\u636e\u96c6\u5408'),'scope',[['',L('All hosts (1,258)','\u6240\u6709\u5bbf\u4e3b (1,258)')],['gold',L('Gold candidates (110)','Gold \u5019\u9009 (110)')],['track',L('Track-A non-coding (265)','Track-A \u975e\u7f16\u7801 (265)')],['trackB',L('Track-B coding (993)','Track-B \u7f16\u7801 (993)')]],f.scope)}
+    ${selector(L('Direction','\u5173\u8054\u65b9\u5411'),'dir',[['',L('Both directions','\u65b9\u5411\u4e0d\u9650')],['A',L('Cardio \u2192 GI/Liver','\u5fc3\u8840\u7ba1 \u2192 \u80c3\u80a0\u809d')],['B',L('GI/Liver \u2192 Cardio','\u80c3\u80a0\u809d \u2192 \u5fc3\u8840\u7ba1')]],f.dir)}
+    ${selector(L('Evolution','\u6f14\u5316\u5206\u5c42'),'tier',[['',L('All tiers','\u6240\u6709\u5c42\u7ea7')],['Tier-1',L('Tier-1 \u00b7 Mammalian','Tier-1 \u00b7 \u54fa\u4e73\u7c7b\u4fdd\u5b88')],['Tier-2',L('Tier-2 \u00b7 Primate','Tier-2 \u00b7 \u7075\u957f\u7c7b\u65b0\u751f')]],f.tier)}
+    ${selector(L('Evidence','\u5b9e\u9a8c\u8bc1\u636e'),'proof',[['',L('All evidence','\u8bc1\u636e\u4e0d\u9650')],['ms',L('MS-confirmed peptideins (13 / 16 ORFs)','\u8d28\u8c31\u786e\u8bc1\u80bd\u6bb5\uff0813 \u5bbf\u4e3b / 16 ORF\uff09')],['ribo',L('Primary Ribo-seq > 0.2 CPM','\u539f\u4ee3 Ribo-seq > 0.2 CPM')]],f.proof)}
+    ${selector(L('Tissue','\u5668\u5b98\u7ec4\u7ec7'),'organ',optionsOrg(false),f.organ)}
+    <div class="cxg-sidebar-div"></div>
+    ${selector(L('Sort by','\u6392\u5e8f\u65b9\u5f0f'),'sort',[['max_score',L('Priority','\u4f18\u5148\u7ea7')],['symbol',L('Gene A\u2013Z','\u57fa\u56e0 A\u2013Z')],['sep_score',L('SEP score','SEP \u8bc4\u5206')],['mature_len',L('Mature length','\u6210\u719f\u80bd\u957f\u5ea6')],['tau54',L('Specificity \u03c4','\u7ec4\u7ec7\u7279\u5f02\u6027 \u03c4')]],['max_score','symbol','sep_score','mature_len','tau54'].includes(f.sort)?f.sort:'max_score')}
+    ${f.pair?`<button type="button" id="clearPair" class="outline btn-sm" style="width:100%;justify-content:space-between;"><span>${f.pair.split('|').map(organ).join(' \u00d7 ')}</span>${icon('close',14)}</button>`:''}
+    <button type="button" id="reset" class="cxg-clear-btn">${L('Clear all filters','\u6e05\u7a7a\u5168\u90e8\u7b5b\u9009')}</button>
+   </div>
+  </aside>
+  <div class="cxg-main">
+   <div class="cxg-main-head">
+    <div class="cxg-main-title-row">
+     <button type="button" id="expandFilters" class="outline btn-sm cxg-expand-btn" aria-label="${L('Show filters sidebar','\u5c55\u5f00\u7b5b\u9009\u680f')}">${icon('sliders',14)} ${L('Show filters','\u5c55\u5f00\u7b5b\u9009')}</button>
+     <h1>${labels().search}</h1>
+     <div id="total" class="cxg-count-pill" aria-live="polite"></div>
+    </div>
+    <p class="cxg-main-sub">${L('Search 1,258 host records (265 Track-A non-coding hosts covering 362 sORFs; 993 Track-B hosts) by gene, ORF, Ensembl ID or amino acid sequence.','\u6309\u57fa\u56e0\u3001ORF\u3001Ensembl ID \u6216\u6c28\u57fa\u9178\u5e8f\u5217\u68c0\u7d22 1,258 \u6761\u5bbf\u4e3b\u8bb0\u5f55\uff08265 \u4e2a Track-A \u975e\u7f16\u7801\u5bbf\u4e3b\u5bf9\u5e94 362 \u4e2a sORF\uff1b993 \u4e2a Track-B \u5bbf\u4e3b\uff09\u3002')}</p>
+   </div>
+   <div class="cxg-toolbar">
+    ${queryBox('keyword',f.q,L('Search gene, ORF, Ensembl ID or sequence','\u68c0\u7d22\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217'))}
+    <div class="actions"><button type="button" class="outline" id="csv">${icon('dl',14)} ${L('Export CSV','\u5bfc\u51fa CSV')}</button><button type="button" class="outline" id="fasta">${icon('dl',14)} ${L('Mature FASTA','\u6210\u719f\u80bd FASTA')}</button></div>
+   </div>
+   <div class="examples example-bar cxg-examples-inline"><span>${L('Quick queries:','\u5feb\u6377\u793a\u4f8b\uff1a')}</span>${searchChips.map(c=>`<button type="button" class="chip-example" data-gene="${esc(c.q)}">${esc(c.lbl)}</button>`).join('')}<button type="button" class="chip-example" data-preset="goldA">${L('Gold Cardio \u2192 GI (49)','Gold \u5fc3\u2192\u80c3\u80a0\u809d (49)')}</button><button type="button" class="chip-example" data-preset="ms">${L('MS+ Peptideins (13)','\u8d28\u8c31\u786e\u8bc1 (13)')}</button><a class="chip-example" href="#kinome">FAM20C \u00b7 ${L('Kinome','\u6fc0\u9176\u7ec4')}</a></div>
+   <p class="note cxg-search-note">${L('Tissue and direction filters match the same top association (BH-FDR < 0.05). 110 unique Gold hosts span 111 directional leads (49 Cardio \u2192 GI + 62 GI \u2192 Cardio; ENSG00000247934 qualifies in both). BH-FDR values rounded to zero in source tables are shown as < 1\u00d710\u207b\u2074. Click any column header to sort.','\u7ec4\u7ec7\u4e0e\u65b9\u5411\u7b5b\u9009\u987b\u5339\u914d\u540c\u4e00\u6761\u6700\u5f3a\u5173\u8054\uff08BH-FDR < 0.05\uff09\u3002110 \u4e2a\u552f\u4e00 Gold \u5bbf\u4e3b\u5bf9\u5e94 111 \u6761\u65b9\u5411\u9886\u5148\u8f74\uff0849 \u5fc3\u2192\u80c3\u80a0\u809d + 62 \u80c3\u80a0\u809d\u2192\u5fc3\uff1bENSG00000247934 \u53cc\u5411\u5747\u5165\u9009\uff09\u3002\u539f\u8868\u4e2d\u820d\u5165\u4e3a 0 \u7684 BH-FDR \u663e\u793a\u4e3a < 1\u00d710\u207b\u2074\u3002\u70b9\u51fb\u5217\u6807\u9898\u53ef\u5347/\u964d\u5e8f\u6392\u5e8f\u3002')}</p>
+   <div id="results"></div><div id="pages"></div>
+  </div>
+ </div>`;
+ const syncSidebar=()=>{
+  const ws=$('.cxg-workspace');
+  if(ws)ws.classList.toggle('is-collapsed',filtersCollapsed);
+  $('#toggleFilters')?.setAttribute?.('aria-expanded',String(!filtersCollapsed));
+ };
+ if($('#toggleFilters'))$('#toggleFilters').onclick=()=>{filtersCollapsed=!filtersCollapsed;syncSidebar();};
+ if($('#expandFilters'))$('#expandFilters').onclick=()=>{filtersCollapsed=false;syncSidebar();};
  $('#keyword').oninput=e=>{filters.q=e.target.value;pageNo=0;syncUrl(buildSearchHash());renderRows();};
  $$('#page select').forEach(el=>el.onchange=()=>{filters[el.id]=el.value;if(el.id==='sort')filters.order='';pageNo=0;syncUrl(buildSearchHash());renderRows();});
  $$('[data-preset]').forEach(b=>b.onclick=()=>{
@@ -456,7 +615,7 @@ function axis(p,d){
 }
 function nameCell(p){
  if(!p)return '\u2014';
- return `<button type="button" class="gene" data-id="${esc(p.ensg)}"><i>${esc(p.symbol)}</i></button>${gold(p)?` <span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<small>${esc(p.orf_id)}</small>`;
+ return `<button type="button" class="gene" data-id="${esc(p.ensg)}"><i>${esc(p.symbol)}</i></button>${gold(p)?` <span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<small class="nowrap">${esc(p.orf_id)}</small>`;
 }
 function buildTable(cols,rows,curSort,curOrder,emptyMsg){
  if(!rows.length)return `<div class="empty nar-empty">${emptyMsg||L('No matching records. Try a shorter term or reset the filters.','\u6ca1\u6709\u5339\u914d\u8bb0\u5f55\u3002\u8bf7\u7f29\u77ed\u641c\u7d22\u8bcd\u6216\u91cd\u7f6e\u7b5b\u9009\u6761\u4ef6\u3002')}</div>`;
@@ -473,11 +632,17 @@ function buildTable(cols,rows,curSort,curOrder,emptyMsg){
 const countStr=n=>`<strong>${fmt(n)}</strong> ${L(n===1?'record':'records','\u6761\u8bb0\u5f55')}`;
 
 function renderRows(){
+ const fb=$('#filterBadge');
+ if(fb){
+  const activeCount=[filters.scope,filters.dir,filters.tier,filters.proof,filters.organ,filters.pair].filter(Boolean).length;
+  fb.textContent=activeCount?String(activeCount):'';
+  fb.hidden=!activeCount;
+ }
  const items=filtered(),maxPage=Math.max(0,Math.ceil(items.length/20)-1);
  if(pageNo>maxPage)pageNo=maxPage;
  const list=items.slice(pageNo*20,pageNo*20+20);
  const startIdx=items.length?pageNo*20+1:0,endIdx=Math.min(items.length,(pageNo+1)*20);
- $('#total').innerHTML=items.length?`${countStr(items.length)} <span class="note" style="margin:0 0 0 6px;">(${startIdx}\u2013${endIdx})</span>`:countStr(0);
+ $('#total').innerHTML=items.length?`${countStr(items.length)} <span class="cxg-range">(${startIdx}\u2013${endIdx})</span>`:countStr(0);
  $('#csv').disabled=$('#fasta').disabled=!list.length;
  const cols=[
   {label:L('Host / ORF','\u5bbf\u4e3b / ORF'),sort:'symbol'},
@@ -486,9 +651,10 @@ function renderRows(){
   {label:L('SEP / \u03c4','\u8bc4\u5206 / \u03c4'),sort:'sep_score',num:true},
   {label:L('A \u00b7 Cardio \u2192 GI','A \u00b7 \u5fc3\u8840\u7ba1 \u2192 \u80c3\u80a0\u809d'),sort:'dirA_r'},
   {label:L('B \u00b7 GI \u2192 Cardio','B \u00b7 \u80c3\u80a0\u809d \u2192 \u5fc3\u8840\u7ba1'),sort:'dirB_r'},
-  {label:L('Priority','\u4f18\u5148\u7ea7'),sort:'max_score',num:true}
+  {label:L('Priority','\u4f18\u5148\u7ea7'),sort:'max_score',num:true},
+  {label:'',num:true}
  ];
- $('#results').innerHTML=buildTable(cols,list.map(p=>`<tr data-open="${esc(p.ensg)}"><td>${nameCell(p)}</td><td>${esc(p.evo_tier.split(':')[0])}${p.is_ms_peptidein?'<small>MS+</small>':''}</td><td class="num">${p.mature_len} aa</td><td class="num">${round(p.sep_score,1)}<small>\u03c4 ${round(p.tau54,2)}</small></td><td>${axis(p,'A')}</td><td>${axis(p,'B')}</td><td class="num"><b>${round(p.max_score,1)}</b></td></tr>`),filters.sort,filters.order);
+ $('#results').innerHTML=buildTable(cols,list.map(p=>`<tr data-open="${esc(p.ensg)}"><td>${nameCell(p)}</td><td><span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span>${p.is_ms_peptidein?' <span class="cxg-tag cxg-tag-ms">MS+</span>':''}</td><td class="num">${p.mature_len} aa</td><td class="num">${round(p.sep_score,1)}<small>\u03c4 ${round(p.tau54,2)}</small></td><td>${axis(p,'A')}</td><td>${axis(p,'B')}</td><td class="num"><b>${round(p.max_score,1)}</b></td><td class="num nowrap"><button type="button" class="cxg-explore-btn" data-id="${esc(p.ensg)}">${L('Explore','\u67e5\u770b')}</button></td></tr>`),filters.sort,filters.order);
  $$('#results th[data-sortcol]').forEach(th=>th.onclick=()=>{
   const col=th.dataset.sortcol;
   const curDir=sortDirFor(col,filters.sort,filters.order);
@@ -1240,6 +1406,7 @@ function render(){
 
  navigation();
  translateStaticNodes();
+ $('#page')?.classList?.toggle?.('page-full',route==='home'||route==='search');
  $$('.advanced').forEach(el=>el.hidden=true);
  const panels={home,search:searchPage,map:()=>organMap(),feedback,resources:files};
  if(panels[route])panels[route]();
