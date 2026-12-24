@@ -1,7 +1,11 @@
-name: Deploy EvoCardioGI-PepAtlas to GitHub Pages
+name: Validate & Deploy EvoCardioGI-PepAtlas to GitHub Pages
 
 on:
   push:
+    branches:
+      - main
+      - master
+  pull_request:
     branches:
       - main
       - master
@@ -9,41 +13,177 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'deploy' }}"
   cancel-in-progress: false
 
 jobs:
-  validate-and-bundle:
+  validate:
+    name: Validate Portal, JSON API, SQLite & Offline Packager
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate database assets and JSON API integrity
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run offline portal & renderer checks (node checks.cjs)
         run: |
           set -euo pipefail
-          test -f index.html
+          for f in index.html analysis.js atlas.js analysis.css atlas.css pepatlas.sqlite README.md CITATION.cff .zenodo.json LICENSE rebuild.py package_offline.py checks.cjs; do
+            test -f "$f" || { echo "Missing required file: $f" >&2; exit 1; }
+          done
           node checks.cjs
-          test -f pepatlas.sqlite
-          test -f assets/atlas_data.js
-          test -f assets/mod5_kinome_data.js
-          test -f assets/mod6_convergence_rppa_data.js
-          test -f data/mod6_convergence_rppa_v1_2.json
-          test -f data/evocardiogi_atlas_v1.json
-          python3 -c "import json, glob; d=json.load(open('data/evocardiogi_atlas_v1.json')); figs=sorted(glob.glob('figures/Fig*.png')); assert len(figs)>=10, f'Expected >=10 figures, found {len(figs)}'; print('Validated JSON keys:', list(d.keys())[:8], '| Figures:', len(figs))"
-          touch .nojekyll
+
+      - name: Validate strict RFC-8259 JSON, FAIR metadata & figure inventory
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, json, pathlib
+
+          def reject_constant(token):
+              raise ValueError(f"Non-standard JSON constant disallowed: {token}")
+
+          def load_strict_json(path):
+              return json.loads(pathlib.Path(path).read_text(encoding="utf-8"), parse_constant=reject_constant)
+
+          required_json = [
+              "data/evocardiogi_atlas_v1.json",
+              "data/mod5_kinome_v1_1.json",
+              "data/mod6_convergence_rppa_v1_2.json",
+              "data/mod7_causal_firewalls_v1_5.json",
+              "data/mod8_epistasis_prm_v1_6.json",
+              "data/mod9_stoich_skyline_v1_7.json",
+              "data/mod10_network_sop_v1_8.json",
+              "data/mod11_firewall_eat_qpcr_v1_9.json",
+              "data/mod12_spatial_hippo_96well_v2_0.json",
+              "data/mod13_chamber_pancreas_translation_invivo_v2_1.json",
+              "data/mod14_ukbppp_plasma_pqtl_v2_2.json",
+              "data/mod15_evoregen_chromatin_v2_3.json",
+          ]
+          for req in required_json:
+              assert pathlib.Path(req).is_file(), f"Missing required JSON bundle: {req}"
+
+          all_json = sorted(glob.glob("data/*.json"))
+          assert len(all_json) >= len(required_json), f"Expected >={len(required_json)} JSON files, found {len(all_json)}"
+          for jf in all_json:
+              load_strict_json(jf)
+
+          zenodo = load_strict_json(".zenodo.json")
+          assert zenodo.get("version") == "2.3.0", f"Unexpected .zenodo.json version: {zenodo.get('version')}"
+
+          pngs = sorted(glob.glob("figures/*.png"))
+          pdfs = sorted(glob.glob("figures/*.pdf"))
+          svgs = sorted(glob.glob("figures/*.svg"))
+          assert len(pngs) == 20, f"Expected 20 PNG figures, found {len(pngs)}"
+          assert len(pdfs) >= 8, f"Expected >=8 PDF figures, found {len(pdfs)}"
+          assert len(svgs) >= 2, f"Expected >=2 SVG figures, found {len(svgs)}"
+          print(f"Strict JSON OK ({len(all_json)} files + .zenodo.json) | Figures OK ({len(pngs)} PNG, {len(pdfs)} PDF, {len(svgs)} SVG)")
+          PY
+          ruby -ryaml -e '
+            cff = YAML.load_file("CITATION.cff")
+            raise "cff-version mismatch" unless cff["cff-version"].to_s == "1.2.0"
+            raise "version mismatch" unless cff["version"].to_s == "2.3.0"
+            raise "doi mismatch" unless cff["doi"] == "10.5281/zenodo.25233980"
+            raise "references missing" unless cff["references"].is_a?(Array) && cff["references"].length >= 3
+            puts "CITATION.cff YAML OK (version #{cff["version"]}, #{cff["references"].length} references)"
+          '
+
+      - name: Validate pepatlas.sqlite integrity, foreign keys & provenance
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, sqlite3
+
+          con = sqlite3.connect("pepatlas.sqlite")
+          con.execute("PRAGMA foreign_keys = ON;")
+
+          integrity = [r[0] for r in con.execute("PRAGMA integrity_check").fetchall()]
+          assert integrity == ["ok"], f"SQLite integrity_check failed: {integrity}"
+
+          fk_errors = con.execute("PRAGMA foreign_key_check").fetchall()
+          assert not fk_errors, f"SQLite foreign_key_check violations: {fk_errors[:5]}"
+
+          tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+          views = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='view'")]
+          assert len(tables) == 17, f"Expected 17 SQLite tables, found {len(tables)}: {tables}"
+          assert sorted(views) == ["feedback_details", "gold_candidates"], f"Unexpected SQLite views: {views}"
+
+          expected_counts = {
+              "host": 1258,
+              "peptide": 1258,
+              "gold_candidates": 111,
+              "feedback": 350,
+              "ukbppp_tier1_pqtl": 56,
+              "evoregen_threeway_bridge": 29,
+          }
+          for obj, exp in expected_counts.items():
+              got = con.execute(f"SELECT COUNT(*) FROM {obj}").fetchone()[0]
+              assert got == exp, f"{obj}: expected {exp} rows, found {got}"
+
+          gold_unique = con.execute("SELECT COUNT(DISTINCT ensg) FROM gold_candidates").fetchone()[0]
+          assert gold_unique == 110, f"Expected 110 unique Gold hosts, found {gold_unique}"
+
+          prov_rows = con.execute("SELECT file, sha256 FROM provenance").fetchall()
+          assert len(prov_rows) >= 3, f"Expected >=3 provenance entries, found {len(prov_rows)}"
+          for fname, recorded_sha in prov_rows:
+              fpath = pathlib.Path("data") / fname
+              assert fpath.is_file(), f"Provenance file missing: {fpath}"
+              actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
+              assert actual_sha == recorded_sha, f"Provenance SHA-256 mismatch for {fname}: {actual_sha} != {recorded_sha}"
+
+          con.close()
+          print(f"SQLite OK: {len(tables)} tables, {len(views)} views, 0 FK errors, {len(prov_rows)} provenance SHA-256 verified")
+          PY
+
+      - name: Smoke-test offline single-file packager (package_offline.py)
+        run: |
+          set -euo pipefail
+          OUT_DIR="$(mktemp -d)"
+          trap 'rm -rf "$OUT_DIR"' EXIT
+          python3 package_offline.py "$OUT_DIR"
+          test -s "$OUT_DIR/EvoCardioGI-PepAtlas.html"
+          test -s "$OUT_DIR/pepatlas.sqlite"
+          test -s "$OUT_DIR/EvoCardioGI-PepAtlas-GitHub.zip"
+          echo "Offline packager smoke test passed:"
+          ls -lh "$OUT_DIR"
+
+  deploy:
+    name: Stage & Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Stage clean static web artifact
         run: |
+          set -euo pipefail
+          touch .nojekyll
           mkdir -p _site
-          cp index.html analysis.js atlas.js analysis.css atlas.css pepatlas.sqlite .nojekyll _headers README.md CITATION.cff LICENSE _site/
+          cp index.html analysis.js atlas.js analysis.css atlas.css pepatlas.sqlite .nojekyll _headers README.md CITATION.cff .zenodo.json LICENSE _site/
           cp -r assets data figures _site/
 
       - name: Upload GitHub Pages artifact
@@ -51,13 +191,6 @@ jobs:
         with:
           path: ./_site
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: validate-and-bundle
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

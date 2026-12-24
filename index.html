@@ -1,339 +1,621 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EvoCardioGI-PepAtlas · Heart, gut &amp; liver</title>
-<meta name="description" content="Explore the human and primate micropeptide atlas. Search host genes, paired organ associations and expression profiles.">
-<link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="analysis.css"><link rel="stylesheet" href="atlas.css">
-</head><body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoCardioGI-PepAtlas v2.3.0 · Heart–Gut–Liver Secreted Micropeptide &amp; Kinome Atlas</title>
+<meta name="description" content="EvoCardioGI-PepAtlas v2.3.0: Evolutionarily stratified human and primate atlas of bidirectional non-canonical secreted micropeptides across the heart–gut–liver axis, integrating 28,540 translated sORFs, 1,258 host records, 110 unique Gold endocrine leads, 15,991 AlphaFold Kinome triads, UKB-PPP 54k plasma pQTLs, and human ENCODE chromatin dynamics.">
+<meta name="keywords" content="EvoCardioGI-PepAtlas, micropeptide, peptidein, sORF, Ribo-seq, heart-gut-liver axis, AlphaFold Kinome, FAM20C, UKB-PPP, pQTL, plasma proteomics, ENCODE, DNase-seq, PRC2 BivProm2, NAR database">
+<meta name="author" content="Zhangyi Yu">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://evocardiogi-pepatlas.github.io/">
+<meta name="citation_title" content="EvoCardioGI-PepAtlas: An Evolutionarily Stratified Atlas and Interactive Web Server of Bidirectional Non-Canonical Secreted Micropeptides Across the Human Heart–Digestive–Liver Axis">
+<meta name="citation_author" content="Yu, Zhangyi">
+<meta name="citation_author_institution" content="Department of Cardiology, Zhongnan Hospital of Wuhan University, Medical Research Institute, Frontier Science Center for Immunology and Metabolism, Wuhan University, Wuhan 430071, China">
+<meta name="citation_author_orcid" content="0009-0009-6697-2279">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_doi" content="10.5281/zenodo.25233980">
+<meta name="citation_public_url" content="https://evocardiogi-pepatlas.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EvoCardioGI-PepAtlas">
+<meta property="og:title" content="EvoCardioGI-PepAtlas v2.3.0 · Heart–Gut–Liver Secreted Micropeptide &amp; Kinome Atlas">
+<meta property="og:description" content="Open-access human &amp; primate database of non-canonical secreted micropeptides across the heart–gut–liver axis (1,258 hosts, 110 unique Gold leads, 15,991 Kinome triads, UKB-PPP 54k pQTLs, ENCODE chromatin lock, 17-table SQLite).">
+<meta property="og:url" content="https://evocardiogi-pepatlas.github.io/">
+<meta property="og:image" content="https://evocardiogi-pepatlas.github.io/figures/Graphical_Abstract_EvoCardioGI_PepAtlas_450DPI.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EvoCardioGI-PepAtlas v2.3.0 · Heart–Gut–Liver Micropeptide Atlas">
+<meta name="twitter:description" content="Explore 1,258 secreted micropeptide hosts, 15,991 AlphaFold Kinome triads, UKB-PPP 54k plasma pQTLs &amp; ENCODE chromatin dynamics.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="analysis.css">
+<link rel="stylesheet" href="atlas.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://evocardiogi-pepatlas.github.io/#catalog",
+      "conformsTo": "https://bioschemas.org/profiles/DataCatalog/0.3-RELEASE-2019_07_01",
+      "name": "EvoCardioGI-PepAtlas",
+      "alternateName": "人类与灵长类心–肠–肝双向非经典分泌微肽与激酶磷酸化开关图谱",
+      "description": "Interactive bilingual (English / Chinese) open-access database and analytical portal for human and primate non-canonical secreted micropeptides across the heart–gut–liver axis.",
+      "url": "https://evocardiogi-pepatlas.github.io/",
+      "sameAs": [
+        "https://yuzy1996.github.io/EvoCardioGI-PepAtlas/",
+        "https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io",
+        "https://doi.org/10.5281/zenodo.25224068"
+      ],
+      "inLanguage": ["en", "zh-CN"],
+      "isAccessibleForFree": true,
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://opensource.org/licenses/MIT"
+      ],
+      "provider": {
+        "@type": "Person",
+        "@id": "https://orcid.org/0009-0009-6697-2279",
+        "identifier": "https://orcid.org/0009-0009-6697-2279",
+        "name": "Zhangyi Yu",
+        "givenName": "Zhangyi",
+        "familyName": "Yu",
+        "email": "mailto:yzyyu66@gmail.com",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Department of Cardiology, Zhongnan Hospital of Wuhan University, Medical Research Institute, Frontier Science Center for Immunology and Metabolism, Wuhan University, Wuhan 430071, China"
+        }
+      },
+      "dataset": {
+        "@id": "https://evocardiogi-pepatlas.github.io/#dataset"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://evocardiogi-pepatlas.github.io/#dataset",
+      "conformsTo": "https://bioschemas.org/profiles/Dataset/1.0-RELEASE",
+      "name": "EvoCardioGI-PepAtlas v2.3.0",
+      "alternateName": "EvoCardioGI-PepAtlas: Bidirectional Secreted Micropeptide Atlas, UKB-PPP 54k Plasma pQTL Resource & Human ENCODE Chromatin Lock Synthesis",
+      "version": "2.3.0",
+      "identifier": [
+        "https://doi.org/10.5281/zenodo.25233980",
+        "https://doi.org/10.5281/zenodo.25224068"
+      ],
+      "url": "https://evocardiogi-pepatlas.github.io/",
+      "sameAs": [
+        "https://doi.org/10.5281/zenodo.25233980",
+        "https://doi.org/10.5281/zenodo.25224068",
+        "https://yuzy1996.github.io/EvoCardioGI-PepAtlas/"
+      ],
+      "description": "Evolutionarily stratified multi-omics atlas integrating 28,540 translated human and primate non-canonical sORFs, 1,554 soluble secreted micropeptides (362 Track-A ORFs across 265 non-coding hosts; 111 directional Gold leads across 110 unique hosts), 1,258 searchable host records, 14-organ GTEx v8 same-donor partial correlations (n = 919 donors, 5,612 biopsies), 15,991 AlphaFold Kinome mediation triads, 1,263 TCGA RPPA phosphoproteomes, 56 coding-firewall Tier-1 UKB-PPP 54k plasma pQTLs, 46 human hg38 ENCODE Fetal/Adult DNase chromatin tracks, 29 three-way PRC2 BivProm2 bridges, and a normalized 17-table SQLite database.",
+      "datePublished": "2026-12-15",
+      "inLanguage": ["en", "zh-CN"],
+      "isAccessibleForFree": true,
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/",
+        "https://opensource.org/licenses/MIT"
+      ],
+      "creator": [
+        {
+          "@type": "Person",
+          "@id": "https://orcid.org/0009-0009-6697-2279",
+          "identifier": "https://orcid.org/0009-0009-6697-2279",
+          "name": "Zhangyi Yu",
+          "givenName": "Zhangyi",
+          "familyName": "Yu",
+          "email": "mailto:yzyyu66@gmail.com",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Department of Cardiology, Zhongnan Hospital of Wuhan University, Medical Research Institute, Frontier Science Center for Immunology and Metabolism, Wuhan University, Wuhan 430071, China"
+          }
+        }
+      ],
+      "keywords": [
+        "non-canonical micropeptide",
+        "peptidein",
+        "small open reading frame",
+        "sORF",
+        "Ribo-seq",
+        "heart-gut-liver axis",
+        "primate evolution",
+        "AlphaFold Kinome",
+        "FAM20C",
+        "UKB-PPP",
+        "pQTL",
+        "plasma proteomics",
+        "ENCODE DNase-seq",
+        "PRC2 BivProm2",
+        "chromatin accessibility"
+      ],
+      "measurementTechnique": [
+        "Ribosome profiling (Ribo-seq)",
+        "Same-donor 4-covariate residualized partial correlation (GTEx v8)",
+        "AlphaFold Kinome Sobel mediation analysis",
+        "Reverse-phase protein array (TCGA RPPA)",
+        "Population plasma pQTL mapping (UKB-PPP n = 54,219)",
+        "Human ENCODE Fetal vs. Adult DNase-seq chromatin accessibility"
+      ],
+      "includedInDataCatalog": {
+        "@id": "https://evocardiogi-pepatlas.github.io/#catalog"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "EvoCardioGI-PepAtlas Normalized SQLite Database (17 tables, 2 views)",
+          "encodingFormat": "application/vnd.sqlite3",
+          "contentUrl": "https://evocardiogi-pepatlas.github.io/pepatlas.sqlite"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Core Multi-Omics Atlas Bundle (1,258 hosts, 36 organ pairs, 350 feedback loops)",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://evocardiogi-pepatlas.github.io/data/evocardiogi_atlas_v1.json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Module 5 AlphaFold Kinome Mediation & Clinical ROC Bundle",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://evocardiogi-pepatlas.github.io/data/mod5_kinome_v1_1.json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Module 14 UKB-PPP 54k Population Plasma Proteome & pQTL Bundle",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://evocardiogi-pepatlas.github.io/data/mod14_ukbppp_plasma_pqtl_v2_2.json"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Module 15 Human ENCODE Chromatin Lock & Three-Way Bridges Bundle",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://evocardiogi-pepatlas.github.io/data/mod15_evoregen_chromatin_v2_3.json"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#page" data-en="Skip to main content" data-zh="跳至正文内容">Skip to main content</a>
 <header id="mast"></header>
-<main><div id="page" class="wrap"></div><div class="wrap" id="tools"><section id="view-wetlab" class="advanced" hidden>
+<main id="main">
+<div id="page" class="wrap" tabindex="-1"></div>
+<div class="wrap" id="tools">
+
+  <!-- VALIDATION & '5+1' UNCOUPLING / PRM-MS STUDIO -->
+  <section id="view-wetlab" class="advanced" hidden aria-labelledby="wetlabHeading">
     <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" data-i18n="wetlab_title"></div>
-          <div class="card-desc" data-i18n="wetlab_desc"></div>
+          <h2 class="card-title" id="wetlabHeading" data-i18n="wetlab_title">Falsifiable Dual-Tier "5+1" RNA/Peptide Uncoupling Truth Matrix, Transmembrane Gating &amp; Plasma PRM-MS Studio</h2>
+          <div class="card-desc" data-i18n="wetlab_desc">Pairs Tier-I native full-length exonic cDNA (FL-WT vs. codon-unaltered single-nt FL-ΔATG) with Tier-II flank-stripped vectors (Kozak-WT / ΔSP / SLiM-Mut) and ≥95% HPLC synthetic/pSer peptides to enforce the unique [+, −, +, −, −, +] truth signature.</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="wetlabSelect" class="f-ctrl" style="width:330px;" onchange="renderWetlabStudio()"></select>
-          <button class="btn-outline" onclick="exportWetlabOrderTSV()" data-i18n="btn_wetlab_tsv"></button>
-          <button class="btn-outline" onclick="exportWetlabFASTA()" data-i18n="btn_wetlab_fasta"></button>
+        <div class="actions">
+          <span id="lblWetlabSelect" hidden data-en="Select micropeptide candidate for 5+1 uncoupling studio" data-zh="选择「5+1」因果解耦工作台的微肽候选">Select micropeptide candidate for 5+1 uncoupling studio</span>
+          <select id="wetlabSelect" class="f-ctrl mod-select" aria-labelledby="lblWetlabSelect" onchange="renderWetlabStudio()"></select>
+          <button type="button" class="btn-outline" onclick="exportWetlabOrderTSV()" data-i18n="btn_wetlab_tsv" data-en="Download '5+1' Order Sheet (.tsv)" data-zh="下载 5+1 订购总表 (.tsv)">Download '5+1' Order Sheet (.tsv)</button>
+          <button type="button" class="btn-outline" onclick="exportWetlabFASTA()" data-i18n="btn_wetlab_fasta" data-en="Download '5+1' Construct FASTA" data-zh="下载 5+1 构建体 FASTA">Download '5+1' Construct FASTA</button>
+          <button type="button" class="btn-outline" data-fig-index="11" onclick="openLightbox(assetPath('figures/Fig11_Database_Architecture_and_DualTier_Uncoupling_450DPI.png'), figs[11]?L(figs[11].en_t,figs[11].zh_t):'Figure 11', figs[11]?L(figs[11].en_d,figs[11].zh_d):'', 11)" data-en="View Figure 11" data-zh="查看 Figure 11">View Figure 11</button>
         </div>
       </div>
       <div id="wetlabDetailArea"></div>
     </div>
   </section>
 
-  <!-- WS6: ROC, ALPHAFOLD KINOME & MULTI-FASTA ZERO-UPLOAD LIVE SEQUENCE SCANNER -->
-  <section id="view-kinome" class="advanced" hidden>
-    <div class="card" style="margin-bottom:20px;">
+  <!-- MODULE 5: CLINICAL ROC, ALPHAFOLD KINOME & MULTI-FASTA ZERO-UPLOAD LIVE SEQUENCE SCANNER -->
+  <section id="view-kinome" class="advanced" hidden aria-labelledby="kinomeHeading">
+    <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" data-i18n="kin_title"></div>
-          <div class="card-desc" data-i18n="kin_desc"></div>
+          <h2 class="card-title" id="kinomeHeading" data-i18n="kin_title">Multi-Cohort Clinical Diagnostic ROC (5-Fold CV) &amp; AlphaFold Kinome Mediation Atlas (15,991 Triads)</h2>
+          <div class="card-desc" data-i18n="kin_desc">Integrates stratified 5-fold cross-validated diagnostic panels with paired-donor Sobel mediation across 377 GTEx-expressed catalytic Ser/Thr and extracellular secreted kinases (372 catalytic Ser/Thr subset; FAM20C, ACVR1B, TGFBR1, STK4, ULK1).</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn-outline" data-fig-index="8" onclick="openLightbox(assetPath('figures/Fig8_AlphaFold_Kinome_372SerThr_Signaling_and_Motif_Atlas.png'), figs[8]?L(figs[8].en_t,figs[8].zh_t):'Figure 8', figs[8]?L(figs[8].en_d,figs[8].zh_d):'', 8)" data-en="View Figure 8" data-zh="查看 Figure 8">View Figure 8</button>
+          <a class="btn-outline" href="./data/mod5_kinome_v1_1.json" download="mod5_kinome_v1_1.json" data-en="Module 5 JSON" data-zh="模块 5 JSON">Module 5 JSON</a>
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" id="mod5SummaryGrid"></div>
+      <div class="duo" id="mod5SummaryGrid"></div>
     </div>
 
     <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" data-i18n="scanner_title"></div>
-          <div class="card-desc" data-i18n="scanner_desc"></div>
+          <h2 class="card-title" id="scannerHeading" data-i18n="scanner_title">Zero-Upload Browser-RAM Multi-FASTA Sequence Scanner (DNA / RNA / AA) + Live Hydropathy &amp; Auto-"5+1" Designer</h2>
+          <div class="card-desc" data-i18n="scanner_desc">Paste single or multi-FASTA DNA, RNA, or amino-acid sequences (24–140 aa). Evaluates Gate 1 Anti-mTP, Gate 2 SP h-core KD8 ≥ 1.48 + cleavage, Gate 3 Mature TM = 0 (max KD19 &lt; 1.60), and Gate 4 FAM20C/MAPK/CDK SLiMs with live Kyte–Doolittle plotting and instant construct generation.</div>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn-outline" onclick="loadScannerPreset(1)">Demo 1: CCDC144NL-AS1 (DNA CDS · STE@9)</button>
-          <button class="btn-outline" onclick="loadScannerPreset(2)">Demo 2: PPP1R14B-AS1 (Peptidein AA)</button>
-          <button class="btn-outline" onclick="loadScannerPreset(3)">Demo 3: Multi-FASTA 3-Way Control Batch</button>
-          <button class="btn-outline" onclick="exportScannerBatchCSV()" data-i18n="btn_scan_csv"></button>
+        <div class="actions">
+          <button type="button" class="btn-outline" onclick="loadScannerPreset(1)" data-en="Demo 1: CCDC144NL-AS1 (DNA CDS · STE@9)" data-zh="示例 1：CCDC144NL-AS1（DNA 编码序列 · STE@9）">Demo 1: CCDC144NL-AS1 (DNA CDS · STE@9)</button>
+          <button type="button" class="btn-outline" onclick="loadScannerPreset(2)" data-en="Demo 2: PPP1R14B-AS1 (MS peptidein AA)" data-zh="示例 2：PPP1R14B-AS1（质谱确证肽段氨基酸）">Demo 2: PPP1R14B-AS1 (MS peptidein AA)</button>
+          <button type="button" class="btn-outline" onclick="loadScannerPreset(3)" data-en="Demo 3: Multi-FASTA 3-Way Control Batch" data-zh="示例 3：Multi-FASTA 三重对照批量扫描">Demo 3: Multi-FASTA 3-Way Control Batch</button>
+          <button type="button" class="btn-outline" onclick="exportScannerBatchCSV()" data-i18n="btn_scan_csv" data-en="Export Batch Scan CSV" data-zh="导出批量扫描 CSV">Export Batch Scan CSV</button>
         </div>
       </div>
-      <textarea id="seqPredInput" class="f-area">MMKSYIMIYLHLMNMQRTATSHLEKLPHSTEACILQLSFM</textarea>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:10px;">
-        <span style="font-size:11.5px;color:#0369a1;font-weight:700;" data-i18n="privacy_note"></span>
-        <button class="btn-primary" onclick="runInlineKinomePredictor()" data-i18n="btn_run_scan"></button>
+      <span id="lblSeqPredInput" hidden data-en="Input DNA, RNA, or amino-acid sequence in FASTA format for 4-gate secretome and kinome motif scanning" data-zh="输入 FASTA 格式的 DNA、RNA 或氨基酸序列以执行四重外泌与激酶基序扫描">Input DNA, RNA, or amino-acid sequence in FASTA format for 4-gate secretome and kinome motif scanning</span>
+      <textarea id="seqPredInput" class="f-area" aria-labelledby="lblSeqPredInput" spellcheck="false" data-en-placeholder="Paste FASTA DNA, RNA, or amino-acid sequence (24–140 aa)..." data-zh-placeholder="粘贴 FASTA 格式的 DNA、RNA 或氨基酸序列（24–140 aa）...">MMKSYIMIYLHLMNMQRTATSHLEKLPHSTEACILQLSFM</textarea>
+      <div class="row scanner-bar">
+        <span class="nar-note scanner-privacy" data-i18n="privacy_note" data-en="100% Local Browser RAM Execution · 0 Bytes Uploaded · Full Sequence Privacy" data-zh="100% 本地浏览器内存运算 · 0 字节网络上传 · 序列隐私安全">100% Local Browser RAM Execution · 0 Bytes Uploaded · Full Sequence Privacy</span>
+        <button type="button" class="btn-primary" onclick="runInlineKinomePredictor()" data-i18n="btn_run_scan" data-en="Run 4-Gate &amp; Kinome Motif Scan →" data-zh="执行四重外泌与激酶基序扫描 →">Run 4-Gate &amp; Kinome Motif Scan →</button>
       </div>
-      <div id="seqPredOut" style="margin-top:14px;"></div>
+      <div id="seqPredOut"></div>
     </div>
   </section>
 
-  <!-- WS7A: EVOLUTIONARY CONVERGENCE, CROSS-STRESS XGBOOST & TCGA RPPA/SURVIVAL -->
-  <section id="view-convergence" class="advanced" hidden>
-    <div class="kpi-grid" id="mod6KpiGrid" style="margin-bottom:20px;margin-top:0;"></div>
+  <!-- MODULES 6–12: EVOLUTIONARY CONVERGENCE, CROSS-STRESS XGBOOST, TCGA RPPA & CAUSAL FIREWALLS -->
+  <section id="view-convergence" class="advanced" hidden aria-labelledby="xgbHeading">
+    <div class="kpi-grid" id="mod6KpiGrid"></div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;">
+    <div class="duo">
       <div class="card">
-        <div class="card-title" data-i18n="f9_card_t"></div>
-        <div class="card-desc" data-i18n="f9_card_d"></div>
-        <img loading="lazy" src="./figures/Fig9_Evolutionary_Asymmetry_Functional_Convergence_and_CrossStress_ML.png" alt="Figure 9" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
+        <h2 class="card-title" id="fig9CardTitle" data-i18n="f9_card_t">Figure 9 · Phylostratigraphic Asymmetry (OR = 270.2), 643.4× Semantic Convergence &amp; Cross-Stress XGBoost (450-DPI)</h2>
+        <div class="card-desc" data-i18n="f9_card_d">74.3% primate-emerged Track-A hosts (79.1% Gold SEPs, OR = 352.7; vs. 97.6% conserved Track-B internal control) converge onto 98.9% conserved kinases, enabling zero-shot cross-organ disease transfer.</div>
+        <button type="button" class="fig-trigger" data-fig-index="9" onclick="openLightbox(this.querySelector('img').src, figs[9]?L(figs[9].en_t,figs[9].zh_t):'Figure 9', figs[9]?L(figs[9].en_d,figs[9].zh_d):'', 9)" aria-labelledby="lblFig9Trigger">
+          <span id="lblFig9Trigger" hidden data-en="Inspect Figure 9 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 9">Inspect Figure 9 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig9_Evolutionary_Asymmetry_Functional_Convergence_and_CrossStress_ML.png" alt="Figure 9: Phylostratigraphic asymmetry between primate-emerged secreted micropeptides and conserved kinases, 643.4-fold semantic convergence, and zero-shot cross-organ XGBoost transfer" />
+        </button>
       </div>
       <div class="card">
-        <div class="card-title" data-i18n="f10_card_t"></div>
-        <div class="card-desc" data-i18n="f10_card_d"></div>
-        <img loading="lazy" src="./figures/Fig10_TCGA_RPPA_PhosphoSignaling_and_Clinical_Survival_Validation.png" alt="Figure 10" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
+        <h2 class="card-title" id="fig10CardTitle" data-i18n="f10_card_t">Figure 10 · Human TCGA RPPA Site-Specific Phosphoproteome Coupling (n = 1,263) &amp; Multivariable Cox Survival (n = 1,737)</h2>
+        <div class="card-desc" data-i18n="f10_card_d">692 phospho-couplings across 51 validated RPPA phospho-antibodies oppose an AMPK_pT172/ACC_pS79 protective pole against an AKT_pT308/JNK risk pole (adjusted PFI HR = 1.62).</div>
+        <button type="button" class="fig-trigger" data-fig-index="10" onclick="openLightbox(this.querySelector('img').src, figs[10]?L(figs[10].en_t,figs[10].zh_t):'Figure 10', figs[10]?L(figs[10].en_d,figs[10].zh_d):'', 10)" aria-labelledby="lblFig10Trigger">
+          <span id="lblFig10Trigger" hidden data-en="Inspect Figure 10 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 10">Inspect Figure 10 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig10_TCGA_RPPA_PhosphoSignaling_and_Clinical_Survival_Validation.png" alt="Figure 10: Human TCGA RPPA site-specific phosphoproteome coupling across 51 antibodies and multivariable Cox survival validation" />
+        </button>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:20px;">
+    <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" data-i18n="xgb_title"></div>
-          <div class="card-desc" data-i18n="xgb_desc"></div>
+          <h2 class="card-title" id="xgbHeading" data-i18n="xgb_title">Orthology-Free 16-Module Pathway-Projected XGBoost Cross-Organ Disease Transfer Matrix (6 Biopsy Cohorts, n = 1,262)</h2>
+          <div class="card-desc" data-i18n="xgb_desc">Head-to-head ROC-AUC comparison of conserved Kinome/Effector pathway projection versus raw micropeptide-ID XGBoost across within-cohort 5-fold CV and zero-shot cross-organ transfer.</div>
         </div>
-        <select id="mod6XgbFilter" class="f-ctrl" style="width:275px;" onchange="renderMod6ConvergenceTab()">
-          <option value="all" data-i18n="opt_xgb_all"></option>
-          <option value="Zero_Shot_Cross_Organ_Stress_Transfer" data-i18n="opt_xgb_cross"></option>
-          <option value="Within_Cohort_5Fold_CV" data-i18n="opt_xgb_cv"></option>
-          <option value="Same_Organ_Cross_Cohort_Transfer" data-i18n="opt_xgb_same"></option>
-        </select>
+        <div class="actions">
+          <span id="lblMod6XgbFilter" hidden data-en="Filter XGBoost cross-organ transfer evaluation regime" data-zh="筛选 XGBoost 跨器官迁移评估模式">Filter XGBoost cross-organ transfer evaluation regime</span>
+          <select id="mod6XgbFilter" class="f-ctrl mod-select" aria-labelledby="lblMod6XgbFilter" onchange="renderMod6ConvergenceTab()">
+            <option value="all" data-i18n="opt_xgb_all" data-en="All Evaluation Regimes (36 Pairs)" data-zh="全部评估模式（36 对）">All Evaluation Regimes (36 Pairs)</option>
+            <option value="Zero_Shot_Cross_Organ_Stress_Transfer" data-i18n="opt_xgb_cross" data-en="Zero-Shot Cross-Organ Transfer (26 Pairs)" data-zh="零样本跨器官迁移（26 对）">Zero-Shot Cross-Organ Transfer (26 Pairs)</option>
+            <option value="Within_Cohort_5Fold_CV" data-i18n="opt_xgb_cv" data-en="Within-Cohort 5-Fold CV (6 Cohorts)" data-zh="队列内 5 折交叉验证（6 队列）">Within-Cohort 5-Fold CV (6 Cohorts)</option>
+            <option value="Same_Organ_Cross_Cohort_Transfer" data-i18n="opt_xgb_same" data-en="Same-Organ Cross-Cohort Validation (4 Pairs)" data-zh="同器官跨独立队列验证（4 对）">Same-Organ Cross-Cohort Validation (4 Pairs)</option>
+          </select>
+        </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="xgbHeading">
         <table class="data-table" id="mod6XgbTable"></table>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:18px;">
+    <div class="duo">
       <div class="card">
         <div class="card-hdr">
           <div>
-            <div class="card-title" data-i18n="rppa_title"></div>
-            <div class="card-desc" data-i18n="rppa_desc"></div>
+            <h2 class="card-title" id="rppaHeading" data-i18n="rppa_title">Human RPPA Site-Specific Phospho-Coupling Explorer (n = 1,263 Tumors)</h2>
+            <div class="card-desc" data-i18n="rppa_desc">Spearman rank couplings between secreted micropeptide hosts / mediating kinases and AMPK_pT172, ACC_pS79, AKT_pT308, 4EBP1_pS65, and JNK_pT183/Y185.</div>
           </div>
-          <input id="mod6RppaSearch" class="f-ctrl" style="width:190px;" placeholder="AMPK, DLEU1, HOXA11-AS..." oninput="renderMod6ConvergenceTab()" />
+          <div class="actions">
+            <span id="lblMod6RppaSearch" hidden data-en="Search RPPA phospho-couplings by gene or antibody" data-zh="按微肽宿主、激酶或磷酸化抗体检索 RPPA 耦合">Search RPPA phospho-couplings by gene or antibody</span>
+            <input id="mod6RppaSearch" type="search" autocomplete="off" class="f-ctrl mod-search" aria-labelledby="lblMod6RppaSearch" placeholder="AMPK, DLEU1, HOXA11-AS..." data-en-placeholder="AMPK, DLEU1, HOXA11-AS..." data-zh-placeholder="检索 AMPK、DLEU1、HOXA11-AS..." oninput="renderMod6ConvergenceTab()" />
+          </div>
         </div>
-        <div class="table-wrap" style="margin-top:10px;max-height:360px;overflow-y:auto;">
+        <div class="table-wrap table-scroll" tabindex="0" role="region" aria-labelledby="rppaHeading">
           <table class="data-table" id="mod6RppaTable"></table>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title" data-i18n="surv_title"></div>
-        <div class="card-desc" data-i18n="surv_desc"></div>
-        <div class="table-wrap" style="margin-top:10px;max-height:360px;overflow-y:auto;">
+        <h2 class="card-title" id="survHeading" data-i18n="surv_title">Age-, Sex- &amp; AJCC Stage-Adjusted Multivariable Cox Forest Table (n = 1,737)</h2>
+        <div class="card-desc" data-i18n="surv_desc">Newton–Raphson Breslow partial-likelihood hazard ratios (HR per 1-SD and 95% CI) across OS and PFI endpoints.</div>
+        <div class="table-wrap table-scroll" tabindex="0" role="region" aria-labelledby="survHeading">
           <table class="data-table" id="mod6SurvTable"></table>
         </div>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
+
+    <!-- MODULE 7 · FIGURE 12 -->
+    <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod7CardTitle">6-Covariate Microenvironment Purity Firewall, Dual-Axis ABI DeLong Gain & Leave-Kinase-Out Ablation (n = 2,525)</div>
-          <div class="card-desc" id="mod7CardDesc">Simultaneous stromal, myeloid/T-cell, vascular, lineage, age & sex residualization across 1,263 RPPA phosphoproteomes & 1,262 non-oncologic biopsies (Figure 12; Table S11).</div>
+          <h2 class="card-title" id="mod7CardTitle">6-Covariate Microenvironment Purity Firewall, Dual-Axis ABI DeLong Gain &amp; Leave-Kinase-Out Ablation (n = 2,525)</h2>
+          <div class="card-desc" id="mod7CardDesc">Simultaneous stromal, myeloid/T-cell, vascular, parenchymal lineage, age &amp; sex residualization across 1,263 RPPA phosphoproteomes &amp; 1,262 non-oncologic biopsies (Figure 12; Table S11).</div>
         </div>
-        <select id="mod7ViewMode" class="f-ctrl" style="width:310px;" onchange="renderMod7FirewallBlock()">
-          <option value="purity">Pillar A · 6-Covariate Purity Firewall (RPPA & FAO)</option>
-          <option value="delong">Pillar B · Incremental DeLong Gain & Cohort D Power</option>
-          <option value="etiology">Pillar C · ICM/DCM/HCM, SABV Sex & Prospective Severity</option>
-          <option value="ablation">Pillar D · Leave-Kinase-Out XGBoost & SLiM Disorder</option>
-        </select>
+        <div class="actions">
+          <span id="lblMod7ViewMode" hidden data-en="Select Module 7 analytical pillar" data-zh="选择模块 7 分析支柱">Select Module 7 analytical pillar</span>
+          <select id="mod7ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod7ViewMode" onchange="renderMod7FirewallBlock()">
+            <option value="purity" data-en="Pillar A · 6-Covariate Purity Firewall (RPPA &amp; FAO)" data-zh="支柱 A · 六协变量细胞纯度防火墙（RPPA 与脂肪酸氧化）">Pillar A · 6-Covariate Purity Firewall (RPPA &amp; FAO)</option>
+            <option value="delong" data-en="Pillar B · Incremental DeLong Gain &amp; PRM-MS Power" data-zh="支柱 B · DeLong 增量诊断增益与 PRM-MS 检验效能">Pillar B · Incremental DeLong Gain &amp; PRM-MS Power</option>
+            <option value="etiology" data-en="Pillar C · ICM/DCM/HCM, SABV Sex &amp; Prospective Severity" data-zh="支柱 C · 病因亚型（ICM/DCM/HCM）、性别分层与前瞻重度">Pillar C · ICM/DCM/HCM, SABV Sex &amp; Prospective Severity</option>
+            <option value="ablation" data-en="Pillar D · Leave-Kinase-Out XGBoost &amp; SLiM Disorder" data-zh="支柱 D · 逐族激酶消融 XGBoost 与 SLiM 无序环区">Pillar D · Leave-Kinase-Out XGBoost &amp; SLiM Disorder</option>
+          </select>
+          <button type="button" class="btn-outline" data-fig-index="12" onclick="openLightbox(assetPath('figures/Fig12_CellDeconfounded_Causal_Specificity_and_Antagonistic_Balance_450DPI.png'), figs[12]?L(figs[12].en_t,figs[12].zh_t):'Figure 12', figs[12]?L(figs[12].en_d,figs[12].zh_d):'', 12)" data-en="View Figure 12" data-zh="查看 Figure 12">View Figure 12</button>
+          <a class="btn-outline" href="./figures/Fig12_CellDeconfounded_Causal_Specificity_and_Antagonistic_Balance_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 12 PDF" data-zh="Figure 12 矢量 PDF">Fig. 12 PDF</a>
+        </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 12 · 6-Covariate Purity Firewall &amp; Dual-Axis ABI (450-DPI)" data-zh="展开预览 Figure 12 · 六协变量细胞纯度防火墙与双轴 ABI（450-DPI）">Preview Figure 12 · 6-Covariate Purity Firewall &amp; Dual-Axis ABI (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="12" onclick="openLightbox(this.querySelector('img').src, figs[12]?L(figs[12].en_t,figs[12].zh_t):'Figure 12', figs[12]?L(figs[12].en_d,figs[12].zh_d):'', 12)" aria-labelledby="lblFig12Trigger">
+          <span id="lblFig12Trigger" hidden data-en="Inspect Figure 12 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 12">Inspect Figure 12 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig12_CellDeconfounded_Causal_Specificity_and_Antagonistic_Balance_450DPI.png" alt="Figure 12: Six-covariate microenvironment purity firewall across 2,525 samples, Dual-Axis ABI DeLong gain, etiology and sex stratification, and leave-kinase-out ablation" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod7CardTitle">
         <table class="data-table" id="mod7DynamicTable"></table>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
+
+    <!-- MODULE 8 · FIGURE 13 -->
+    <div class="card">
       <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod8CardTitle">Primate Cardiomyocyte Ribo-seq Ontogeny, Pan-Human 7,303-Sample RPPA Epistasis, NAS/UC Clinical Dissection & Exact Orbitrap 13C/15N-AQUA PRM-MS Studio</div>
-          <div class="card-desc" id="mod8CardDesc">Day-30 iPSC-CM translational maturation (92.3% vs 93.4% Adult LV), 27×–96× GI/Liver RPPA selectivity & 2×2 LKB1/ACVR1B/STK4 epistasis (n = 7,303), NAS/PROTECT UC steroid escalation, 84.55% natural DPP4 resistance & exact Orbitrap PRM-MS m/z transitions (Figure 13; Tables S12 & S12B).</div>
+          <h2 class="card-title" id="mod8CardTitle">Primate Cardiomyocyte Ribo-seq Ontogeny, Pan-Human 7,303-Sample RPPA Epistasis, NAS/UC Clinical Dissection &amp; Exact Orbitrap ¹³C/¹⁵N-AQUA PRM-MS Studio</h2>
+          <div class="card-desc" id="mod8CardDesc">Day-30 iPSC-CM translational maturation (92.3% vs. 93.4% Adult LV), GI/Liver RPPA selectivity &amp; 2×2 LKB1/ACVR1B/STK4 epistasis (n = 7,303), NAS/PROTECT UC steroid escalation, 84.55% natural DPP4 resistance &amp; exact Orbitrap ¹³C/¹⁵N-AQUA PRM-MS m/z transitions (Figure 13; Tables S12 &amp; S12B).</div>
         </div>
-        <select id="mod8ViewMode" class="f-ctrl" style="width:330px;" onchange="renderMod8EpistasisPrmBlock()">
-          <option value="epistasis">Pillar II · Pan-Human 7,303 RPPA Specificity & 2×2 Epistasis</option>
-          <option value="prm_primers">Pillar IV · Exact Orbitrap 13C/15N-AQUA PRM-MS & '5+1' Primers</option>
-          <option value="ontogeny">Pillar I · Primate iPSC→iPSC-CM→Adult LV Ribo-seq Ontogeny</option>
-          <option value="clinical">Pillar III · Liver NAS Subgrades, UC Steroid Escalation & HF Ancestry</option>
-        </select>
+        <div class="actions">
+          <span id="lblMod8ViewMode" hidden data-en="Select Module 8 analytical pillar" data-zh="选择模块 8 分析支柱">Select Module 8 analytical pillar</span>
+          <select id="mod8ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod8ViewMode" onchange="renderMod8EpistasisPrmBlock()">
+            <option value="epistasis" data-en="Pillar II · Pan-Human 7,303 RPPA Specificity &amp; 2×2 Epistasis" data-zh="支柱 II · 泛人类 7,303 例 RPPA 器官特异性与 2×2 上位性">Pillar II · Pan-Human 7,303 RPPA Specificity &amp; 2×2 Epistasis</option>
+            <option value="prm_primers" data-en="Pillar IV · Exact Orbitrap ¹³C/¹⁵N-AQUA PRM-MS &amp; '5+1' Primers" data-zh="支柱 IV · Orbitrap ¹³C/¹⁵N-AQUA 精确 PRM-MS 与「5+1」引物">Pillar IV · Exact Orbitrap ¹³C/¹⁵N-AQUA PRM-MS &amp; '5+1' Primers</option>
+            <option value="ontogeny" data-en="Pillar I · Primate iPSC → iPSC-CM → Adult LV Ribo-seq Ontogeny" data-zh="支柱 I · 灵长类 iPSC → iPSC-CM → 成人左室 Ribo-seq 发育谱">Pillar I · Primate iPSC → iPSC-CM → Adult LV Ribo-seq Ontogeny</option>
+            <option value="clinical" data-en="Pillar III · Liver NAS Subgrades, UC Steroid Escalation &amp; HF Ancestry" data-zh="支柱 III · 肝脏 NAS 亚项、UC 激素升级与心衰跨族裔校准">Pillar III · Liver NAS Subgrades, UC Steroid Escalation &amp; HF Ancestry</option>
+          </select>
+          <button type="button" class="btn-outline" data-fig-index="13" onclick="openLightbox(assetPath('figures/Fig13_Primate_Translational_Ontogeny_RPPA_Epistasis_and_PRM_Biophysics_450DPI.png'), figs[13]?L(figs[13].en_t,figs[13].zh_t):'Figure 13', figs[13]?L(figs[13].en_d,figs[13].zh_d):'', 13)" data-en="View Figure 13" data-zh="查看 Figure 13">View Figure 13</button>
+          <a class="btn-outline" href="./figures/Fig13_Primate_Translational_Ontogeny_RPPA_Epistasis_and_PRM_Biophysics_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 13 PDF" data-zh="Figure 13 矢量 PDF">Fig. 13 PDF</a>
+        </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 13 · Primate Ribo-seq Ontogeny, RPPA Epistasis &amp; Orbitrap PRM-MS (450-DPI)" data-zh="展开预览 Figure 13 · 灵长类翻译发育谱、RPPA 上位性与 Orbitrap PRM-MS（450-DPI）">Preview Figure 13 · Primate Ribo-seq Ontogeny, RPPA Epistasis &amp; Orbitrap PRM-MS (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="13" onclick="openLightbox(this.querySelector('img').src, figs[13]?L(figs[13].en_t,figs[13].zh_t):'Figure 13', figs[13]?L(figs[13].en_d,figs[13].zh_d):'', 13)" aria-labelledby="lblFig13Trigger">
+          <span id="lblFig13Trigger" hidden data-en="Inspect Figure 13 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 13">Inspect Figure 13 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig13_Primate_Translational_Ontogeny_RPPA_Epistasis_and_PRM_Biophysics_450DPI.png" alt="Figure 13: Primate cardiomyocyte Ribo-seq ontogeny, pan-human 7,303-sample RPPA organ specificity and 2×2 epistasis, NAS and UC clinical dissection, and Orbitrap AQUA PRM-MS transitions" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod8CardTitle">
         <table class="data-table" id="mod8DynamicTable"></table>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+
+    <!-- MODULE 9 · FIGURE 14 -->
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod9CardTitle">Primate sORF Birth & CRISPR Essentiality, Catalytic Phospho-Stoichiometry & SCD1/P21/Barrier Effectors, Vickers–Elkin DCA & Skyline 80-Transition PRM Studio</div>
-          <div class="card-desc" id="mod9CardDesc">89.4% Transcript-First primate birth & 58.9% human lncORF CRISPR KO hit rate, total-protein-independent catalytic stoichiometry & CLAUDIN7/SCD1/FASN/PAI1 effector proteomics (n = 7,303), post-MI Visium IZ/BZ & DCA/PFI utility, and 4-peptidase/ARNI-safe Skyline scheduled PRM-MS export (Figure 14; Tables S13 & S13B).</div>
+          <h2 class="card-title" id="mod9CardTitle">Primate sORF Birth &amp; CRISPR Essentiality, Catalytic Phospho-Stoichiometry &amp; SCD1/CLAUDIN7/PAI-1 Effectors, Vickers–Elkin DCA &amp; Skyline 80-Transition PRM Studio</h2>
+          <div class="card-desc" id="mod9CardDesc">89.4% Transcript-First primate birth &amp; 58.9% human lncORF CRISPR KO hit rate, total-protein-independent catalytic stoichiometry &amp; CLAUDIN7/SCD1/FASN/PAI-1 effector proteomics (n = 7,303), post-MI Visium IZ/BZ &amp; DCA/PFI utility, and 4-peptidase/ARNI-safe Skyline scheduled PRM-MS export (Figure 14; Tables S13 &amp; S13B).</div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <select id="mod9ViewMode" class="f-ctrl" style="width:335px;" onchange="renderMod9StoichSkylineBlock()">
-            <option value="stoich_effectors">Pillar II · Catalytic Phospho-Stoichiometry & SCD1/CLAUDIN7/PAI1</option>
-            <option value="skyline_pk">Pillar IV · 4-Peptidase/ARNI Stability & 80-Row Skyline PRM Schedule</option>
-            <option value="birth_crispr">Pillar I · Primate Transcript-First Birth & Human CRISPR KO Screens</option>
-            <option value="visium_dca_pfi">Pillar III · Post-MI Visium IZ/BZ, Vickers–Elkin DCA & TCGA-CDR PFI/DSS</option>
+        <div class="actions">
+          <span id="lblMod9ViewMode" hidden data-en="Select Module 9 analytical pillar" data-zh="选择模块 9 分析支柱">Select Module 9 analytical pillar</span>
+          <select id="mod9ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod9ViewMode" onchange="renderMod9StoichSkylineBlock()">
+            <option value="stoich_effectors" data-en="Pillar II · Catalytic Phospho-Stoichiometry &amp; SCD1/CLAUDIN7/PAI-1" data-zh="支柱 II · 催化磷酸化化学计量与 SCD1/CLAUDIN7/PAI-1 效应蛋白">Pillar II · Catalytic Phospho-Stoichiometry &amp; SCD1/CLAUDIN7/PAI-1</option>
+            <option value="skyline_pk" data-en="Pillar IV · 4-Peptidase/ARNI Stability &amp; 80-Row Skyline PRM Schedule" data-zh="支柱 IV · 四肽酶/ARNI 稳定性与 80 行 Skyline 定时 PRM 排程">Pillar IV · 4-Peptidase/ARNI Stability &amp; 80-Row Skyline PRM Schedule</option>
+            <option value="birth_crispr" data-en="Pillar I · Primate Transcript-First Birth &amp; Human CRISPR KO Screens" data-zh="支柱 I · 灵长类转录先行起源与人类 CRISPR 敲除必需性筛选">Pillar I · Primate Transcript-First Birth &amp; Human CRISPR KO Screens</option>
+            <option value="visium_dca_pfi" data-en="Pillar III · Post-MI Visium IZ/BZ, Vickers–Elkin DCA &amp; TCGA-CDR PFI/DSS" data-zh="支柱 III · 心梗 Visium 边界区、Vickers–Elkin DCA 与 TCGA-CDR 预后">Pillar III · Post-MI Visium IZ/BZ, Vickers–Elkin DCA &amp; TCGA-CDR PFI/DSS</option>
           </select>
-          <button class="btn btn-pri" onclick="downloadSkyline80Csv()" id="btnSkylineCsv">Skyline PRM CSV (80 Rows)</button>
+          <button type="button" class="btn-outline" onclick="downloadSkyline80Csv()" id="btnSkylineCsv" data-en="Skyline PRM CSV (80 Rows)" data-zh="导出 Skyline 定时 PRM 表（80 行）">Skyline PRM CSV (80 Rows)</button>
+          <button type="button" class="btn-outline" data-fig-index="14" onclick="openLightbox(assetPath('figures/Fig14_Primate_sORF_Birth_Stoichiometric_RPPA_Effectors_DCA_and_Skyline_PRM_450DPI.png'), figs[14]?L(figs[14].en_t,figs[14].zh_t):'Figure 14', figs[14]?L(figs[14].en_d,figs[14].zh_d):'', 14)" data-en="View Figure 14" data-zh="查看 Figure 14">View Figure 14</button>
+          <a class="btn-outline" href="./figures/Fig14_Primate_sORF_Birth_Stoichiometric_RPPA_Effectors_DCA_and_Skyline_PRM_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 14 PDF" data-zh="Figure 14 矢量 PDF">Fig. 14 PDF</a>
         </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 14 · Primate sORF Birth, Catalytic Stoichiometry, DCA &amp; Skyline PRM (450-DPI)" data-zh="展开预览 Figure 14 · 灵长类 sORF 起源、催化化学计量、DCA 与 Skyline PRM（450-DPI）">Preview Figure 14 · Primate sORF Birth, Catalytic Stoichiometry, DCA &amp; Skyline PRM (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="14" onclick="openLightbox(this.querySelector('img').src, figs[14]?L(figs[14].en_t,figs[14].zh_t):'Figure 14', figs[14]?L(figs[14].en_d,figs[14].zh_d):'', 14)" aria-labelledby="lblFig14Trigger">
+          <span id="lblFig14Trigger" hidden data-en="Inspect Figure 14 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 14">Inspect Figure 14 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig14_Primate_sORF_Birth_Stoichiometric_RPPA_Effectors_DCA_and_Skyline_PRM_450DPI.png" alt="Figure 14: Primate sORF transcript-first birth and CRISPR essentiality, catalytic phospho-stoichiometry and SCD1/CLAUDIN7 effectors, Vickers–Elkin DCA, and Skyline scheduled PRM-MS" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod9CardTitle">
         <table class="data-table" id="mod9DynamicTable"></table>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+
+    <!-- MODULE 10 · FIGURE 15 -->
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod10CardTitle">Same-Donor 10,259-Loop Evolutionary Rewiring, Start-Codon & PCSK Maturation Grammar, Multivariable Stage/Grade Cox & Eisenberg/Boman/24-Step Turnkey SOP Studio</div>
-          <div class="card-desc" id="mod10CardDesc">87.4% Primate-rewired cross-organ feedback circuits & two-step receptor-to-cytosolic kinome relay (n = 15,991), canonical AUG/near-cognate '5+1' wobble rules & 45.5% PCSK/Furin prohormone cleavage, TNM-stage/grade-adjusted Cox & multi-ancestry 13-SEP parity, and 99.1% non-hemolytic Eisenberg receptor-ligand phase + 24-step bench-to-clinic SOP (Figure 15; Tables S14 & S14B).</div>
+          <h2 class="card-title" id="mod10CardTitle">Same-Donor 10,259-Loop Evolutionary Rewiring, Start-Codon &amp; PCSK Maturation Grammar, Multivariable Stage/Grade Cox &amp; Eisenberg/Boman/24-Step Turnkey SOP Studio</h2>
+          <div class="card-desc" id="mod10CardDesc">87.4% Primate-rewired cross-organ feedback circuits &amp; two-step receptor-to-cytosolic kinome relay (n = 15,991), canonical AUG/near-cognate '5+1' wobble rules &amp; 45.5% PCSK/Furin prohormone cleavage, TNM-stage/grade-adjusted Cox &amp; multi-ancestry parity, and 99.1% non-hemolytic Eisenberg receptor-ligand phase + 24-step bench-to-clinic SOP (Figure 15; Tables S14 &amp; S14B).</div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <select id="mod10ViewMode" class="f-ctrl" style="width:345px;" onchange="renderMod10NetworkSopBlock()">
-            <option value="sop_24">Pillar IV-B · 24-Step Turnkey Bench-to-Clinic Wet-Lab Calibration SOP</option>
-            <option value="dev_eisenberg">Pillar IV-A · Eisenberg Non-Hemolytic Phase, Boman & MHC-II De-Risking</option>
-            <option value="multivar_cox">Pillar III · Multivariable TNM-Stage/Grade Cox, mTORC1/SMAD3 & Multi-Ancestry</option>
-            <option value="loops_init">Pillars I & II · 10,259 Feedback Loops, Kinome Relay & AUG/PCSK Maturation</option>
+        <div class="actions">
+          <span id="lblMod10ViewMode" hidden data-en="Select Module 10 analytical pillar" data-zh="选择模块 10 分析支柱">Select Module 10 analytical pillar</span>
+          <select id="mod10ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod10ViewMode" onchange="renderMod10NetworkSopBlock()">
+            <option value="sop_24" data-en="Pillar IV-B · 24-Step Turnkey Bench-to-Clinic Wet-Lab Calibration SOP" data-zh="支柱 IV-B · 24 步全流程湿实验与临床转化标定 SOP">Pillar IV-B · 24-Step Turnkey Bench-to-Clinic Wet-Lab Calibration SOP</option>
+            <option value="dev_eisenberg" data-en="Pillar IV-A · Eisenberg Non-Hemolytic Phase, Boman &amp; MHC-II De-Risking" data-zh="支柱 IV-A · Eisenberg 非溶血相区、Boman 亲和性与 MHC-II 去风险">Pillar IV-A · Eisenberg Non-Hemolytic Phase, Boman &amp; MHC-II De-Risking</option>
+            <option value="multivar_cox" data-en="Pillar III · Multivariable TNM-Stage/Grade Cox, mTORC1/SMAD3 &amp; Multi-Ancestry" data-zh="支柱 III · TNM 分期/分级多变量 Cox、mTORC1/SMAD3 与跨族裔验证">Pillar III · Multivariable TNM-Stage/Grade Cox, mTORC1/SMAD3 &amp; Multi-Ancestry</option>
+            <option value="loops_init" data-en="Pillars I &amp; II · 10,259 Feedback Loops, Kinome Relay &amp; AUG/PCSK Maturation" data-zh="支柱 I 与 II · 10,259 反馈回路、激酶接力与 AUG/PCSK 成熟语法">Pillars I &amp; II · 10,259 Feedback Loops, Kinome Relay &amp; AUG/PCSK Maturation</option>
           </select>
-          <button class="btn btn-pri" onclick="downloadTurnkeySop24Csv()" id="btnSop24Csv">24-Step Wet-Lab SOP CSV</button>
+          <button type="button" class="btn-outline" onclick="downloadTurnkeySop24Csv()" id="btnSop24Csv" data-en="24-Step Wet-Lab SOP CSV" data-zh="导出 24 步湿实验 SOP 表">24-Step Wet-Lab SOP CSV</button>
+          <button type="button" class="btn-outline" data-fig-index="15" onclick="openLightbox(assetPath('figures/Fig15_Feedback_Network_Initiation_MultivarCox_and_Developability_450DPI.png'), figs[15]?L(figs[15].en_t,figs[15].zh_t):'Figure 15', figs[15]?L(figs[15].en_d,figs[15].zh_d):'', 15)" data-en="View Figure 15" data-zh="查看 Figure 15">View Figure 15</button>
+          <a class="btn-outline" href="./figures/Fig15_Feedback_Network_Initiation_MultivarCox_and_Developability_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 15 PDF" data-zh="Figure 15 矢量 PDF">Fig. 15 PDF</a>
         </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 15 · Feedback Rewiring, Start-Codon Grammar, Multivariable Cox &amp; Developability (450-DPI)" data-zh="展开预览 Figure 15 · 反馈回路重编程、起始密码子语法、多变量 Cox 与成药性（450-DPI）">Preview Figure 15 · Feedback Rewiring, Start-Codon Grammar, Multivariable Cox &amp; Developability (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="15" onclick="openLightbox(this.querySelector('img').src, figs[15]?L(figs[15].en_t,figs[15].zh_t):'Figure 15', figs[15]?L(figs[15].en_d,figs[15].zh_d):'', 15)" aria-labelledby="lblFig15Trigger">
+          <span id="lblFig15Trigger" hidden data-en="Inspect Figure 15 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 15">Inspect Figure 15 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig15_Feedback_Network_Initiation_MultivarCox_and_Developability_450DPI.png" alt="Figure 15: Same-donor 10,259-loop evolutionary rewiring, start-codon and PCSK maturation grammar, multivariable stage/grade-adjusted Cox survival, and Eisenberg/Boman developability" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod10CardTitle">
         <table class="data-table" id="mod10DynamicTable"></table>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+
+    <!-- MODULE 11 · FIGURE 16 -->
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod11CardTitle">Same-Donor Whole-Blood Leukocyte Firewall, 1.56M Cardiac Single-Cell Epicardial Adipose (EAT) Sender Niche, HF/MASH/IBD Clinical Drug-Target Coupling & 16-Pair Human/Mouse RT-qPCR Primer Studio</div>
+          <h2 class="card-title" id="mod11CardTitle">Same-Donor Whole-Blood Leukocyte Firewall, 1.56M Cardiac Single-Cell Epicardial Adipose (EAT) Sender Niche, HF/MASH/IBD Clinical Drug-Target Coupling &amp; 16-Pair Human/Mouse RT-qPCR Primer Studio</h2>
           <div class="card-desc" id="mod11CardDesc">92.5% Whole-Blood leukocyte orthogonality (|blood r| &lt; 0.20, 4.73× solid-organ ratio) &amp; 160 non-malignant normal parenchyma baselines, left-ventricular epicardial adipose tissue (EAT, 26.5%) #1 cardiac endocrine sender niche &amp; 50.0% multi-exon spliced Gold SEPs, clinical couplings to ADRB1/MYH6/SERCA2a, Resmetirom receptor THRB &amp; anti-TNF resistance triad OSM/OSMR/TREM1 (5-fold OOF AUC = 0.807), and 16-pair SantaLucia Tm-calibrated RT-qPCR atlas (Figure 16; Tables S15 &amp; S15B).</div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <select id="mod11ViewMode" class="f-ctrl" style="width:355px;" onchange="renderMod11FirewallEatQpcrBlock()">
-            <option value="qpcr_16">Pillar IV · 16-Pair Human Top-8 + Mouse (mm39) RT-qPCR Primer Atlas</option>
-            <option value="drug_targets">Pillar III · Clinical HF (ADRB1/SERCA2a), MASH (THRB) &amp; IBD Anti-TNF (OSM/TREM1)</option>
-            <option value="eat_splice">Pillar II · 1.56M Cardiac Single-Cell EAT Sender Niche &amp; Multi-Exon Splicing</option>
-            <option value="blood_normal">Pillar I · Whole-Blood Leukocyte Firewall (n=1,061) &amp; Normal Parenchyma Pairs</option>
+        <div class="actions">
+          <span id="lblMod11ViewMode" hidden data-en="Select Module 11 analytical pillar" data-zh="选择模块 11 分析支柱">Select Module 11 analytical pillar</span>
+          <select id="mod11ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod11ViewMode" onchange="renderMod11FirewallEatQpcrBlock()">
+            <option value="qpcr_16" data-en="Pillar IV · 16-Pair Human Top-8 + Mouse (mm39) RT-qPCR Primer Atlas" data-zh="支柱 IV · 16 对人源 Top-8 与小鼠（mm39）RT-qPCR 引物图谱">Pillar IV · 16-Pair Human Top-8 + Mouse (mm39) RT-qPCR Primer Atlas</option>
+            <option value="drug_targets" data-en="Pillar III · Clinical HF (ADRB1/SERCA2a), MASH (THRB) &amp; IBD Anti-TNF (OSM/TREM1)" data-zh="支柱 III · 心衰（ADRB1/SERCA2a）、MASH（THRB）与 IBD 抗 TNF 靶点">Pillar III · Clinical HF (ADRB1/SERCA2a), MASH (THRB) &amp; IBD Anti-TNF (OSM/TREM1)</option>
+            <option value="eat_splice" data-en="Pillar II · 1.56M Cardiac Single-Cell EAT Sender Niche &amp; Multi-Exon Splicing" data-zh="支柱 II · 156 万心脏单细胞心外膜脂肪发送生态位与多外显子剪接">Pillar II · 1.56M Cardiac Single-Cell EAT Sender Niche &amp; Multi-Exon Splicing</option>
+            <option value="blood_normal" data-en="Pillar I · Whole-Blood Leukocyte Firewall (n = 1,061) &amp; Normal Parenchyma Pairs" data-zh="支柱 I · 全血白细胞防火墙（n = 1,061）与正常实质组织配对">Pillar I · Whole-Blood Leukocyte Firewall (n = 1,061) &amp; Normal Parenchyma Pairs</option>
           </select>
-          <button class="btn btn-pri" onclick="downloadRtQpcr16Csv()" id="btnQpcr16Csv">16-Pair Human/Mouse qPCR CSV</button>
+          <button type="button" class="btn-outline" onclick="downloadRtQpcr16Csv()" id="btnQpcr16Csv" data-en="16-Pair Human/Mouse qPCR CSV" data-zh="导出 16 对人鼠 qPCR 引物表">16-Pair Human/Mouse qPCR CSV</button>
+          <button type="button" class="btn-outline" data-fig-index="16" onclick="openLightbox(assetPath('figures/Fig16_WholeBlood_Firewall_SingleCell_EAT_DrugTargets_and_qPCR_450DPI.png'), figs[16]?L(figs[16].en_t,figs[16].zh_t):'Figure 16', figs[16]?L(figs[16].en_d,figs[16].zh_d):'', 16)" data-en="View Figure 16" data-zh="查看 Figure 16">View Figure 16</button>
+          <a class="btn-outline" href="./figures/Fig16_WholeBlood_Firewall_SingleCell_EAT_DrugTargets_and_qPCR_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 16 PDF" data-zh="Figure 16 矢量 PDF">Fig. 16 PDF</a>
         </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 16 · Whole-Blood Firewall, Cardiac EAT Niche, Drug Targets &amp; RT-qPCR (450-DPI)" data-zh="展开预览 Figure 16 · 全血白细胞防火墙、心外膜脂肪生态位、临床靶点与 RT-qPCR（450-DPI）">Preview Figure 16 · Whole-Blood Firewall, Cardiac EAT Niche, Drug Targets &amp; RT-qPCR (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="16" onclick="openLightbox(this.querySelector('img').src, figs[16]?L(figs[16].en_t,figs[16].zh_t):'Figure 16', figs[16]?L(figs[16].en_d,figs[16].zh_d):'', 16)" aria-labelledby="lblFig16Trigger">
+          <span id="lblFig16Trigger" hidden data-en="Inspect Figure 16 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 16">Inspect Figure 16 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig16_WholeBlood_Firewall_SingleCell_EAT_DrugTargets_and_qPCR_450DPI.png" alt="Figure 16: Same-donor whole-blood leukocyte firewall, 1.56-million cardiac single-cell epicardial adipose sender niche, clinical HF/MASH/IBD drug-target couplings, and 16-pair RT-qPCR primer atlas" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod11CardTitle">
         <table class="data-table" id="mod11DynamicTable"></table>
       </div>
     </div>
-    <div class="card" style="margin-top:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+
+    <!-- MODULE 12 · FIGURE 17 -->
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod12CardTitle">14,976-Spot Post-MI Spatial Bipolarity, 7,303-Sample RPPA Hippo-YAP / NF-κB / FOXO3a / Caveolin-1 Triad, Dual-Organ PGC-1α / PINK1 / Ketone BDH1 &amp; 32-Item Order-Ready 96-Well Blueprint Studio (Milestone v2.0)</div>
-          <div class="card-desc" id="mod12CardDesc">61.2% Post-MI 10x Visium spatial polarization (IZ/BZ stress pole vs healthy-LV/EAT pole) &amp; LINC01405 CRISPRi translational control (P = 7.6e-16), RPPA NF-κB p65_pS536 suppression, Hippo-YAP / FOXO3A_pS318/321 antagonism &amp; Caveolin-1 endocytic coupling (P = 1.3e-75), dual-organ PGC-1α/PINK1/BDH1 &amp; prospective UC IV-steroid rescue (OOF AUC = 0.838) / CD deep ulcer (0.696), and 32-item vendor reconstitution &amp; 3-plate 96-well map (Figure 17; Tables S16 &amp; S16B).</div>
+          <h2 class="card-title" id="mod12CardTitle">14,976-Spot Post-MI Spatial Bipolarity, 7,303-Sample RPPA Hippo-YAP / NF-κB / FOXO3a / Caveolin-1 Triad, Dual-Organ PGC-1α / PINK1 / Ketone BDH1 &amp; 32-Item Order-Ready 96-Well Blueprint Studio</h2>
+          <div class="card-desc" id="mod12CardDesc">61.2% Post-MI 10x Visium spatial polarization (IZ/BZ stress pole vs. healthy-LV/EAT pole) &amp; LINC01405 CRISPRi translational control (P = 7.6 × 10⁻¹⁶), RPPA NF-κB p65_pS536 suppression, Hippo-YAP / FOXO3A_pS318/321 antagonism &amp; Caveolin-1 endocytic coupling (P = 1.3 × 10⁻⁷⁵), dual-organ PGC-1α/PINK1/BDH1 &amp; prospective UC IV-steroid rescue (OOF AUC = 0.838) / CD deep ulcer (0.696), and 32-item vendor reconstitution &amp; 3-plate 96-well map (Figure 17; Tables S16 &amp; S16B).</div>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <select id="mod12ViewMode" class="f-ctrl" style="width:360px;" onchange="renderMod12SpatialHippo96WellBlock()">
-            <option value="blueprint_32">Pillar IV · 32-Item Order-Ready Vendor Reconstitution &amp; 3-Plate 96-Well Map</option>
-            <option value="mito_prosp">Pillar III · Dual-Organ PGC-1α/PINK1/BDH1/Gal-3 &amp; Prospective IBD Triage</option>
-            <option value="rppa_triad">Pillar II · 7,303-Sample RPPA NF-κB p65, Hippo-YAP, FOXO3a &amp; Caveolin-1</option>
-            <option value="spatial_te">Pillar I · 14,976-Spot Post-MI Spatial Bipolarity, CRISPRi &amp; Pairwise TEvar</option>
+        <div class="actions">
+          <span id="lblMod12ViewMode" hidden data-en="Select Module 12 analytical pillar" data-zh="选择模块 12 分析支柱">Select Module 12 analytical pillar</span>
+          <select id="mod12ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod12ViewMode" onchange="renderMod12SpatialHippo96WellBlock()">
+            <option value="blueprint_32" data-en="Pillar IV · 32-Item Order-Ready Vendor Reconstitution &amp; 3-Plate 96-Well Map" data-zh="支柱 IV · 32 项试剂精确复溶与三板 96 孔实验排布蓝图">Pillar IV · 32-Item Order-Ready Vendor Reconstitution &amp; 3-Plate 96-Well Map</option>
+            <option value="mito_prosp" data-en="Pillar III · Dual-Organ PGC-1α/PINK1/BDH1/Gal-3 &amp; Prospective IBD Triage" data-zh="支柱 III · 双器官 PGC-1α/PINK1/BDH1/Gal-3 与前瞻性 IBD 分层">Pillar III · Dual-Organ PGC-1α/PINK1/BDH1/Gal-3 &amp; Prospective IBD Triage</option>
+            <option value="rppa_triad" data-en="Pillar II · 7,303-Sample RPPA NF-κB p65, Hippo-YAP, FOXO3a &amp; Caveolin-1" data-zh="支柱 II · 7,303 例 RPPA NF-κB p65、Hippo-YAP、FOXO3a 与 Caveolin-1">Pillar II · 7,303-Sample RPPA NF-κB p65, Hippo-YAP, FOXO3a &amp; Caveolin-1</option>
+            <option value="spatial_te" data-en="Pillar I · 14,976-Spot Post-MI Spatial Bipolarity, CRISPRi &amp; Pairwise TEvar" data-zh="支柱 I · 14,976 位点心梗空间双极化、CRISPRi 与跨物种 TEvar">Pillar I · 14,976-Spot Post-MI Spatial Bipolarity, CRISPRi &amp; Pairwise TEvar</option>
           </select>
-          <button class="btn btn-pri" onclick="downloadOrderReady96Well32Csv()" id="btnBlueprint32Csv">32-Item Vendor &amp; 96-Well CSV</button>
+          <button type="button" class="btn-outline" onclick="downloadOrderReady96Well32Csv()" id="btnBlueprint32Csv" data-en="32-Item Vendor &amp; 96-Well CSV" data-zh="导出 32 项订购与 96 孔排板表">32-Item Vendor &amp; 96-Well CSV</button>
+          <button type="button" class="btn-outline" data-fig-index="17" onclick="openLightbox(assetPath('figures/Fig17_SpatialIZBZ_HippoNFkBCav1_MitoKetoneProspective_and_96WellBlueprint_450DPI.png'), figs[17]?L(figs[17].en_t,figs[17].zh_t):'Figure 17', figs[17]?L(figs[17].en_d,figs[17].zh_d):'', 17)" data-en="View Figure 17" data-zh="查看 Figure 17">View Figure 17</button>
+          <a class="btn-outline" href="./figures/Fig17_SpatialIZBZ_HippoNFkBCav1_MitoKetoneProspective_and_96WellBlueprint_450DPI.pdf" target="_blank" rel="noopener" data-en="Fig. 17 PDF" data-zh="Figure 17 矢量 PDF">Fig. 17 PDF</a>
         </div>
       </div>
-      <div class="table-wrap" style="margin-top:10px;">
+      <details class="mod-fig-card">
+        <summary data-en="Preview Figure 17 · Post-MI Spatial Bipolarity, RPPA Signaling Triad &amp; 96-Well Blueprint (450-DPI)" data-zh="展开预览 Figure 17 · 心梗空间双极化、RPPA 信号三联轴与 96 孔排板蓝图（450-DPI）">Preview Figure 17 · Post-MI Spatial Bipolarity, RPPA Signaling Triad &amp; 96-Well Blueprint (450-DPI)</summary>
+        <button type="button" class="fig-trigger" data-fig-index="17" onclick="openLightbox(this.querySelector('img').src, figs[17]?L(figs[17].en_t,figs[17].zh_t):'Figure 17', figs[17]?L(figs[17].en_d,figs[17].zh_d):'', 17)" aria-labelledby="lblFig17Trigger">
+          <span id="lblFig17Trigger" hidden data-en="Inspect Figure 17 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 17">Inspect Figure 17 full resolution in lightbox</span>
+          <img loading="lazy" src="./figures/Fig17_SpatialIZBZ_HippoNFkBCav1_MitoKetoneProspective_and_96WellBlueprint_450DPI.png" alt="Figure 17: Post-MI 10x Visium spatial bipolarity, 7,303-sample RPPA Hippo-YAP, NF-κB, FOXO3a and Caveolin-1 triad, dual-organ PGC-1α/PINK1/BDH1 remodeling, and 32-item 96-well execution blueprint" />
+        </button>
+      </details>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="mod12CardTitle">
         <table class="data-table" id="mod12DynamicTable"></table>
       </div>
     </div>
-
-
-
   </section>
 
-  <!-- WS8 (v2.2.0): MODULE 14 · UKB-PPP 54,219-ADULT POPULATION PLASMA PROTEOME & pQTL ATLAS -->
-  <section id="view-plasma" class="advanced" hidden>
-    <div class="kpi-grid" id="mod14KpiGrid" style="margin-bottom:20px;margin-top:0;"></div>
+  <!-- MODULE 14 (v2.2.0): UKB-PPP 54,219-ADULT POPULATION PLASMA PROTEOME & pQTL ATLAS -->
+  <section id="view-plasma" class="advanced" hidden aria-labelledby="mod14FigTitle">
+    <div class="kpi-grid" id="mod14KpiGrid"></div>
 
-    <div class="card" style="margin-bottom:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod14FigTitle">Figure 18 · Multi-Cohort Population Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence &amp; UKB-PPP (n = 54,219) Coding-Firewall pQTL Atlas</div>
-          <div class="card-desc" id="mod14FigDesc">Computed directly from 13 landmark 2023–2026 plasma proteomics cohorts (40 SHA-256 verified files, 717.9 MB) and GENCODE v46 hg38. Click image to zoom.</div>
+          <h2 class="card-title" id="mod14FigTitle">Figure 18 · Multi-Cohort Population Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence &amp; UKB-PPP (n = 54,219) Coding-Firewall pQTL Atlas</h2>
+          <div class="card-desc" id="mod14FigDesc">Computed directly from 13 landmark 2023–2026 plasma proteomics cohorts (40 SHA-256 verified files, 717.9 MB) and GENCODE v46 hg38, documenting a 98.9%–100% affinity blind spot on Track-A SEPs (100% on Olink 3072 &amp; SomaScan 7K; 98.87% on Olink HT). Select figure to zoom.</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.pdf" target="_blank" rel="noopener">Vector PDF</a>
-          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.svg" target="_blank" rel="noopener">SVG</a>
-          <a class="btn-outline" href="./data/mod14_ukbppp_plasma_pqtl_v2_2.json" download="mod14_ukbppp_plasma_pqtl_v2_2.json">Module 14 JSON</a>
+        <div class="actions">
+          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.pdf" target="_blank" rel="noopener" data-en="Vector PDF" data-zh="矢量 PDF">Vector PDF</a>
+          <a class="btn-outline" href="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.svg" target="_blank" rel="noopener" data-en="Vector SVG" data-zh="矢量 SVG">Vector SVG</a>
+          <a class="btn-outline" href="./data/mod14_ukbppp_plasma_pqtl_v2_2.json" download="mod14_ukbppp_plasma_pqtl_v2_2.json" data-en="Module 14 JSON" data-zh="模块 14 JSON">Module 14 JSON</a>
         </div>
       </div>
-      <img loading="lazy" src="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png" alt="Figure 18" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
-    </div>
-
-    <div class="card" style="margin-bottom:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
-        <div>
-          <div class="card-title" id="mod14NetTitle">Interactive Human Genetic Causal Network · Tier-1 Isolated Gold Track-A Loci → UKB-PPP 54k Plasma Proteins → Clinical &amp; Drug Outcomes</div>
-          <div class="card-desc" id="mod14NetDesc">Click any Gold micropeptide locus on the left to open its full dossier modal. Edge color encodes trans-pQTL direction (red β &gt; 0, blue β &lt; 0).</div>
-        </div>
-      </div>
-      <div id="mod14CausalSvgWrap" style="margin-top:10px;overflow-x:auto;"></div>
+      <button type="button" class="fig-trigger" data-fig-index="18" onclick="openLightbox(this.querySelector('img').src, figs[18]?L(figs[18].en_t,figs[18].zh_t):'Figure 18', figs[18]?L(figs[18].en_d,figs[18].zh_d):'', 18)" aria-labelledby="lblFig18Trigger">
+        <span id="lblFig18Trigger" hidden data-en="Inspect Figure 18 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 18">Inspect Figure 18 full resolution in lightbox</span>
+        <img loading="lazy" src="./figures/Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png" alt="Figure 18: Multi-cohort population plasma proteome blind-spot audit, 10,000-permutation convergence, and UKB-PPP 54,219-adult coding-firewall pQTL atlas" />
+      </button>
     </div>
 
     <div class="card">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod14StudioTitle">Module 14 Interactive Explorer · Cross-Platform Blind Spot, Multi-Cohort Convergence &amp; Tier-1 Human pQTL Causal Bridges</div>
-          <div class="card-desc" id="mod14StudioDesc">Filter across all 4 forensic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="mod14ViewMode" class="f-ctrl" style="width:370px;" onchange="renderMod14PlasmaPqtlTab()">
-            <option value="tier1_pqtl">Pillar III · Tier-1 Isolated SEP pQTL Bridges (56)</option>
-            <option value="blindspot">Pillar I · Cross-Platform Blind-Spot Audit (7)</option>
-            <option value="convergence">Pillar II · 10,000-Perm Convergence &amp; Dual-Coding Hubs</option>
-            <option value="rare_exwas">Pillar IV · Track-B pQTLs &amp; Rare-Variant Collapsing</option>
-          </select>
-          <input id="mod14Search" class="f-ctrl" style="width:185px;" placeholder="LINC02987, GIP, ADGRG1..." oninput="renderMod14PlasmaPqtlTab()" />
-          <button class="btn-outline" onclick="downloadMod14Tier1Csv()" id="btnMod14Tier1Csv">Tier-1 pQTL CSV (56)</button>
-          <button class="btn-outline" onclick="downloadMod14ConvergentCsv()" id="btnMod14ConvCsv">Convergent Hubs CSV (50)</button>
+          <h2 class="card-title" id="mod14NetTitle">Interactive Human Genetic Association Network · Tier-1 Isolated Gold Track-A Loci → UKB-PPP 54k Plasma Proteins → Clinical &amp; Drug Outcomes</h2>
+          <div class="card-desc" id="mod14NetDesc">Select any Gold micropeptide locus on the left to open its full dossier modal. Edge color encodes trans-pQTL direction (warm crimson β &gt; 0, blue/teal β &lt; 0).</div>
         </div>
       </div>
-      <div id="mod14SubNote" style="margin-top:8px;font-size:12px;color:#475569;line-height:1.55;"></div>
-      <div class="table-wrap" style="margin-top:10px;max-height:540px;overflow-y:auto;">
+      <div id="mod14CausalSvgWrap" class="svg-scroll-wrap" tabindex="0" role="region" aria-labelledby="mod14NetTitle"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title" id="mod14StudioTitle">Module 14 Interactive Explorer · Cross-Platform Blind Spot, Multi-Cohort Convergence &amp; Tier-1 Human pQTL Genetic Bridges</h2>
+          <div class="card-desc" id="mod14StudioDesc">Filter across all 4 audited analytical pillars; select any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
+        </div>
+        <div class="actions">
+          <span id="lblMod14ViewMode" hidden data-en="Select Module 14 analytical pillar" data-zh="选择模块 14 分析支柱">Select Module 14 analytical pillar</span>
+          <select id="mod14ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod14ViewMode" onchange="renderMod14PlasmaPqtlTab()">
+            <option value="tier1_pqtl" data-en="Pillar III · Tier-1 Isolated SEP pQTL Bridges (56)" data-zh="支柱 III · Tier-1 孤立非编码微肽 pQTL 遗传关联桥（56）">Pillar III · Tier-1 Isolated SEP pQTL Bridges (56)</option>
+            <option value="blindspot" data-en="Pillar I · Cross-Platform Blind-Spot Audit (7)" data-zh="支柱 I · 跨平台血浆蛋白盲区审计（7）">Pillar I · Cross-Platform Blind-Spot Audit (7)</option>
+            <option value="convergence" data-en="Pillar II · 10,000-Permutation Convergence &amp; Dual-Coding Hubs" data-zh="支柱 II · 10,000 次置换跨队列汇聚与双编码核心蛋白">Pillar II · 10,000-Permutation Convergence &amp; Dual-Coding Hubs</option>
+            <option value="rare_exwas" data-en="Pillar IV · Track-B pQTLs &amp; Rare-Variant Collapsing" data-zh="支柱 IV · Track-B 双编码 pQTL 与罕见变异坍塌检验">Pillar IV · Track-B pQTLs &amp; Rare-Variant Collapsing</option>
+          </select>
+          <span id="lblMod14Search" hidden data-en="Filter Module 14 plasma proteome and pQTL records" data-zh="检索模块 14 血浆蛋白与 pQTL 记录">Filter Module 14 plasma proteome and pQTL records</span>
+          <input id="mod14Search" type="search" autocomplete="off" class="f-ctrl mod-search" aria-labelledby="lblMod14Search" placeholder="LINC02987, GIP, ADGRG1..." data-en-placeholder="LINC02987, GIP, ADGRG1..." data-zh-placeholder="检索 LINC02987、GIP、ADGRG1..." oninput="renderMod14PlasmaPqtlTab()" />
+          <button type="button" class="btn-outline" onclick="downloadMod14Tier1Csv()" id="btnMod14Tier1Csv" data-en="Tier-1 pQTL CSV (56)" data-zh="导出 Tier-1 pQTL CSV（56）">Tier-1 pQTL CSV (56)</button>
+          <button type="button" class="btn-outline" onclick="downloadMod14ConvergentCsv()" id="btnMod14ConvCsv" data-en="Convergent Hubs CSV (50)" data-zh="导出多域汇聚蛋白 CSV（50）">Convergent Hubs CSV (50)</button>
+        </div>
+      </div>
+      <div id="mod14SubNote" class="nar-note"></div>
+      <div class="table-wrap table-scroll" tabindex="0" role="region" aria-labelledby="mod14StudioTitle">
         <table class="data-table" id="mod14DynamicTable"></table>
       </div>
-      <div id="mod14ProvenanceFoot" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:#64748b;line-height:1.5;"></div>
+      <div id="mod14ProvenanceFoot" class="nar-note nar-provenance"></div>
     </div>
   </section>
 
-  <!-- WS9 (v2.3.0): MODULE 15 · ROT_EVOREGEN HUMAN ENCODE CHROMATIN LOCK × EVOCARDIOGI × UKB-PPP -->
-  <section id="view-evoregen" class="advanced" hidden>
-    <div class="kpi-grid" id="mod15KpiGrid" style="margin-bottom:20px;margin-top:0;"></div>
+  <!-- MODULE 15 (v2.3.0): CROSS-SPECIES REGENERATION (EVOREGEN) HUMAN ENCODE CHROMATIN LOCK × EVOCARDIOGI × UKB-PPP -->
+  <section id="view-evoregen" class="advanced" hidden aria-labelledby="mod15FigTitle">
+    <div class="kpi-grid" id="mod15KpiGrid"></div>
 
-    <div class="card" style="margin-bottom:20px;">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+    <div class="card">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod15FigTitle">Figure 19 · Three-Way Synthesis: ROT_EvoRegen Human ENCODE Fetal/Adult Chromatin Lock × EvoCardioGI-PepAtlas × UKB-PPP 54k pQTLs</div>
-          <div class="card-desc" id="mod15FigDesc">Computed from 46 human hg38 ENCODE Fetal vs. Adult DNase-seq BEDs (6 organs), 1,614 native hg38 PRC2 BivProm2 promoters &amp; 56 Tier-1 UKB-PPP pQTLs. Click image to zoom.</div>
+          <h2 class="card-title" id="mod15FigTitle">Figure 19 · Three-Way Synthesis: Cross-Species Regeneration (EvoRegen) Human ENCODE Fetal/Adult Chromatin Lock × EvoCardioGI-PepAtlas × UKB-PPP 54k pQTLs</h2>
+          <div class="card-desc" id="mod15FigDesc">Computed from 46 human hg38 ENCODE Fetal vs. Adult DNase-seq BEDs (6 organs), 1,614 native hg38 PRC2 BivProm2 promoters &amp; 56 Tier-1 UKB-PPP pQTLs. Select figure to zoom.</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.pdf" target="_blank" rel="noopener">Vector PDF</a>
-          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.svg" target="_blank" rel="noopener">SVG</a>
-          <a class="btn-outline" href="./data/mod15_evoregen_chromatin_v2_3.json" download="mod15_evoregen_chromatin_v2_3.json">Module 15 JSON</a>
+        <div class="actions">
+          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.pdf" target="_blank" rel="noopener" data-en="Vector PDF" data-zh="矢量 PDF">Vector PDF</a>
+          <a class="btn-outline" href="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.svg" target="_blank" rel="noopener" data-en="Vector SVG" data-zh="矢量 SVG">Vector SVG</a>
+          <a class="btn-outline" href="./data/mod15_evoregen_chromatin_v2_3.json" download="mod15_evoregen_chromatin_v2_3.json" data-en="Module 15 JSON" data-zh="模块 15 JSON">Module 15 JSON</a>
         </div>
       </div>
-      <img loading="lazy" src="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png" alt="Figure 19" style="width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox(this.src)" />
+      <button type="button" class="fig-trigger" data-fig-index="19" onclick="openLightbox(this.querySelector('img').src, figs[19]?L(figs[19].en_t,figs[19].zh_t):'Figure 19', figs[19]?L(figs[19].en_d,figs[19].zh_d):'', 19)" aria-labelledby="lblFig19Trigger">
+        <span id="lblFig19Trigger" hidden data-en="Inspect Figure 19 full resolution in lightbox" data-zh="在灯箱中全屏放大查看 Figure 19">Inspect Figure 19 full resolution in lightbox</span>
+        <img loading="lazy" src="./figures/Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png" alt="Figure 19: Three-way synthesis of human ENCODE fetal-to-adult chromatin lock, EvoCardioGI-PepAtlas secreted micropeptides, and UKB-PPP 54k pQTLs" />
+      </button>
     </div>
 
     <div class="card">
-      <div class="card-hdr" style="flex-wrap:wrap;gap:10px;">
+      <div class="card-hdr">
         <div>
-          <div class="card-title" id="mod15StudioTitle">Module 15 Interactive Explorer · Postnatal Heart-vs-Liver Chromatin Lock, PRC2 BivProm2 Orthogonality &amp; Three-Way Bridges</div>
-          <div class="card-desc" id="mod15StudioDesc">Switch across 4 audited epigenetic pillars; click any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
+          <h2 class="card-title" id="mod15StudioTitle">Module 15 Interactive Explorer · Postnatal Heart-vs-Liver Chromatin Lock, PRC2 BivProm2 Orthogonality &amp; Three-Way Bridges</h2>
+          <div class="card-desc" id="mod15StudioDesc">Switch across 4 audited epigenetic pillars; select any EvoCardioGI gene symbol to inspect its full micropeptide dossier.</div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="mod15ViewMode" class="f-ctrl" style="width:370px;" onchange="renderMod15EvoRegenTab()">
-            <option value="threeway">Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP (29)</option>
-            <option value="tier1_encode">Pillar III · Tier-1 pQTL SNPs in ENCODE DNase (56)</option>
-            <option value="chromatin_organs">Pillar I · 6-Organ Fetal vs. Adult Chromatin Table (18)</option>
-            <option value="bivprom2_perms">Pillar II · 10,000-Perm PRC2 BivProm2 &amp; AlphaGenome</option>
+        <div class="actions">
+          <span id="lblMod15ViewMode" hidden data-en="Select Module 15 epigenetic pillar" data-zh="选择模块 15 表观遗传支柱">Select Module 15 epigenetic pillar</span>
+          <select id="mod15ViewMode" class="f-ctrl mod-select" aria-labelledby="lblMod15ViewMode" onchange="renderMod15EvoRegenTab()">
+            <option value="threeway" data-en="Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP (29)" data-zh="支柱 IV · 罕见三维桥梁：PRC2 BivProm2 × 微肽 × 血浆（29）">Pillar IV · Rare Three-Way Bridges: BivProm2 × SEP (29)</option>
+            <option value="tier1_encode" data-en="Pillar III · Tier-1 pQTL SNPs in ENCODE DNase (56)" data-zh="支柱 III · Tier-1 pQTL 哨兵变异与 ENCODE DNase 峰（56）">Pillar III · Tier-1 pQTL SNPs in ENCODE DNase (56)</option>
+            <option value="chromatin_organs" data-en="Pillar I · 6-Organ Fetal vs. Adult Chromatin Table (18)" data-zh="支柱 I · 六器官胎期与成人期染色质动态表（18）">Pillar I · 6-Organ Fetal vs. Adult Chromatin Table (18)</option>
+            <option value="bivprom2_perms" data-en="Pillar II · 10,000-Permutation PRC2 BivProm2 &amp; AlphaGenome" data-zh="支柱 II · 10,000 次置换 PRC2 BivProm2 与 AlphaGenome 近邻">Pillar II · 10,000-Permutation PRC2 BivProm2 &amp; AlphaGenome</option>
           </select>
-          <input id="mod15Search" class="f-ctrl" style="width:185px;" placeholder="GAS1, PITX2, MEG3, SHD..." oninput="renderMod15EvoRegenTab()" />
-          <button class="btn-outline" onclick="downloadMod15ThreeWayCsv()" id="btnMod15ThreeWayCsv">Three-Way Bridges CSV (29)</button>
-          <button class="btn-outline" onclick="downloadMod15EncodePqtlCsv()" id="btnMod15EncodeCsv">ENCODE pQTL CSV (56)</button>
+          <span id="lblMod15Search" hidden data-en="Filter Module 15 chromatin and three-way bridge records" data-zh="检索模块 15 染色质动态与三维桥梁记录">Filter Module 15 chromatin and three-way bridge records</span>
+          <input id="mod15Search" type="search" autocomplete="off" class="f-ctrl mod-search" aria-labelledby="lblMod15Search" placeholder="GAS1, PITX2, MEG3, SHD..." data-en-placeholder="GAS1, PITX2, MEG3, SHD..." data-zh-placeholder="检索 GAS1、PITX2、MEG3、SHD..." oninput="renderMod15EvoRegenTab()" />
+          <button type="button" class="btn-outline" onclick="downloadMod15ThreeWayCsv()" id="btnMod15ThreeWayCsv" data-en="Three-Way Bridges CSV (29)" data-zh="导出三维桥梁 CSV（29）">Three-Way Bridges CSV (29)</button>
+          <button type="button" class="btn-outline" onclick="downloadMod15EncodePqtlCsv()" id="btnMod15EncodeCsv" data-en="ENCODE pQTL CSV (56)" data-zh="导出 ENCODE pQTL CSV（56）">ENCODE pQTL CSV (56)</button>
         </div>
       </div>
-      <div id="mod15SubNote" style="margin-top:8px;font-size:12px;color:#475569;line-height:1.55;"></div>
-      <div class="table-wrap" style="margin-top:10px;max-height:540px;overflow-y:auto;">
+      <div id="mod15SubNote" class="nar-note"></div>
+      <div class="table-wrap table-scroll" tabindex="0" role="region" aria-labelledby="mod15StudioTitle">
         <table class="data-table" id="mod15DynamicTable"></table>
       </div>
     </div>
-  </section></div></main>
+  </section>
+
+</div>
+</main>
 <footer></footer>
-<dialog id="detail"></dialog>
-<div role="status" id="toast"></div>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="./assets/atlas_data.js"></script>
 <script src="./assets/mod5_kinome_data.js"></script>
 <script src="./assets/mod6_convergence_rppa_data.js"></script>
@@ -347,4 +629,5 @@
 <script src="./assets/mod15_evoregen_chromatin_data.js"></script>
 <script src="analysis.js"></script>
 <script src="atlas.js"></script>
-</body></html>
+</body>
+</html>

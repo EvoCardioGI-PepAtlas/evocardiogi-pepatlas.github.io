@@ -1,34 +1,97 @@
-EvoCardioGI-PepAtlas Open-Science Dual Licensing Notice
-Copyright (c) 2026 EvoCardioGI-PepAtlas Research Team (Z. Yu et al.)
+EvoCardioGI-PepAtlas (v2.3.0) Open-Science Dual Licensing Notice
+Copyright (c) 2026 Zhangyi Yu and the EvoCardioGI-PepAtlas Research Team
 
 ================================================================================
-1. Web Portal Source Code & Analytical Scripts — MIT License
+1. Web Portal Source Code, Pipelines & Verification Suite — MIT License
 ================================================================================
+Applies to all source code, web application templates, stylesheets, client-side
+analytical routines, database build pipelines, offline packagers, regression
+tests, and CI/CD workflows in this repository, including:
+  - index.html, atlas.js, atlas.css, analysis.js, analysis.css
+  - rebuild.py, package_offline.py, checks.cjs
+  - _headers, .nojekyll, .github/workflows/*
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of the web server software, client-side predictor engine, and deployment scripts
-(index.html, .github/workflows/*, and JavaScript analytical routines), to deal
-in the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, subject to the following conditions:
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ================================================================================
-2. Curated Multi-Omics Atlas Tables, JSON API & Figures — CC BY 4.0
+2. Curated Multi-Omics Datasets, SQLite DB, JSON API & Figures — CC BY 4.0
 ================================================================================
-The curated EvoCardioGI-PepAtlas datasets (data/evocardiogi_atlas_v1.json,
-assets/atlas_data.js, assets/mod5_kinome_data.js) and publication figures
-(figures/Fig1..Fig8.png) are licensed under the Creative Commons Attribution 4.0
-International License (https://creativecommons.org/licenses/by/4.0/).
+Applies to all curated EvoCardioGI-PepAtlas v2.3.0 data products, relational
+database tables, JSON/JavaScript data bundles, and publication figures:
+  - Relational SQLite database: pepatlas.sqlite (17 tables and 2 views)
+  - Open JSON API bundles: data/evocardiogi_atlas_v1.json and
+    data/mod5_kinome_v1_1.json through data/mod15_evoregen_chromatin_v2_3.json
+    (all data/*.json files)
+  - Client-bundled JS data mirrors & visual assets: assets/atlas_data.js,
+    assets/mod5_kinome_data.js through assets/mod15_evoregen_chromatin_data.js,
+    assets/axis.jpg, assets/mark.svg
+  - Publication figures (20 plates):
+    figures/Graphical_Abstract_EvoCardioGI_PepAtlas_450DPI.png and
+    figures/Fig1 through figures/Fig19 (all PNG, vector PDF, and SVG formats)
 
-Upstream Data Attribution Note:
-Integrated third-party annotations retain their respective upstream terms,
-including GTEx v8 public portal data, GENCODE Phase 1/2 Ribo-seq catalogs,
-Ruiz-Orera et al. (Nature Cardiovascular Research 2024), TransCODE Consortium
-(Nature 2026), and AlphaFold Kinome structural annotations (CC BY-NC 4.0,
-Google DeepMind / Francis Crick Institute / EMBL-EBI).
+These curated datasets and figures are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+  https://creativecommons.org/licenses/by/4.0/
+
+When redistributing or deriving works from these datasets or figures, please
+retain this LICENSE notice and CITATION.cff, provide appropriate attribution
+(Zenodo v2.3.0 DOI: 10.5281/zenodo.25233980; Concept DOI:
+10.5281/zenodo.25224068), and indicate if modifications were made.
+
+================================================================================
+3. Upstream Public Resource Attributions & Third-Party License Terms
+================================================================================
+Integrated annotations and summary statistics derived from public third-party
+resources remain subject to their respective original licenses and data use
+policies:
+
+- GTEx v8 (Genotype-Tissue Expression Project):
+  Public portal expression and paired-donor summary statistics across 54 tissues
+  and 14 target organs (dbGaP phs000424 / GTEx Portal data use terms).
+- TCGA PanCanAtlas:
+  RPPA phospho-proteomics and clinical survival summary cohorts via NCI GDC /
+  TCGA PanCanAtlas public access policies.
+- UKB-PPP & 13 Population Plasma Proteomics Cohorts (Module 14, 2023-2026):
+  Summary statistics from Sun et al. (UKB-PPP, Nature 2023), Eldjarn et al.
+  (deCODE, Nature 2023), Dhindsa et al. (Nature 2023), Oh et al. (Nature 2023;
+  Nat Med 2025), Argentieri et al. (Nat Med 2024), Carrasco-Zanini et al.
+  (Nat Med 2024), Shah et al. (Nat Commun 2024), Maretty et al. (Nat Med 2025),
+  Feng et al. (Nat Commun 2025), Wang et al. (Nat Aging 2026), Ding et al.
+  (Nat Med 2026), and Kjaergaard et al. (Nat Metab 2026).
+- ENCODE Project (Module 15):
+  46 human GRCh38/hg38 Fetal and Adult DNase-seq chromatin accessibility tracks
+  across 6 organs under the ENCODE Consortium Data Use Policy.
+- GENCODE v45/v46 & Ribo-seq Microprotein Reference Catalogs:
+  GENCODE human gene/transcript reference catalogs (v45/v46 hg38) and Phase 1/2
+  translated sORF catalogs, including Ruiz-Orera et al. (Nature Cardiovascular
+  Research 2024, DOI: 10.1038/s44161-024-00544-7) and Deutsch et al. / TransCODE
+  Consortium (Nature 2026, DOI: 10.1038/s41586-026-10459-x).
+- AlphaFold DB & AlphaFold Kinome (IMPORTANT NON-COMMERCIAL CAVEAT):
+  Structural and Ser/Thr kinome substrate annotations incorporate public
+  AlphaFold DB (CC BY 4.0, Google DeepMind / EMBL-EBI) and AlphaFold Kinome
+  datasets (Google DeepMind / Francis Crick Institute / EMBL-EBI), which carry
+  Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0) terms. Any
+  downstream commercial reuse of AlphaFold Kinome-derived annotations in
+  Module 5 or related figures remains subject to those upstream CC BY-NC 4.0
+  restrictions.
+- Cardiac Single-Cell, Spatial & Regeneration-Lock References:
+  Integrated human cardiac scRNA/snRNA-seq (1.56M cells), spatial Visium
+  (14,976 spots), EvoRegen / PRC2 BivProm2 cross-species regeneration chromatin lock
+  references, and Liu, Yu et al. (Science Advances 2025,
+  DOI: 10.1126/sciadv.adz4847).

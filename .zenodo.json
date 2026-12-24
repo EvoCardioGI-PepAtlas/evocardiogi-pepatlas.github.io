@@ -1,34 +1,60 @@
 {
-  "title": "EvoCardioGI-PepAtlas (v2.3.0): Bidirectional Secreted Micropeptide Atlas, UKB-PPP 54k Plasma pQTL Resource & ROT_EvoRegen Human Chromatin Lock Synthesis",
+  "title": "EvoCardioGI-PepAtlas (v2.3.0): Bidirectional Secreted Micropeptide Atlas, UKB-PPP 54k Plasma pQTL Resource & EvoRegen Human Chromatin Lock Synthesis",
   "version": "2.3.0",
   "upload_type": "dataset",
   "publication_date": "2026-12-15",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "Official modular zero-backend web portal (https://evocardiogi-pepatlas.github.io/) with interactive SVG cross-organ signaling flow & human causal pQTL network visualizers, normalized relational SQLite database (pepatlas.sqlite, 17 tables and 2 views), open multi-omics JSON APIs (mod6–mod15), 20 publication figures (450-DPI PNG, vector PDF and SVG), Module 14 integrating 13 landmark 2023–2026 population plasma proteomics cohorts (UKB-PPP n=54,219, deCODE, Kjærgaard 2026, Maretty 2025, Oh/Wang/Ding/Argentieri aging clocks) with 56 coding-firewall Tier-1 pQTLs, and Module 15 synthesizing 46 human hg38 ENCODE Fetal vs Adult DNase chromatin tracks and 1,614 PRC2 BivProm2 regeneration-lock promoters.",
+  "description": "EvoCardioGI-PepAtlas v2.3.0 is an open-access, zero-backend interactive web server and relational multi-omics database (Modules 1-15; canonical portal https://evocardiogi-pepatlas.github.io/ and synchronized mirror https://yuzy1996.github.io/EvoCardioGI-PepAtlas/) cataloging bidirectional non-canonical secreted micropeptides across the human heart-digestive-liver axis. From 28,540 translated human and non-human primate non-canonical sORFs, four-gate secretome triage defines 1,554 soluble secreted micropeptides across 1,258 representative hosts (362 Track-A non-coding sORFs across 265 hosts; 16 MS-confirmed peptidein ORFs across 13 hosts; 111 directional Gold endocrine leads—49 Cardio-SEPs and 62 Entero/Hepato-SEPs—across 110 unique hosts, with ENSG00000247934 overlapping both directions). The archive ships a normalized 17-table (2-view) SQLite database (pepatlas.sqlite), open JSON APIs (evocardiogi_atlas_v1.json and mod5-mod15), interactive SVG cross-organ flow and pQTL network visualizers, 20 publication figures (Graphical Abstract and Fig1-Fig19 in 450-DPI PNG, vector PDF, and SVG), Module 14 integrating 13 landmark 2023-2026 population plasma proteomics cohorts (UKB-PPP n=54,219, deCODE, Kjaergaard 2026, Maretty 2025, Oh/Wang/Ding/Argentieri aging clocks) with 56 isolated Tier-1 coding-firewall candidate pQTL bridges, and Module 15 synthesizing 46 human hg38 ENCODE Fetal vs Adult DNase-seq chromatin tracks, 1,614 PRC2 BivProm2 regeneration-lock promoters, and 29 three-way chromatin-plasma bridges. Source code is dual-licensed under MIT and curated data/figures under CC BY 4.0 (upstream dataset terms apply).",
   "creators": [
     {
-      "name": "Yu, Z.",
-      "affiliation": "EvoCardioGI-PepAtlas Research Team"
+      "name": "Yu, Zhangyi",
+      "affiliation": "Department of Cardiology, Zhongnan Hospital of Wuhan University, Medical Research Institute, Frontier Science Center for Immunology and Metabolism, Wuhan University, Wuhan 430071, China",
+      "orcid": "0009-0009-6697-2279"
     }
   ],
   "keywords": [
     "non-canonical micropeptide",
+    "small open reading frame",
     "sORF",
+    "ribosome profiling",
     "Ribo-seq",
     "heart-gut-liver axis",
     "primate evolution",
     "AlphaFold Kinome",
     "FAM20C",
+    "inter-organ crosstalk",
     "cardiovascular-digestive crosstalk",
     "plasma proteomics",
     "UKB-PPP",
     "pQTL",
     "Olink Explore",
     "SomaScan",
-    "Mag-Net EV proteomics"
+    "Mag-Net EV proteomics",
+    "ENCODE",
+    "DNase-seq",
+    "chromatin accessibility",
+    "PRC2",
+    "BivProm2",
+    "cardiac regeneration",
+    "SQLite"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://evocardiogi-pepatlas.github.io/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://yuzy1996.github.io/EvoCardioGI-PepAtlas/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
     {
       "identifier": "10.1038/s44161-024-00544-7",
       "relation": "cites",
