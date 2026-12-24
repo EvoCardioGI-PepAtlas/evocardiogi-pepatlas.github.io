@@ -2306,13 +2306,15 @@ function renderMod12SpatialHippo96WellBlock() {
 const figs = [
   {
     fn: 'Graphical_Abstract_EvoCardioGI_PepAtlas_450DPI.png',
-    en_t: 'Graphical Abstract · Four-Module Overview of the Human Heart–Gut–Liver Secreted Micropeptide Atlas (Core v1.2 Architecture)',
-    en_d: 'Synthesizes 28,540→1,554→111 directional Gold assignments (110 unique Gold hosts: 49 Dir-A + 62 Dir-B, 1 bidirectional overlap ENSG00000247934) via 4-gate secretome triage (1), 919-donor 14-organ bidirectional circuitry (2), primate messengers converging onto conserved kinase switches & triple-matched RPPA PFI survival (HR = 1.62, n = 1,220 RPPA; full RNA survival cohort n = 1,737; 3), and core web server & XGBoost transfer (4; extended in v2.2–v2.3 with Modules 14–15, Figs. 18–19).',
-    zh_t: 'Graphical Abstract · 人类「心脏–胃肠肝」分泌微肽与激酶开关图谱四模块总览（核心 v1.2 架构）',
-    zh_d: '四模块浓缩呈现 28,540→1,554→111 项定向 Gold 分配（110 个唯一 Gold 宿主：49 心源 + 62 胃肠肝源，1 个双向重叠 ENSG00000247934）四重外泌筛选（1）、919 位同供体 14 器官双向网络（2）、灵长类微肽汇聚保守激酶开关及三组学配对 RPPA PFI 生存验证（HR = 1.62，n = 1,220 RPPA；全 RNA 队列 n = 1,737；3）与交互服务器及跨器官 XGBoost 迁移（4；v2.2–v2.3 已扩展至模块 14–15，见 Figs. 18–19）。'
+    pdf: true,
+    en_t: 'Graphical Abstract · Four-Module Overview of the Human Heart–Gut–Liver Secreted Micropeptide Atlas (v2.3.0 NAR Edition)',
+    en_d: 'Synthesizes 28,540→1,554→111 directional Gold assignments (110 unique Gold hosts: 49 Dir-A + 62 Dir-B, 1 bidirectional overlap ENSG00000247934) via 4-gate secretome triage (1), 919-donor 14-organ bidirectional circuitry (2), primate Gold messengers (OR = 352.7, P = 7.1 × 10⁻⁶⁹) converging onto conserved kinase switches & triple-matched RPPA PFI survival (HR = 1.62, n = 1,220 RPPA; full RNA survival cohort n = 1,737; 3), and cross-organ XGBoost transfer + v2.3.0 bilingual portal covering Modules 1–15, UKB-PPP 54k pQTLs & ENCODE Chromatin Lock (4).',
+    zh_t: 'Graphical Abstract · 人类「心脏–胃肠肝」分泌微肽与激酶开关图谱四模块总览（v2.3.0 NAR 精修版）',
+    zh_d: '四模块浓缩呈现 28,540→1,554→111 项定向 Gold 分配（110 个唯一 Gold 宿主：49 心源 + 62 胃肠肝源，1 个双向重叠 ENSG00000247934）四重外泌筛选（1）、919 位同供体 14 器官双向网络（2）、灵长类 Gold 微肽（OR = 352.7，P = 7.1 × 10⁻⁶⁹）汇聚保守激酶开关及三组学配对 RPPA PFI 生存验证（HR = 1.62，n = 1,220 RPPA；全 RNA 队列 n = 1,737；3）与跨器官 XGBoost 迁移及 v2.3.0 双语门户（模块 1–15、UKB-PPP 54k pQTL 与 ENCODE 染色质锁；4）。'
   },
   {
     fn: 'Fig1_PanHuman_Primate_sORF_Secretome_Funnel.png',
+    pdf: true,
     en_t: 'Figure 1 · Pan-Human & Primate sORF Four-Gate Biophysical Secretome Funnel & Evolutionary Tiers',
     en_d: 'Six-stage funnel transitioning from sORFs (28,540→12,436→1,554→362 Track-A sORFs) to unique Track-A host genes (265 unique hosts→190 GTEx-coupled→110 unique Gold; a), Track-A vs. 97.6%-conserved Track-B (969/993) evolutionary control (b), 8-aa N-terminal Kyte–Doolittle hydropathy (KD8; c), and overlapping Ribo-seq/MS evidence across n = 1,554 soluble SEPs including 16 MS peptidein ORFs (13 unique hosts; d).',
     zh_t: 'Figure 1 · 人类与灵长类非经典微肽四重生物物理外泌漏斗与演化分层',
@@ -2320,6 +2322,7 @@ const figs = [
   },
   {
     fn: 'Fig2_GTEx14Organ_Bidirectional_PartialCorr_Atlas.png',
+    pdf: true,
     en_t: 'Figure 2 · Same-Donor 14-Organ 4-Covariate-Residualized Bidirectional Partial Correlation Atlas (n = 919)',
     en_d: '4 cardiovascular × 9 digestive/hepatic organ density matrix (Whole Blood excluded as circulating reference; 1,061 significant Track-A associations = 644 Dir-A + 417 Dir-B at BH-FDR < 0.05; a), Direction A volcano (b), Direction B volcano (c), and paired ileal HOTAIRM1 → LV NR4A3 regression (n = 102 paired donors, Spearman r = +0.419, BH-FDR = 2.86 × 10⁻³; d).',
     zh_t: 'Figure 2 · GTEx v8 14 器官同供体（n = 919）四协变量残差化双向偏相关图谱',
@@ -2327,10 +2330,11 @@ const figs = [
   },
   {
     fn: 'Fig3_54Tissue_Specificity_and_Coupled_Feedback_Loops.png',
+    pdf: true,
     en_t: 'Figure 3 · 54-Tissue Yanai τ Endocrine Specificity Quadrants & 10,259 Coupled Feedback Loops',
-    en_d: 'Organ dominance vs. 54-tissue Yanai τ ≥ 0.35 isolating 49 Gold Cardio-SEPs and 62 Gold Entero/Hepato-SEPs (110 unique hosts; 1 bidirectional overlap; a), top coupled loops ordered by partial Spearman P across Heart AA × Colon Sigmoid (AA–Col) and Liver (AA–Liver) (full IDs: ENSG00000233461, CCDC144NL-AS1, ENSG00000260978; note ENSG00000260978 ⇄ CASC19 is an inverse loop r = −0.434, FDR = 4.49 × 10⁻⁸ clipped by the positive axis; b), and 14-organ row-z-scored log₂(TPM + 1) expression heatmap of 16 lead Gold SEPs (8 Cardio, 8 Entero/Hepato; c).',
+    en_d: 'Organ dominance vs. 54-tissue Yanai τ ≥ 0.35 isolating 49 Gold Cardio-SEPs and 62 Gold Entero/Hepato-SEPs (110 unique hosts; 1 bidirectional overlap; a), top coupled loops ordered by signed partial Spearman r across Heart AA × Colon Sigmoid (AA–Col) and Liver (AA–Liv) including inverse loop ENSG00000260978 ⇄ CASC19 (r = −0.434, BH-FDR = 4.49 × 10⁻⁸; b), and 14-organ row-z-scored log₂(TPM + 1) expression heatmap of 16 lead Gold SEPs (8 Cardio, 8 Entero/Hepato; c).',
     zh_t: 'Figure 3 · 54 组织内分泌特异度象限、10,259 条双向互馈环路与 14 器官表达热图',
-    zh_d: '器官优势比与 Yanai τ ≥ 0.35 分离 49 个心源与 62 个胃肠肝源 Gold 级微肽（110 个唯一宿主，1 个双向重叠；a）、按偏相关 P 值排序的核心互馈环路（完整编号 ENSG00000233461、CCDC144NL-AS1、ENSG00000260978；注 ENSG00000260978 ⇄ CASC19 为负向互馈 r = −0.434，FDR = 4.49 × 10⁻⁸，原图正向横轴将其裁切；b）及 16 个核心 Gold 微肽（8 心源、8 胃肠肝源）的 14 器官行 z 标准化 log₂(TPM + 1) 热图（c）。'
+    zh_d: '器官优势比与 Yanai τ ≥ 0.35 分离 49 个心源与 62 个胃肠肝源 Gold 级微肽（110 个唯一宿主，1 个双向重叠；a）、按同供体偏相关 r 排序的核心互馈环路，完整呈现负向互馈环 ENSG00000260978 ⇄ CASC19（r = −0.434，BH-FDR = 4.49 × 10⁻⁸；b）及 16 个核心 Gold 微肽（8 心源、8 胃肠肝源）的 14 器官行 z 标准化 log₂(TPM + 1) 热图（c）。'
   },
   {
     fn: 'Fig4_MultiCohort_Clinical_and_RiboSeq_Validation.png',
@@ -2341,17 +2345,19 @@ const figs = [
   },
   {
     fn: 'Fig5_SingleCell_156M_and_Spatial_Visium_Niche_Atlas.png',
+    pdf: true,
     en_t: 'Figure 5 · Cellular Origins Across 1.56M Human Cardiac Single Cells & 14,976 Post-MI 10x Visium Spots',
-    en_d: '8-lineage cardiac single-cell dot plot (a), 6-lineage cardiac z-enrichment heatmap (Cardiomyocyte, Fibroblast, Endothelial, Myeloid, Pericyte, Adipocyte; note: Panel b row order in the static raster is inverted top-to-bottom relative to aligned Panels a/c pending image regeneration; b), and post-MI border/ischemic vs. control Visium spatial remodeling (c).',
+    en_d: '8-lineage cardiac single-cell dot plot with dot-size and log₁₀ CP10K legends (a), row-aligned 6-lineage cardiac z-enrichment heatmap (Cardiomyocyte, Fibroblast, Endothelial, Myeloid, Pericyte, Adipocyte; strictly aligned top-to-bottom across a–c; b), and post-MI ischemic/border zone (IZ/BZ) vs. healthy control LV Visium spatial remodeling (c).',
     zh_t: 'Figure 5 · 155.9 万人类心脏单细胞谱系溯源与 14,976 位点心梗 10x Visium 空间微环境',
-    zh_d: '八大心脏细胞谱系富集点图（a）、六大心脏细胞谱系 z 富集热图（心肌、成纤维、内皮、髓系、周细胞、脂肪细胞；注：静态图中 Panel b 行序相对 Panel a/c 上下倒置，精确数据见数据库表；b）及心梗缺血边界区对比健康左室空间表达重塑（c）。'
+    zh_d: '带点大小与 log₁₀ CP10K 标尺图例的八大心脏细胞谱系点图（a）、与 a/c 逐行严格对齐的六大心脏细胞谱系 z 富集热图（心肌、成纤维、内皮、髓系、周细胞、脂肪细胞；b）及心梗缺血边界区（IZ/BZ）对比健康左室 10x Visium 空间重塑（c）。'
   },
   {
     fn: 'Fig6_Lead_Micropeptide_Hydropathy_and_WetLab_Blueprints.png',
-    en_t: 'Figure 6 · Signal-Peptide Cleavage Hydropathy Maps of MS Peptideins & Wet-Lab Construct Blueprint',
-    en_d: '5-residue Kyte–Doolittle cleavage profiles (dashed SP h-core reference ~1.5) of ZBTB11-AS1 (88→74 aa; a) and PPP1R14B-AS1 (49→22 aa, TWS↓AG; b), 1.3–10.9 kDa Gold mature MW solubility window (c), and 4-construct uncoupling stack (Kozak-WT, Kozak-ΔATG, Kozak-ΔSP, HPLC synthetic; see Fig. 11 and Validation Studio for the expanded dual-tier "5+1" matrix; d).',
-    zh_t: 'Figure 6 · 质谱确证微肽信号肽切割疏水曲线与四构建体解耦蓝图',
-    zh_d: 'ZBTB11-AS1（88→74 aa；a）与 PPP1R14B-AS1（49→22 aa，TWS↓AG；b）的 5 残基 Kyte–Doolittle 疏水切割曲线（虚线示 ~1.5 疏水核参考阈值）、1.3–10.9 kDa Gold 成熟肽理化溶解度窗口（c）及四构建体单层级解耦示意（Kozak-WT/ΔATG/ΔSP 与合成肽；扩展双层级「5+1」真值矩阵见 Fig. 11 与实验验证台；d）。'
+    pdf: true,
+    en_t: 'Figure 6 · Signal-Peptide Cleavage Hydropathy Maps of MS Peptideins & Dual-Tier 5-Arm Wet-Lab Blueprint',
+    en_d: '5-residue and 19-residue Kyte–Doolittle hydropathy profiles (dashed KD₁₉ = 1.60 TM gate) of ZBTB11-AS1 (88→74 aa, VRR↓LD; a) and PPP1R14B-AS1 (49→22 aa, TWS↓AG; b), 1.3–10.9 kDa Gold mature MW & 12–99 aa length solubility window (c), and dual-tier 5-arm RNA/peptide uncoupling matrix (Arms 1–5 incl. FL-ΔATG & SLiM-Mut) plus Orbitrap ¹³C/¹⁵N-AQUA plasma PRM-MS validation (d).',
+    zh_t: 'Figure 6 · 质谱确证微肽信号肽切割疏水曲线与双层级五臂湿实验解耦蓝图',
+    zh_d: 'ZBTB11-AS1（88→74 aa，VRR↓LD；a）与 PPP1R14B-AS1（49→22 aa，TWS↓AG；b）的 5/19 残基 Kyte–Doolittle 疏水曲线（虚线示 KD₁₉ = 1.60 跨膜阈值）、1.3–10.9 kDa（12–99 aa）Gold 成熟肽溶解度窗口（c）及双层级五臂 RNA/微肽解耦矩阵（含 FL-ΔATG 与 SLiM-Mut）与 Orbitrap ¹³C/¹⁵N-AQUA 血浆 PRM-MS 质谱方案（d）。'
   },
   {
     fn: 'Fig7_MultiCohort_Clinical_Diagnostics_and_Multimorbidity.png',
@@ -2362,6 +2368,7 @@ const figs = [
   },
   {
     fn: 'Fig8_AlphaFold_Kinome_372SerThr_Signaling_and_Motif_Atlas.png',
+    pdf: true,
     en_t: 'Figure 8 · AlphaFold Kinome SLiMs, Extracellular FAM20C Switches & 15,991 Sobel Mediation Triads',
     en_d: 'FAM20C S-x-E/D (16.4%), MAPK D-motif (18.2%) & CDK RxL (21.8%) maps (a), 15,991 kinase family triads across 377 GTEx-expressed kinases (398 curated → 377 expressed → 372 catalytic Ser/Thr; b, c), and featured esophageal mucosa VPS9D1-AS1 → cardiac LV FAM20C → NR4A3 senescence score mediation triad (n = 292 paired donors, Sobel Z = +5.50, 75.2% mediated, BH-FDR = 4.91 × 10⁻⁵; d).',
     zh_t: 'Figure 8 · AlphaFold Kinome 激酶识别基序、FAM20C 胞外磷酸化开关与 15,991 条中介三元组',
@@ -2369,6 +2376,7 @@ const figs = [
   },
   {
     fn: 'Fig9_Evolutionary_Asymmetry_Functional_Convergence_and_CrossStress_ML.png',
+    pdf: true,
     en_t: 'Figure 9 · Phylostratigraphic Asymmetry (Track-A OR = 270.2; Gold OR = 352.7), 643.4× Convergence & Cross-Stress XGBoost',
     en_d: 'Primate Track-A hosts (74.3%, 197/265; OR = 270.2, P = 2.4 × 10⁻⁹⁹) and Gold SEPs (79.1%, 87/110; OR = 352.7, P = 7.1 × 10⁻⁶⁹) vs. 98.9% conserved kinases (373/377) & 97.6% conserved Track-B control (969/993; a), 10,000-permutation Lin BMA convergence (b, P = 0.035), top 8 of 15 organ pairs from the 643.4× UpSet Jaccard analysis (c), and illustrative cross-organ XGBoost transfers plus 6-cohort 5-fold CV (peak AUC = 0.952; full 36 pairs in Module 6 table; d).',
     zh_t: 'Figure 9 · 演化地层不对称（Track-A OR = 270.2；Gold OR = 352.7）、643.4 倍功能语义趋同与跨器官 XGBoost 迁移',
@@ -2383,10 +2391,11 @@ const figs = [
   },
   {
     fn: 'Fig11_Database_Architecture_and_DualTier_Uncoupling_450DPI.png',
-    en_t: 'Figure 11 · Foundational Database Architecture, Zero-Backend SPA & Dual-Tier "5+1" Transmembrane/PRM Pipeline',
-    en_d: 'Foundational v1.x conceptual SQLite/JSON schema (a), bilingual zero-upload SPA & RAM scanner (b), and dual-tier "5+1" truth matrix + BS³/MST & 4 °C/37 °C endocytic + 30-kDa plasma ¹³C/¹⁵N PRM-MS pipeline (c). Note: The current v2.3.0 release ships normalized pepatlas.sqlite (17 tables, 2 views), 10 routes, and Modules 14–15 (Figs. 18–19).',
-    zh_t: 'Figure 11 · 数据库基础架构、零后端双语 SPA 与双层级「5+1」跨膜/血浆 PRM-MS 流水线',
-    zh_d: '基础 v1.x 概念关系表与 JSON 引擎架构（a）、零上传双语 SPA 与浏览器 RAM 扫描器（b）及双层级「5+1」真值矩阵 + BS³/MST 与 4 °C/37 °C 内吞 + 30-kDa 血浆 ¹³C/¹⁵N PRM-MS 闭环（c）。注：当前 v2.3.0 正式版已升级为 17 表 2 视图规范化 pepatlas.sqlite、10 个交互路由及模块 14–15（见 Figs. 18–19）。'
+    pdf: true,
+    en_t: 'Figure 11 · v2.3.0 Normalized SQLite/JSON Database Architecture, Zero-Backend SPA & Dual-Tier "5+1" PRM-MS Pipeline',
+    en_d: 'Normalized v2.3.0 NAR Edition relational SQLite engine (pepatlas.sqlite: 17 tables, 2 SQL views, 23 indexes, user_version = 230) & 12 strict RFC-8259 JSON bundles (a), zero-backend bilingual 10-view SPA, browser-RAM sequence scanner & Zenodo DOI 10.5281/zenodo.25233980 FAIR archive (b), and falsifiable dual-tier "5+1" RNA/peptide uncoupling matrix + BS³/MST & 4 °C/37 °C endocytic + 30-kDa plasma ¹³C/¹⁵N PRM-MS pipeline (c).',
+    zh_t: 'Figure 11 · v2.3.0 规范化 SQLite/JSON 数据库架构、零后端双语 SPA 与双层级「5+1」血浆 PRM-MS 流水线',
+    zh_d: 'v2.3.0 NAR 版规范化关系数据库引擎（pepatlas.sqlite：17 表、2 视图、23 索引、user_version = 230）与 12 套严格 JSON 接口（a）、零后端双语 10 视图 SPA、浏览器内存扫描器与 Zenodo DOI 10.5281/zenodo.25233980 归档（b）及可证伪双层级「5+1」RNA/微肽解耦真值矩阵 + BS³/MST 与 4 °C/37 °C 内吞 + 30-kDa 血浆 ¹³C/¹⁵N PRM-MS 闭环（c）。'
   },
   {
     fn: 'Fig12_CellDeconfounded_Causal_Specificity_and_Antagonistic_Balance_450DPI.png',
@@ -2400,9 +2409,9 @@ const figs = [
     fn: 'Fig13_Primate_Translational_Ontogeny_RPPA_Epistasis_and_PRM_Biophysics_450DPI.png',
     pdf: true,
     en_t: 'Figure 13 · Primate Cardiomyocyte Ribo-seq Ontogeny, Pan-Human 7,303-Sample RPPA Specificity & 2×2 Epistasis, NAS/UC Dissection & Orbitrap ¹³C/¹⁵N-AQUA PRM-MS',
-    en_d: 'Day-30 human iPSC-CM reaches 92.27% (167/181) RPF translation matching Adult LV (93.37%) while DCM SEPs show pure translational uncoupling (78.57%, ρ = −0.119, P = 0.382; a); GI/Liver (n = 1,270) vs. 24 non-GI (n = 6,033; total n = 7,303) RPPA selectivity (19.1×–32.5× floored at |ρ_nonGI| ≥ 0.01; CASC2→AMPK_pT172 = 19.1× floored / 87.0× raw) & LKB1/ACVR1B/STK4 2×2 epistasis (b); GSE130970 (n = 78) NAS subgrades, PROTECT UC escalation & premature HF aging (c); 84.55% natural DPP4 resistance & Orbitrap PRM-MS transitions (canonical Table S12B / Skyline values for TRAF3IP2-AS1 RPPFHIQQR 589.83→594.83 & HOTAIRM1 z=+2 1233.61→1238.62 / z=+3 822.74→826.08 supersede the static Panel d snapshot; d).',
+    en_d: 'Day-30 human iPSC-CM reaches 92.27% (167/181) RPF translation matching Adult LV (93.37%) while DCM SEPs show pure translational uncoupling (78.57%, ρ = −0.119, P = 0.382; a); GI/Liver (n = 1,270) vs. 24 non-GI (n = 6,033; total n = 7,303) RPPA selectivity (19.1×–32.5× floored at |ρ_nonGI| ≥ 0.01; CASC2→AMPK_pT172 = 19.1× floored / 87.0× raw) & Pan-Human (n = 7,303) LKB1/STK4 2×2 gating epistasis (b); GSE130970 (n = 78) NAS subgrades, PROTECT UC escalation & premature HF aging (c); 84.55% natural DPP4 resistance & verified Orbitrap ¹³C/¹⁵N-AQUA PRM-MS transitions (TRAF3IP2-AS1 H2/RPPFHIQQR 589.83→594.83 & HOTAIRM1 z=+2 1233.61→1238.62 / z=+3 822.74→826.08; d).',
     zh_t: 'Figure 13 · 灵长类心肌 Ribo-seq 发育成熟谱、泛人类 7,303 例 RPPA 器官特异性与 2×2 上位性、NAS/UC 临床分层及 Orbitrap ¹³C/¹⁵N-AQUA 精准 PRM 质谱参数',
-    zh_d: 'Day-30 人 iPSC-CM 核糖体翻译激活率达 92.27%（167/181）逼近成人左室（93.37%），扩心病微肽呈纯翻译层解耦（78.57%，ρ = −0.119，P = 0.382；a）；胃肠肝（n = 1,270）对比 24 个非消化器官（n = 6,033；合计 n = 7,303）RPPA 选择性（下限校准 19.1×–32.5×；CASC2→AMPK_pT172 校准 19.1× / 原始 87.0×）与 LKB1/ACVR1B/STK4 2×2 上位性（b）；GSE130970（n = 78）NAS 亚项、PROTECT UC 激素升级与早发心衰偏移（c）；84.55% 天然抗 DPP4 降解及 Orbitrap PRM 离子对（注：交互表 Table S12B / Skyline 中 TRAF3IP2-AS1 RPPFHIQQR 589.83→594.83 与 HOTAIRM1 z=+2 1233.61→1238.62 / z=+3 822.74→826.08 为权威校正值；d）。'
+    zh_d: 'Day-30 人 iPSC-CM 核糖体翻译激活率达 92.27%（167/181）逼近成人左室（93.37%），扩心病微肽呈纯翻译层解耦（78.57%，ρ = −0.119，P = 0.382；a）；胃肠肝（n = 1,270）对比 24 个非消化器官（n = 6,033；合计 n = 7,303）RPPA 选择性（下限校准 19.1×–32.5×；CASC2→AMPK_pT172 校准 19.1× / 原始 87.0×）与泛人类 2×2 上位性（b）；GSE130970（n = 78）NAS 亚项、PROTECT UC 激素升级与早发心衰偏移（c）；84.55% 天然抗 DPP4 降解及经核验的 Orbitrap PRM 离子对（TRAF3IP2-AS1 H2/RPPFHIQQR 589.83→594.83 与 HOTAIRM1 z=+2 1233.61→1238.62 / z=+3 822.74→826.08；d）。'
   },
   {
     fn: 'Fig14_Primate_sORF_Birth_Stoichiometric_RPPA_Effectors_DCA_and_Skyline_PRM_450DPI.png',
@@ -2416,43 +2425,43 @@ const figs = [
     fn: 'Fig15_Feedback_Network_Initiation_MultivarCox_and_Developability_450DPI.png',
     pdf: true,
     en_t: 'Figure 15 · Same-Donor 10,259-Loop Evolutionary Rewiring, Start-Codon & PCSK Maturation Grammar, Multivariable Stage/Grade Cox & Developability / 24-Step SOP',
-    en_d: '87.43% (8,969/10,259) of same-donor Heart ⇄ GI/Liver feedback loops are primate-rewired and extracellular receptor/secreted kinases mediate 59.1% vs. 56.1% across 15,991 triads (a); 64.55% canonical AUG enrichment (OR = 2.19), codon-matched "5+1" wobble rules, 45.45% PCSK/Furin cleavage & primary CF/Liver Ribo-seq competence (authoritative Table S14 dual CF+Liver Ribo+ = 75.35% [1,171/1,554] vs. 58.6% in static Panel b; b); multivariable Stage/Grade/Age/Sex-adjusted Cox across PFS (n = 1,220, P = 4.6 × 10⁻¹⁰), OS (n = 1,219), PFI (n = 1,220), DSS (n = 1,165) & cross-ancestry OOF performance (c); 99.09% Eisenberg non-hemolytic regime, 98.18% low MHC-II immunogenicity & 24-step SOP (d).',
+    en_d: '87.43% (8,969/10,259) of same-donor Heart ⇄ GI/Liver feedback loops are primate-rewired and extracellular receptor/secreted kinases mediate 59.1% vs. 56.1% across 15,991 triads (a); 64.55% canonical AUG enrichment (OR = 2.19), codon-matched "5+1" wobble rules, 45.45% PCSK/Furin cleavage & primary CF+Liver Ribo-seq dual competence (75.35%, 1,171/1,554; b); multivariable Stage/Grade/Age/Sex-adjusted Cox HR forest plot across PFS (n = 1,220, P = 4.6 × 10⁻¹⁰), OS (n = 1,219), PFI (n = 1,220), DSS (n = 1,165) & separated cross-ancestry OOF ROC-AUC (c); 99.09% Eisenberg non-hemolytic regime, 98.18% low MHC-II immunogenicity & 24-step SOP (d).',
     zh_t: 'Figure 15 · 同供体 10,259 条跨器官反馈回路演化重编程、起始密码子与 PCSK 前激素加工语法、多变量分期校正 Cox 预后及 Eisenberg 成药性与 24 步湿实验规范',
-    zh_d: '87.43%（8,969/10,259）同供体心⇄胃肠肝反馈回路经灵长类微肽重塑，跨膜/分泌激酶在 15,991 个三元组中呈现更高介导占比（59.1% 对比 56.1%，P = 8.9 × 10⁻⁵；a）；Gold 级微肽经典 AUG 富集（64.55%，OR = 2.19）、5+1 近同义摆动突变规则、45.45% PCSK/Furin 双碱性切割及原代心脏成纤维/肝脏 Ribo-seq（注：表 S14 双组织共译权威值为 75.35% [1,171/1,554]，高于静态图 Panel b 标注的 58.6%；b）；扣除 TNM 分期/分级/年龄/性别的多变量 Cox 独立预后（PFS n = 1,220，P = 4.6 × 10⁻¹⁰；OS n = 1,219；PFI n = 1,220；DSS n = 1,165）与跨族裔验证（c）；99.09% Eisenberg 非溶血配体相区、98.18% 低 MHC-II 免疫原性及 24 步湿实验 QC 规范（d）。'
+    zh_d: '87.43%（8,969/10,259）同供体心⇄胃肠肝反馈回路经灵长类微肽重塑，跨膜/分泌激酶在 15,991 个三元组中呈现更高介导占比（59.1% 对比 56.1%，P = 8.9 × 10⁻⁵；a）；Gold 级微肽经典 AUG 富集（64.55%，OR = 2.19）、5+1 近同义摆动突变规则、45.45% PCSK/Furin 双碱性切割及原代心脏成纤维+肝脏双组织共译 Ribo-seq（75.35%，1,171/1,554；b）；扣除 TNM 分期/分级/年龄/性别的多变量 Cox 独立预后森林图（PFS n = 1,220，P = 4.6 × 10⁻¹⁰；OS n = 1,219；PFI n = 1,220；DSS n = 1,165）与独立跨族裔 OOF ROC-AUC 面板（c）；99.09% Eisenberg 非溶血配体相区、98.18% 低 MHC-II 免疫原性及 24 步湿实验 QC 规范（d）。'
   },
   {
     fn: 'Fig16_WholeBlood_Firewall_SingleCell_EAT_DrugTargets_and_qPCR_450DPI.png',
     pdf: true,
     en_t: 'Figure 16 · Same-Donor Whole-Blood Leukocyte Firewall & Normal Parenchyma Pairs, 1.56M Cardiac Single-Cell EAT Sender Niche, HF/MASH/IBD Therapy Targets & 16-Pair RT-qPCR Atlas',
-    en_d: '92.46% (981/1,061) of Track-A directional axes pass the same-donor GTEx Whole-Blood leukocyte firewall (|blood r| < 0.20, 4.73× solid-organ ratio) alongside 160 normal GI/liver parenchyma tissues & 50 matched liver pairs (Δ = +1.14 SD, P = 4.2 × 10⁻⁸; a); 1.56M cardiac single-cell sender niches led by left-ventricular epicardial adipose tissue (EAT, 26.5%, 26/98 named-niche Gold SEPs of 103 resolved) & cardiomyoblasts (22.5%) plus 50.0% multi-exon spliced Gold SEPs (b); clinical couplings across 1,262 biopsies to HF ADRB1/MYH6/ATP2A2 (SERCA2a), MASH Resmetirom target THRB, and IBD anti-TNF resistance triad OSM/OSMR/TREM1 (5-fold OOF CD AUC = 0.807, UC AUC = 0.749; c); SantaLucia Tm-calibrated Human Top-8 (|ΔTm| ≤ 0.09 °C) & Mouse mm39 RT-qPCR primers (10 representative rows plotted; all 16 pairs in Table S15B; d).',
+    en_d: '92.46% (981/1,061) of Track-A directional axes pass the same-donor GTEx Whole-Blood leukocyte firewall (|blood r| < 0.20, 4.73× solid-organ ratio) alongside 160 normal GI/liver parenchyma tissues & 50 matched liver pairs (Δ = +1.14 SD, P = 4.2 × 10⁻⁸; a); 1.56M cardiac single-cell sender niches led by left-ventricular epicardial adipose tissue (EAT, 26.5%, 26/98 named-niche Gold SEPs of 103 resolved) & cardiomyoblasts (22.4%) plus 50.0% multi-exon spliced Gold SEPs (b); clinical couplings across 1,262 biopsies to HF ADRB1/MYH6/ATP2A2 (SERCA2a), MASH Resmetirom target THRB, and IBD anti-TNF resistance triad OSM/OSMR/TREM1 (5-fold OOF CD AUC = 0.807, UC AUC = 0.749; c); all 16/16 SantaLucia Tm-calibrated Human Top-8 (|ΔTm| ≤ 0.09 °C) & Mouse mm39 RT-qPCR primers explicitly showing m-Nr4a3 and m-Cpt1a (Rev 56.89 °C; d).',
     zh_t: 'Figure 16 · 同供体全血白细胞去混杂防火墙与正常实质配对基线、156 万心脏单细胞心外膜脂肪（EAT）内分泌发送源、心衰/MASH/IBD 临床药物靶点偶联及 16 对人鼠定量 RT-qPCR 引物图谱',
-    zh_d: '92.46%（981/1,061）Track-A 跨器官轴通过 GTEx 同供体全血白细胞防火墙（|blood r| < 0.20，固相器官信号比 4.73×），并在 160 例正常胃肠肝实质与 50 对同患者配对肝样本中获证（Δ = +1.14 SD，P = 4.2 × 10⁻⁸；a）；156 万人类心脏单细胞揭示左心室心外膜脂肪（EAT，26.5%，26/98 具名生态位 Gold 微肽）与心肌母细胞（22.5%）为前两大微肽分泌源，50.0% Gold 级微肽具多外显子剪接结构（b）；1,262 例临床活检揭示 ABI 与心衰 ADRB1/MYH6/ATP2A2（SERCA2a）、MASH 靶标 THRB 及 IBD 抗 TNF 原发耐药三联轴 OSM/OSMR/TREM1 强偶联（5 折 OOF CD AUC = 0.807，UC AUC = 0.749；c）；人核心 Top-8（|ΔTm| ≤ 0.09 °C）与小鼠 mm39 定量 RT-qPCR 引物库（图示 10 对代表引物，全部 16 对见表 S15B；d）。'
+    zh_d: '92.46%（981/1,061）Track-A 跨器官轴通过 GTEx 同供体全血白细胞防火墙（|blood r| < 0.20，固相器官信号比 4.73×），并在 160 例正常胃肠肝实质与 50 对同患者配对肝样本中获证（Δ = +1.14 SD，P = 4.2 × 10⁻⁸；a）；156 万人类心脏单细胞揭示左心室心外膜脂肪（EAT，26.5%，26/98 具名生态位 Gold 微肽）与心肌母细胞（22.4%）为前两大微肽分泌源，50.0% Gold 级微肽具多外显子剪接结构（b）；1,262 例临床活检揭示 ABI 与心衰 ADRB1/MYH6/ATP2A2（SERCA2a）、MASH 靶标 THRB 及 IBD 抗 TNF 原发耐药三联轴 OSM/OSMR/TREM1 强偶联（5 折 OOF CD AUC = 0.807，UC AUC = 0.749；c）；完整呈现全部 16/16 对人核心 Top-8（|ΔTm| ≤ 0.09 °C）与小鼠 mm39 定量 RT-qPCR 引物（独立标示 m-Nr4a3 与 m-Cpt1a Rev 56.89 °C；d）。'
   },
   {
     fn: 'Fig17_SpatialIZBZ_HippoNFkBCav1_MitoKetoneProspective_and_96WellBlueprint_450DPI.png',
     pdf: true,
     en_t: 'Figure 17 · 14,976-Spot Post-MI Spatial Bipolarity & CRISPRi/TEvar, 7,303-Sample RPPA NF-κB/Hippo-YAP/FOXO3a/Caveolin-1, Dual-Organ PGC-1α/PINK1/BDH1 & 32-Item 96-Well Blueprint',
-    en_d: '89.83% Master & 77.27% Gold SEPs spatially resolved across 14,976 post-MI 10x Visium spots with 61.18% bipolar IZ/BZ vs. Healthy-LV partitioning, LINC01405 CRISPRi ribosome control (P = 7.6 × 10⁻¹⁶) & cross-mammalian TEvar (a); RPPA suppression of NF-κB p65_pS536, FAM20C/STK4→YAP & DLEU1/FAM20C→FOXO3A_pS318/321⊥FOXO3A antagonism, and Caveolin-1 coupling (P = 1.3 × 10⁻⁷⁵; b); dual-organ PGC-1α/PINK1/BDH1 loss vs. Galectin-3/GDF15 elevation & 5-fold OOF UC CS-IV rescue (AUC = 0.838), Week-4 non-remission (0.600) and CD deep ulcer (0.696; c); 32-item vendor reconstitution (1.0 mg→1.0 mM exact μL) & 3-plate 96-well layout (d). Note: Cohort-separated RPPA values (n = 1,270 GI/Liver vs. n = 7,303 Pan-Human), separate Heart/Liver PPARGC1A stats, and authoritative 275.0 μL reconstitution volume for Ac-DLEU1-NH₂ (ORD-PEP-03) are provided in the interactive Module 12 table and CSV.',
+    en_d: '89.83% Master & 77.27% Gold SEPs spatially resolved across 14,976 post-MI 10x Visium spots with 61.18% bipolar IZ/BZ vs. Healthy-LV partitioning, LINC01405 CRISPRi ribosome control (P = 7.6 × 10⁻¹⁶) & cross-mammalian TEvar (a); cohort-matched GI/Liver (n = 1,270) vs. Pan-Human (n = 7,303) RPPA couplings for NF-κB p65_pS536, FAM20C/STK4→YAP, DLEU1/FAM20C→FOXO3A_pS318/321⊥FOXO3A & Caveolin-1 (b); separated Heart & Liver PGC-1α/PINK1/BDH1 vs. Galectin-3/GDF15 associations and 5-fold OOF UC IV-steroid rescue (AUC = 0.838), Week-4 non-remission (0.600) & CD deep ulcer (0.696; c); 3-plate 96-well experimental map & exact 1.00 mM stock reconstitution recipes (incl. Ac-DLEU1-NH₂ exact 275.0 μL; d).',
     zh_t: 'Figure 17 · 14,976 点心梗空间双极化与 CRISPRi/TEvar、7,303 例 RPPA NF-κB/Hippo-YAP/FOXO3a/Caveolin-1 蛋白轴、心肝双器官 PGC-1α/PINK1/酮体 BDH1 与前瞻结局及 32 项 96 孔排布方案',
-    zh_d: '14,976 点心梗 10x Visium 空间双极重塑（61.18% Gold 级微肽呈梗死边界区 IZ/BZ 应激极对比正常左室/EAT 稳态极分离）、心肌细胞 LINC01405 CRISPRi 核糖体翻译调控（P = 7.6 × 10⁻¹⁶）与跨物种 TEvar（a）；RPPA 揭示保护微肽强抑炎性衰老核心调控因子 NF-κB p65_pS536、拮抗 FAM20C→YAP 与 FOXO3A_pS318/321⊥FOXO3A 出核失活并偶联 Caveolin-1 内吞微区（P = 1.3 × 10⁻⁷⁵；b）；心肝双器官 PGC-1α/PINK1/酮体酶 BDH1 下调与 Galectin-3/GDF15 升高，及 5 折 OOF 预测 UC 静脉激素抢救（AUC = 0.838）、第 4 周未缓解（0.600）与 CD 深溃疡（0.696；c）；32 项试剂精确摩尔复溶体积（1.0 mg→1.0 mM，μL）与三块 96 孔板排布方案（d）。注：按队列拆分的 RPPA 值（胃肠肝 n = 1,270 对比泛人类 n = 7,303）、心/肝独立 PPARGC1A 统计及 Ac-DLEU1-NH₂ 权威复溶体积 275.0 μL（ORD-PEP-03）见模块 12 交互表与 CSV。'
+    zh_d: '14,976 点心梗 10x Visium 空间双极重塑（61.18% Gold 级微肽呈梗死边界区 IZ/BZ 应激极对比正常左室/EAT 稳态极分离）、心肌细胞 LINC01405 CRISPRi 核糖体翻译调控（P = 7.6 × 10⁻¹⁶）与跨物种 TEvar（a）；严格按队列匹配的胃肠肝（n = 1,270）与泛人类（n = 7,303）RPPA 偶联（NF-κB p65_pS536、FAM20C/STK4→YAP、FOXO3A 磷酸化拮抗及 Caveolin-1；b）；独立拆分的心脏与肝脏 PGC-1α/PINK1/酮体酶 BDH1 对比 Galectin-3/GDF15 关联及 5 折 OOF 预测 UC 静脉激素抢救（AUC = 0.838）、第 4 周未缓解（0.600）与 CD 深溃疡（0.696；c）；三块 96 孔板实验排布与精确 1.00 mM 复溶体积（含 Ac-DLEU1-NH₂ 精确 275.0 μL；d）。'
   },
   {
     fn: 'Fig18_UKBPPP_54k_Population_Plasma_Proteome_and_pQTL_Atlas_450DPI.png',
     pdf: true,
     svg: true,
     en_t: 'Figure 18 · Multi-Cohort Human Plasma Proteome Blind-Spot Audit, 10,000-Permutation Convergence & UKB-PPP (n = 54,219) Coding-Firewall pQTL Atlas (Module 14 · v2.2.0)',
-    en_d: 'ENSG-audited cross-platform coverage across Olink Explore 3072/HT, SomaScan 7K, Mag-Net EV-MS & Neat LC-MS documenting a 100.0% affinity blind spot on Gold Track-A SEPs (0/110 across all affinity panels) and 98.87% on All Track-A in Olink HT (262/265; 100.0% in Olink 3072 & SomaScan 7K), while rescuing Gold IDI2-AS1 (Q9NZ38) by LC-MS and 541/993 Track-B hosts (a); 10,000-permutation convergence showing Track-B depletion in Wang 2026 (OR = 0.33, q = 0.0082), Ding 2026 (OR = 0.52, q = 0.033) & Oh 2025 (OR = 0.44, nominal P = 0.0095, q = 0.064) alongside effector convergence on Kjærgaard 2026 insulin resistance (continuous MWU q = 0.033; 5-platform Fisher OR = 4.28, nominal P = 0.0057, q = 0.133; b); UKB-PPP pQTL enrichment (±0 kb FE = 1.38×, nominal P = 0.044, BH-FDR q = 0.159) & GENCODE v46 firewall isolating 56 Tier-1 non-coding pQTL associations (0/56 Eldjarn ST36 pleiotropy; c); prioritized Gold trans-pQTL bridges including LINC02987→GIP (1.36 Mb desert), LINC00511→GAST/GHRL, MEG3→PLA2G1B/CTRB1 & CASC19→IL15 (d). Note: Static Panel a displays pre-release v2.1.0 banner and SomaScan 7K label n = 6,365 vs. ENSG-audited n = 6,542 in the interactive Module 14 table.',
-    zh_t: 'Figure 18 · 多队列人群血浆蛋白组硬件盲区审计、10,000 次置换汇聚与 UKB-PPP 54,219 人编码防火墙 pQTL 遗传图谱（Module 14 · v2.2.0）',
-    zh_d: '经 ENSG 核查的 Olink Explore 3072/HT、SomaScan 7K、Mag-Net 囊泡质谱与 Neat 质谱覆盖审计，实证商业亲和平台对 Gold 级 Track-A 微肽存在 100.0% 盲区（0/110），对全量 Track-A 在 Olink HT 为 98.87%（262/265；Olink 3072 与 SomaScan 7K 为 100.0%），同时质谱于人血浆检出 Gold 微肽 IDI2-AS1（Q9NZ38）并覆盖 541/993 Track-B 宿主（a）；10,000 次匹配背景置换揭示 Track-B 在 Wang 2026（OR = 0.33，q = 0.0082）、Ding 2026（OR = 0.52，q = 0.033）与 Oh 2025（OR = 0.44，名义 P = 0.0095，q = 0.064）衰老时钟中呈正交耗竭，而下游效应蛋白汇聚于 Kjærgaard 2026 胰岛素抵抗（连续 MWU q = 0.033；五平台 Fisher OR = 4.28，名义 P = 0.0057，q = 0.133；b）；UKB-PPP pQTL 富集检验（±0 kb FE = 1.38×，名义 P = 0.044，BH-FDR q = 0.159）与 GENCODE v46 防火墙筛出 56 条 Tier-1 非编码 pQTL 遗传关联（Eldjarn ST36 超级多效性 0/56；c）；核心 Gold 遗传关联桥含 LINC02987→GIP（1.36 Mb 基因荒漠）、LINC00511→GAST/GHRL、MEG3→PLA2G1B/CTRB1 与 CASC19→IL15（d）。注：静态图保留了预发布 v2.1.0 标题与 SomaScan 7K 标注 n = 6,365，交互表采用 ENSG 校正后的 n = 6,542。'
+    en_d: 'ENSG-audited cross-platform coverage across Olink Explore 3072/HT, SomaScan 7K (n = 6,542), Mag-Net EV-MS & Neat LC-MS documenting a 100.0% affinity blind spot on Gold Track-A SEPs (0/110 across all affinity panels) and 98.87% on All Track-A in Olink HT (262/265; 100.0% in Olink 3072 & SomaScan 7K), while rescuing Gold IDI2-AS1 (Q9NZ38) by LC-MS and 541/993 Track-B hosts (a); 10,000-permutation convergence showing Track-B depletion in Wang 2026 (OR = 0.33, q = 0.0082), Ding 2026 (OR = 0.52, q = 0.033) & Oh 2025 (OR = 0.44, nominal P = 0.0095, q = 0.064) alongside effector convergence on Kjærgaard 2026 insulin resistance (continuous MWU q = 0.033; 5-platform Fisher OR = 4.28, nominal P = 0.0057, q = 0.133; b); UKB-PPP pQTL enrichment (±0 kb FE = 1.38×, nominal P = 0.044, BH-FDR q = 0.159) & GENCODE v46 firewall isolating 56 Tier-1 non-coding pQTL associations (0/56 Eldjarn ST36 pleiotropy; c); prioritized Gold trans-pQTL bridges including LINC02987→GIP (1.36 Mb desert), LINC00511→GAST/GHRL, MEG3→PLA2G1B/CTRB1 & CASC19→IL15 (d).',
+    zh_t: 'Figure 18 · 多队列人群血浆蛋白组硬件盲区审计、10,000 次置换汇聚与 UKB-PPP 54,219 人编码防火墙 pQTL 遗传图谱（Module 14 · v2.3.0）',
+    zh_d: '经 ENSG 核查的 Olink Explore 3072/HT、SomaScan 7K（n = 6,542）、Mag-Net 囊泡质谱与 Neat 质谱覆盖审计，实证商业亲和平台对 Gold 级 Track-A 微肽存在 100.0% 盲区（0/110），对全量 Track-A 在 Olink HT 为 98.87%（262/265；Olink 3072 与 SomaScan 7K 为 100.0%），同时质谱于人血浆检出 Gold 微肽 IDI2-AS1（Q9NZ38）并覆盖 541/993 Track-B 宿主（a）；10,000 次匹配背景置换揭示 Track-B 在 Wang 2026（OR = 0.33，q = 0.0082）、Ding 2026（OR = 0.52，q = 0.033）与 Oh 2025（OR = 0.44，名义 P = 0.0095，q = 0.064）衰老时钟中呈正交耗竭，而下游效应蛋白汇聚于 Kjærgaard 2026 胰岛素抵抗（连续 MWU q = 0.033；五平台 Fisher OR = 4.28，名义 P = 0.0057，q = 0.133；b）；UKB-PPP pQTL 富集检验（±0 kb FE = 1.38×，名义 P = 0.044，BH-FDR q = 0.159）与 GENCODE v46 防火墙筛出 56 条 Tier-1 非编码 pQTL 遗传关联（Eldjarn ST36 超级多效性 0/56；c）；核心 Gold 遗传关联桥含 LINC02987→GIP（1.36 Mb 基因荒漠）、LINC00511→GAST/GHRL、MEG3→PLA2G1B/CTRB1 与 CASC19→IL15（d）。'
   },
   {
     fn: 'Fig19_EvoRegen_ENCODE_ChromatinLock_x_EvoCardioGI_x_UKBPPP_450DPI.png',
     pdf: true,
     svg: true,
     en_t: 'Figure 19 · Three-Way Synthesis: EvoRegen Human ENCODE Fetal/Adult Chromatin Lock × EvoCardioGI-PepAtlas × UKB-PPP 54k pQTLs (Module 15 · v2.3.0)',
-    en_d: '46 human hg38 ENCODE Fetal vs. Adult DNase tracks reveal postnatal chromatin asymmetry across EvoCardioGI SEPs—fetal-open/postnatally closed in non-regenerative Heart vs. adult-gained/open in regenerative Liver (Track-A OR = 48.2×, P = 4.64 × 10⁻⁸; Gold OR = 24.0×, P = 0.0042; Track-B OR = 14.0×, P = 1.99 × 10⁻¹¹; a); 10,000-permutation tests establish 3.5-fold orthogonal depletion of Track-B hosts (991/993 mapped to GENCODE v46 PC n = 20,036) in 1,614 native hg38 PRC2 BivProm2 promoters (OR = 0.285 [0.28 rounded], q = 1.7 × 10⁻¹²) alongside 6-organ balance (17× Liver vs. 0.35× Heart; b); 27/56 (48.2%) Tier-1 isolated UKB-PPP pQTL SNPs overlap active ENCODE DNase peaks (Panel c red lollipops + ★ mark Gold Track-A status independent of β sign; slate = non-Gold; c); top 12 of 29 rare three-way PRC2 BivProm2 × Secreted SEP × Human Plasma bridges including Top-24 cardiac locks GAS1 (Semaglutide +0.36) and PITX2, where "(Tier-1)" denotes Evolutionary Tier-1 Mammalian-Conserved (d).',
+    en_d: '46 human hg38 ENCODE Fetal vs. Adult DNase tracks reveal postnatal chromatin asymmetry across EvoCardioGI SEPs—fetal-open/postnatally closed in non-regenerative Heart vs. adult-gained/open in regenerative Liver (Track-A OR = 48.2×, P = 4.64 × 10⁻⁸; Gold OR = 24.0×, P = 0.0042; Track-B OR = 14.0×, P = 1.99 × 10⁻¹¹; a); 10,000-permutation tests establish 3.5-fold orthogonal depletion of Track-B hosts (991/993 mapped to GENCODE v46 PC n = 20,036) in 1,614 native hg38 PRC2 BivProm2 promoters (OR = 0.285, q = 1.7 × 10⁻¹²) alongside 6-organ balance (17.0× Liver vs. 0.35× Heart; b); 27/56 (48.2%) Tier-1 isolated UKB-PPP pQTL SNPs overlap active ENCODE DNase peaks (terracotta = β > 0, sapphire = β < 0, ★ = Gold Track-A, ● = non-Gold; c); top 12 of 29 rare three-way PRC2 BivProm2 × Secreted SEP × Human Plasma bridges including Top-24 cardiac locks GAS1 (Semaglutide +0.36) and PITX2, where "Evo T1" denotes Evolutionary Tier-1 Mammalian-Conserved (d).',
     zh_t: 'Figure 19 · 三维实证整合：跨物种再生图谱（EvoRegen）人类 ENCODE 胎/成人染色质锁 × EvoCardioGI 微肽图谱 × UKB-PPP 54k pQTL（Module 15 · v2.3.0）',
-    zh_d: '46 套人类 hg38 ENCODE 胎期对比成人期 DNase-seq 峰揭示 EvoCardioGI 微肽在非再生心脏呈胎期开放·出生后闭锁、而在再生肝脏呈出生后新开放的显著不对称（Track-A OR = 48.2×，P = 4.64 × 10⁻⁸；Gold OR = 24.0×，P = 0.0042；Track-B OR = 14.0×，P = 1.99 × 10⁻¹¹；a）；10,000 次置换证实 Track-B 宿主（991/993 映射至 GENCODE v46 编码背景 n = 20,036）在 1,614 个原生 PRC2 BivProm2 启动子中呈 3.5 倍正交耗竭（OR = 0.285，q = 1.7 × 10⁻¹²）及六器官开闭比（肝 17× 对比心 0.35×；b）；27/56（48.2%）Tier-1 孤立 UKB-PPP pQTL 哨兵变异直接位于 ENCODE 开放调控峰（图 c 红色棒图与 ★ 标记 Gold 级 Track-A 位点，与 β 正负号无关；c）；29 个罕见三维跨界桥梁中的前 12 位含 Top-24 心脏闭锁基因 GAS1（司美格鲁肽 +0.36）与 PITX2（图中 Tier-1 指哺乳动物保守演化层级；d）。'
+    zh_d: '46 套人类 hg38 ENCODE 胎期对比成人期 DNase-seq 峰揭示 EvoCardioGI 微肽在非再生心脏呈胎期开放·出生后闭锁、而在再生肝脏呈出生后新开放的显著不对称（Track-A OR = 48.2×，P = 4.64 × 10⁻⁸；Gold OR = 24.0×，P = 0.0042；Track-B OR = 14.0×，P = 1.99 × 10⁻¹¹；a）；10,000 次置换证实 Track-B 宿主（991/993 映射至 GENCODE v46 编码背景 n = 20,036）在 1,614 个原生 PRC2 BivProm2 启动子中呈 3.5 倍正交耗竭（OR = 0.285，q = 1.7 × 10⁻¹²）及六器官开闭比（肝 17.0× 对比心 0.35×；b）；27/56（48.2%）Tier-1 孤立 UKB-PPP pQTL 哨兵变异直接位于 ENCODE 开放调控峰（砖红 = β > 0、钴蓝 = β < 0、★ = Gold 级 Track-A、● = 非 Gold；c）；29 个罕见三维跨界桥梁中的前 12 位含 Top-24 心脏闭锁基因 GAS1（司美格鲁肽 +0.36）与 PITX2（图中 Evo T1 指哺乳动物保守演化层级；d）。'
   }
 ];
 

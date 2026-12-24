@@ -34,7 +34,7 @@ To avoid denominator ambiguity between ORF-level catalogs, unique host-gene reco
 | Single-cell, spatial, clinical & kinome | **1.56M** cells / **14,976** spots | `1,559,010` cardiac single cells/nuclei, `14,976` Visium spots, `n = 1,262` multi-cohort clinical ROC diagnostics, `15,991` AlphaFold Kinome mediation triads (`Mod5`), `61` wet-lab plasmid/PRM blueprints |
 | Module 14 — Population plasma & UKB-PPP 54k pQTLs | **13** cohorts / **56** Tier-1 pQTLs | `n = 54,219` UKB-PPP adults + 12 additional 2023–2026 cohorts (`7` platforms audited: `100.0%` affinity blind spot on Track-A Gold `0/110`, `98.87%` on Track-A All `3/265` via Olink HT); `50` convergent plasma proteins; `56` isolated Tier-1 coding-firewall candidate pQTL bridges across `18` Track-A loci (`9` Gold) |
 | Module 15 — EvoRegen ENCODE chromatin lock | **46** DNase tracks / **29** bridges | `46` human hg38 ENCODE Fetal vs Adult DNase-seq tracks (`6` organs × `3` groups = `18` summary strata), `1,614` PRC2 `BivProm2` regeneration-lock promoters, `29` three-way chromatin–plasma bridges (`21` plasma-detected) |
-| Relational SQLite & open data files | **17** tables / **2** views / **20** figures | `pepatlas.sqlite`, `12` strict RFC-8259 JSON bundles (`evocardiogi_atlas_v1.json` + `mod5`–`mod15`), and `20` figure plates (`Graphical_Abstract` + `Fig1`–`Fig19`: 20 PNG, 8 PDF, 2 SVG) |
+| Relational SQLite & open data files | **17** tables / **2** views / **20** figures | `pepatlas.sqlite`, `12` strict RFC-8259 JSON bundles (`evocardiogi_atlas_v1.json` + `mod5`–`mod15`), and `20` figure plates (`Graphical_Abstract` + `Fig1`–`Fig19`: 20 PNG, 17 Arial Type-42 PDF, 2 SVG) |
 
 ### Scope Notes & Statistical Interpretation Guidelines
 

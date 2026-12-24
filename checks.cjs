@@ -327,7 +327,7 @@ vm.runInContext(`{
       declaredFigFiles.add(svgName);
     }
   }
-  assert.equal(declaredPdfCount, 8, 'Expected 8 declared PDF figures (Fig12-Fig19)');
+  assert.equal(declaredPdfCount, 17, 'Expected 17 declared Arial Type-42 PDF figures');
   assert.equal(declaredSvgCount, 2, 'Expected 2 declared SVG figures (Fig18-Fig19)');
   const diskFigFiles = fs.readdirSync(resolveFile('figures')).filter(n => /\\.(?:png|pdf|svg)$/i.test(n) && !n.startsWith('._'));
   assert.deepStrictEqual([...diskFigFiles].sort(), [...declaredFigFiles].sort(), 'figures/ disk files mismatch declared figs[]');
@@ -669,5 +669,5 @@ assert.equal(blobExports.length, 11, 'All 11 CSV/TSV/FASTA export helpers must s
 console.log(
   'NAR regression suite PASSED: 12 strict JSON bundles (11 JS mirrors 0-diff), 10 routes x 2 langs (semantic <h1>, 0 leaked tokens), ' +
   '40 Mod 5-15 submodes x 2 langs, 1,258 dossiers x 2 langs (EIF2AK3/PPP1R14B-AS1 clean), deep links, 61 wetlab constructs (42 distinct SLiM-Mut), ' +
-  '4-Gate scanner controls, 20 PNG + 8 PDF + 2 SVG figures, and subpath-safe HTML/CSS.'
+  '4-Gate scanner controls, 20 PNG + 17 PDF + 2 SVG figures, and subpath-safe HTML/CSS.'
 );

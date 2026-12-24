@@ -87,7 +87,7 @@ jobs:
           pdfs = sorted(glob.glob("figures/*.pdf"))
           svgs = sorted(glob.glob("figures/*.svg"))
           assert len(pngs) == 20, f"Expected 20 PNG figures, found {len(pngs)}"
-          assert len(pdfs) >= 8, f"Expected >=8 PDF figures, found {len(pdfs)}"
+          assert len(pdfs) >= 17, f"Expected >=17 PDF figures, found {len(pdfs)}"
           assert len(svgs) >= 2, f"Expected >=2 SVG figures, found {len(svgs)}"
           print(f"Strict JSON OK ({len(all_json)} files + .zenodo.json) | Figures OK ({len(pngs)} PNG, {len(pdfs)} PDF, {len(svgs)} SVG)")
           PY
