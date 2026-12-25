@@ -239,7 +239,8 @@ function navigation(){
    </div>
   </div>
  </nav>
- <div class="utilities"><button type="button" id="language" aria-label="${L('Switch language to Chinese','\u5207\u6362\u8bed\u8a00\u4e3a\u82f1\u6587')}">${icon('globe',15)}${L('\u4e2d\u6587','EN')}</button><a aria-label="GitHub" title="GitHub" target="_blank" rel="noopener" href="${repoURL}">${icon('git',19)}</a><button type="button" id="hamburger" aria-expanded="false" aria-controls="primary" aria-label="${L('Menu','\u83dc\u5355')}">${icon('menu',20)}</button></div></div>`;
+ <div class="utilities"><button type="button" id="quickSearchBtn" class="cxg-cmd-trigger" aria-label="${L('Quick search peptides or pages (Cmd+K)','\u5feb\u901f\u68c0\u7d22\u5fae\u80bd\u6216\u9875\u9762 (Cmd+K)')}">${icon('glass',14)}<span class="cxg-cmd-label">${L('Search\u2026','\u5feb\u901f\u68c0\u7d22\u2026')}</span><kbd class="cxg-kbd">\u2318K</kbd></button><button type="button" id="language" aria-label="${L('Switch language to Chinese','\u5207\u6362\u8bed\u8a00\u4e3a\u82f1\u6587')}">${icon('globe',15)}${L('\u4e2d\u6587','EN')}</button><a aria-label="GitHub" title="GitHub" target="_blank" rel="noopener" href="${repoURL}">${icon('git',19)}</a><button type="button" id="hamburger" aria-expanded="false" aria-controls="primary" aria-label="${L('Menu','\u83dc\u5355')}">${icon('menu',20)}</button></div></div>`;
+ if($('#quickSearchBtn'))$('#quickSearchBtn').onclick=()=>openQuickSearch();
  const ab=$('#analysisBtn'), sm=$('#analysisMenu'), dd=$('.dropdown'), hb=$('#hamburger'), pri=$('#primary');
  if(ab&&sm)ab.onclick=()=>{sm.hidden=!sm.hidden;ab.setAttribute?.('aria-expanded',String(!sm.hidden));};
  if(dd&&sm&&dd.addEventListener)dd.addEventListener('focusout',e=>{
@@ -263,6 +264,108 @@ function navigation(){
 }
 
 const examples=['PPP1R14B-AS1','DLEU1','HOTAIRM1','S1PR1-DT','EIF2AK3'];
+
+function matchPeptidesQuick(rawQ,limit=6){
+ const q=(rawQ||'').trim().toUpperCase();
+ if(!q)return [];
+ const hits=[];
+ for(const p of peptide){
+  const sym=String(p.symbol||'').toUpperCase(), orf=String(p.orf_id||'').toUpperCase(), ensg=String(p.ensg||'').toUpperCase(), seq=String(p.aa_seq||'').toUpperCase();
+  let rank=0;
+  if(sym===q||orf===q||ensg===q)rank=100;
+  else if(sym.startsWith(q))rank=80;
+  else if(sym.includes(q))rank=60;
+  else if(orf.includes(q)||ensg.includes(q))rank=40;
+  else if(q.length>=4&&seq.includes(q))rank=20;
+  if(rank)hits.push({p,rank:rank+(gold(p)?10:0)+(p.max_score||0)/1000});
+ }
+ hits.sort((a,b)=>b.rank-a.rank);
+ return {total:hits.length,items:hits.slice(0,limit).map(x=>x.p)};
+}
+
+function openQuickSearch(initialQ=''){
+ const names=labels();
+ const routeItems=Object.keys(names).map(k=>({key:k,title:names[k],href:'#'+k}));
+ showDialog(`<div class="cxg-cmd-box">
+  <div class="cxg-cmd-inputrow">${icon('glass',18)}<input id="cmdInput" type="search" autocomplete="off" spellcheck="false" value="${esc(initialQ)}" aria-label="${L('Search peptides, ORFs, or pages','\u68c0\u7d22\u5fae\u80bd\u3001ORF \u6216\u9875\u9762')}" placeholder="${L('Jump to gene, ORF, Ensembl ID, sequence, or module\u2026','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID\u3001\u5e8f\u5217\u6216\u5206\u6790\u6a21\u5757\u2026')}"></div>
+  <div id="cmdResults" class="cxg-cmd-results" role="listbox"></div>
+  <div class="cxg-cmd-foot"><span><kbd>\u2191</kbd><kbd>\u2193</kbd> ${L('Select','\u9009\u62e9')}</span><span><kbd>\u21b5</kbd> ${L('Open','\u6253\u5f00')}</span><span><kbd>Esc</kbd> ${L('Close','\u5173\u95ed')}</span></div>
+ </div>`,false,`<span id="detailTitle" class="lb-title cxg-cmd-hdr">${L('Quick Search','\u5168\u7ad9\u5feb\u901f\u68c0\u7d22')}</span>`);
+ const dlg=$('#detail');
+ dlg?.classList?.add?.('cxg-cmd-dlg');
+ dlg?.addEventListener?.('close',()=>dlg?.classList?.remove?.('cxg-cmd-dlg'),{once:true});
+ const inp=$('#cmdInput'), box=$('#cmdResults');
+ let activeIdx=0, entries=[];
+ const drawCmd=()=>{
+  const q=(inp?.value||'').trim(), up=q.toUpperCase();
+  entries=[];
+  const parts=[];
+  if(q){
+   const res=matchPeptidesQuick(q,8);
+   if(res.items.length){
+    parts.push(`<div class="cxg-cmd-sec">${L('Micropeptide Hosts','\u5fae\u80bd\u5bbf\u4e3b')} (${fmt(res.total)})</div>`);
+    res.items.forEach(p=>{
+     const idxNo=entries.length;
+     entries.push({type:'pep',p});
+     parts.push(`<button type="button" class="cxg-cmd-row" data-cmd-idx="${idxNo}" role="option"><div><b><i>${esc(p.symbol)}</i></b>${gold(p)?` <span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<small>${esc(p.orf_id)} \u00b7 ${esc(p.ensg)}</small></div><span class="cxg-cmd-meta"><span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span><span class="mono-num">${p.mature_len} aa</span></span></button>`);
+    });
+    if(res.total>res.items.length){
+     const idxNo=entries.length;
+     entries.push({type:'search',q});
+     parts.push(`<button type="button" class="cxg-cmd-row cxg-cmd-all" data-cmd-idx="${idxNo}" role="option"><span>${L(`View all ${fmt(res.total)} matches for "${esc(q)}" in Peptide Explorer`,`\u5728\u5fae\u80bd\u68c0\u7d22\u4e2d\u67e5\u770b\u201c${esc(q)}\u201d\u7684\u5168\u90e8 ${fmt(res.total)} \u6761\u7ed3\u679c`)} \u2192</span></button>`);
+    }
+   }
+   const rHits=routeItems.filter(r=>r.title.toUpperCase().includes(up)||r.key.toUpperCase().includes(up));
+   if(rHits.length){
+    parts.push(`<div class="cxg-cmd-sec">${L('Portal Modules','\u5e73\u53f0\u6a21\u5757')}</div>`);
+    rHits.forEach(r=>{
+     const idxNo=entries.length;
+     entries.push({type:'route',href:r.href});
+     parts.push(`<button type="button" class="cxg-cmd-row" data-cmd-idx="${idxNo}" role="option"><span>${esc(r.title)}</span><span class="cxg-cmd-meta mono-num">${esc(r.href)}</span></button>`);
+    });
+   }
+   if(!entries.length){
+    parts.push(`<div class="cxg-cmd-empty">${L('No matching micropeptides or modules. Try PPP1R14B-AS1, S1PR1-DT, LINC02987, or GAS1.','\u672a\u627e\u5230\u5339\u914d\u9879\uff0c\u53ef\u5c1d\u8bd5 PPP1R14B-AS1\u3001S1PR1-DT\u3001LINC02987 \u6216 GAS1\u3002')}</div>`);
+   }
+  }else{
+   parts.push(`<div class="cxg-cmd-sec">${L('Flagship Gold Micropeptides','\u65d7\u8230 Gold \u5fae\u80bd')}</div>`);
+   ['PPP1R14B-AS1','S1PR1-DT','CCDC144NL-AS1','LINC02987','DLEU1'].forEach(sym=>{
+    const p=idx(sym);if(!p)return;
+    const idxNo=entries.length;
+    entries.push({type:'pep',p});
+    parts.push(`<button type="button" class="cxg-cmd-row" data-cmd-idx="${idxNo}" role="option"><div><b><i>${esc(p.symbol)}</i></b>${gold(p)?` <span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<small>${esc(p.orf_id)} \u00b7 ${esc(p.host_track)}</small></div><span class="cxg-cmd-meta"><span class="mono-num">${p.mature_len} aa</span></span></button>`);
+   });
+   parts.push(`<div class="cxg-cmd-sec">${L('Jump to Module','\u5feb\u901f\u8df3\u8f6c\u6a21\u5757')}</div>`);
+   routeItems.slice(1).forEach(r=>{
+    const idxNo=entries.length;
+    entries.push({type:'route',href:r.href});
+    parts.push(`<button type="button" class="cxg-cmd-row" data-cmd-idx="${idxNo}" role="option"><span>${esc(r.title)}</span><span class="cxg-cmd-meta mono-num">${esc(r.href)}</span></button>`);
+   });
+  }
+  activeIdx=0;
+  if(box)box.innerHTML=parts.join('');
+  const syncAct=()=>$$('#cmdResults .cxg-cmd-row').forEach((el,i)=>el.classList?.toggle?.('is-active',i===activeIdx));
+  syncAct();
+  const runEntry=it=>{
+   if(!it)return;
+   if(it.type==='pep'){dlg?.classList?.remove?.('cxg-cmd-dlg');profile(it.p);}
+   else if(it.type==='search'){dlg?.close?.();searchFor({q:it.q});}
+   else if(it.type==='route'){dlg?.close?.();location.hash=it.href;}
+  };
+  $$('#cmdResults .cxg-cmd-row').forEach(el=>{
+   el.onmouseenter=()=>{activeIdx=Number(el.dataset.cmdIdx);syncAct();};
+   el.onclick=()=>runEntry(entries[Number(el.dataset.cmdIdx)]);
+  });
+  if(inp)inp.onkeydown=e=>{
+   if(!entries.length)return;
+   if(e.key==='ArrowDown'){e.preventDefault();activeIdx=(activeIdx+1)%entries.length;syncAct();$$('#cmdResults .cxg-cmd-row')[activeIdx]?.scrollIntoView?.({block:'nearest'});}
+   else if(e.key==='ArrowUp'){e.preventDefault();activeIdx=(activeIdx-1+entries.length)%entries.length;syncAct();$$('#cmdResults .cxg-cmd-row')[activeIdx]?.scrollIntoView?.({block:'nearest'});}
+   else if(e.key==='Enter'){e.preventDefault();runEntry(entries[activeIdx]);}
+  };
+ };
+ if(inp){inp.oninput=drawCmd;inp.focus?.();}
+ drawCmd();
+}
 
 function renderHomeShowcase(){
  const panel=$('#cxgShowcasePanel');
@@ -320,10 +423,11 @@ function renderHomeShowcase(){
   }
  };
  const t=tabs[homeTab]||tabs.peptides;
+ const fmts=t.fig?figFormats(t.fig):{pdf:false,svg:false};
  const rightHtml=t.code
   ? `<div class="cxg-code-card"><div class="cxg-code-hdr"><span>Python \u00b7 CORS-Open HTTPS &amp; SQLite</span><button type="button" class="cxg-code-copy" id="homeCopyApi">${icon('copy',13)} ${L('Copy','\u590d\u5236')}</button></div><pre><code>${esc(API_SNIPPETS.python)}</code></pre></div>`
-  : `<div class="cxg-preview-card"><button type="button" class="cxg-preview-fig" data-home-fig="${t.figIdx}" aria-label="${esc(L(t.fig.en_t,t.fig.zh_t))}"><img loading="lazy" src="${assetPath('figures/'+t.fig.fn)}" alt="${esc(L(t.fig.en_t,t.fig.zh_t))}"><span class="cxg-preview-cap"><span>${esc(L(t.fig.en_t,t.fig.zh_t))}</span><b>${L('Inspect 450-DPI \u2197','\u653e\u5927 450-DPI \u2197')}</b></span></button></div>`;
- panel.innerHTML=`<div class="cxg-showcase-grid">
+  : `<div class="cxg-preview-card"><div class="cxg-preview-top"><span>${L('450-DPI Publication Plate','450-DPI \u51fa\u7248\u7ea7\u56fe\u7248')}</span><div class="cxg-preview-tools">${fmts.pdf?`<a class="cxg-mini-pill" href="${assetPath('figures/'+t.fig.fn.replace('.png','.pdf'))}" target="_blank" rel="noopener">Vector PDF \u2197</a>`:''}${fmts.svg?`<a class="cxg-mini-pill" href="${assetPath('figures/'+t.fig.fn.replace('.png','.svg'))}" target="_blank" rel="noopener">SVG \u2197</a>`:''}</div></div><button type="button" class="cxg-preview-fig" data-home-fig="${t.figIdx}" aria-label="${esc(L(t.fig.en_t,t.fig.zh_t))}"><img loading="lazy" src="${assetPath('figures/'+t.fig.fn)}" alt="${esc(L(t.fig.en_t,t.fig.zh_t))}"><span class="cxg-preview-cap"><span>${esc(L(t.fig.en_t,t.fig.zh_t))}</span><b>${L('Zoom 450-DPI \u2197','\u653e\u5927 450-DPI \u2197')}</b></span></button></div>`;
+ panel.innerHTML=`<div class="cxg-showcase-grid cxg-fade">
   <div class="cxg-showcase-copy">
    <span class="cxg-kicker">${t.eyebrow}</span>
    <h2>${t.title}</h2>
@@ -349,9 +453,9 @@ function home(){
   ['54,219',L('UKB-PPP Adults','UKB-PPP \u4eba\u7fa4\u8840\u6d46')]
  ];
  const spots=[
-  ['heart','Heart_LV','Liver','A',`${organ('Heart_LV')} \u2192 ${organ('Liver')}`],
-  ['liver','Heart_LV','Liver','B',`${organ('Liver')} \u2192 ${organ('Heart_LV')}`],
-  ['gut','Heart_LV','Small_Intestine_Ileum','B',`${organ('Small_Intestine_Ileum')} \u2192 ${organ('Heart_LV')}`]
+  ['heart','Heart_LV','Liver','A',L('Heart LV','\u5de6\u5fc3\u5ba4'),`${organ('Heart_LV')} \u2192 ${organ('Liver')} (${pHL.n_dirA})`],
+  ['liver','Heart_LV','Liver','B',L('Liver','\u809d\u810f'),`${organ('Liver')} \u2192 ${organ('Heart_LV')} (${pHL.n_dirB})`],
+  ['gut','Heart_LV','Small_Intestine_Ileum','B',L('Ileum','\u56de\u80a0'),`${organ('Small_Intestine_Ileum')} \u2192 ${organ('Heart_LV')} (${pHI.n_dirB})`]
  ];
  const tabDefs=[
   ['peptides',L('Peptide Explorer','\u5fae\u80bd\u68c0\u7d22'),''],
@@ -372,7 +476,7 @@ function home(){
      </div>
      <div class="cxg-frame-canvas">
       <img alt="${L('Engraved heart, liver and intestine linked by circulating peptides','\u5fc3\u810f\u3001\u809d\u810f\u4e0e\u80a0\u9053\u4e4b\u95f4\u7684\u5fae\u80bd\u4ea4\u6d41\u79d1\u5b66\u63d2\u56fe')}" src="assets/axis.jpg" width="1374" height="1145" fetchpriority="high">
-      ${spots.map(([key,c,g,dir,lbl])=>`<button type="button" class="spot ${key}" data-pick="${key}" data-cv="${c}" data-gi="${g}" data-dir="${dir}" aria-label="${esc(lbl)} (${dir==='A'?L('Cardio to GI','\u5fc3\u8840\u7ba1\u2192\u80c3\u80a0\u809d'):L('GI to Cardio','\u80c3\u80a0\u809d\u2192\u5fc3\u8840\u7ba1')})"><span>${esc(lbl)}</span></button>`).join('')}
+      ${spots.map(([key,c,g,dir,shortLbl,lbl])=>`<button type="button" class="spot ${key}" data-pick="${key}" data-cv="${c}" data-gi="${g}" data-dir="${dir}" aria-label="${esc(lbl)} (${dir==='A'?L('Cardio to GI','\u5fc3\u8840\u7ba1\u2192\u80c3\u80a0\u809d'):L('GI to Cardio','\u80c3\u80a0\u809d\u2192\u5fc3\u8840\u7ba1')})"><i class="spot-pin" aria-hidden="true"></i><em class="spot-tag">${esc(shortLbl)}</em><span class="spot-tip">${esc(lbl)}</span></button>`).join('')}
      </div>
      <div class="cxg-frame-foot">
       <div class="cxg-frame-pills">
@@ -388,7 +492,10 @@ function home(){
     <div class="cxg-hero-kicker"><span>EVOCARDIOGI-PEPATLAS</span><span class="cxg-new">v2.3.0</span><span class="cxg-hero-subtag">${L('Human & Primate Multi-Omics','\u4eba\u7c7b\u4e0e\u7075\u957f\u7c7b\u591a\u7ec4\u5b66')}</span></div>
     <h1>${L('Discover secreted micropeptides across the heart\u2013gut\u2013liver axis','\u63a2\u7d22\u4eba\u7c7b<span style="white-space:nowrap;">\u5fc3\u2013\u80a0\u2013\u809d\u8f74</span><br>\u53cc\u5411\u5206\u6ccc\u5fae\u80bd\u56fe\u8c31')}</h1>
     <p class="cxg-hero-lead">${L('Open-access atlas integrating 1,554 soluble secreted micropeptides, 15,991 AlphaFold Kinome triads, 56 isolated UKB-PPP 54k plasma pQTLs, and 46 human ENCODE chromatin tracks.','\u5f00\u653e\u83b7\u53d6\u591a\u7ec4\u5b66\u56fe\u8c31\uff0c\u6574\u5408 1,554 \u4e2a\u53ef\u6eb6\u5206\u6ccc\u5fae\u80bd\u300115,991 \u6761 AlphaFold \u6fc0\u9176\u4e09\u5143\u7ec4\u300156 \u6761 UKB-PPP 54k \u8840\u6d46 pQTL \u4e0e 46 \u5957\u4eba\u7c7b ENCODE \u67d3\u8272\u8d28\u8f68\u9053\u3002')}</p>
-    <form id="query" class="searchbar cxg-hero-search">${icon('glass',19)}<input id="homeQ" aria-label="${L('Search the atlas','\u68c0\u7d22\u56fe\u8c31')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','\u68c0\u7d22')}</button></form>
+    <div class="cxg-search-wrap">
+     <form id="query" class="searchbar cxg-hero-search">${icon('glass',19)}<input id="homeQ" aria-label="${L('Search the atlas','\u68c0\u7d22\u56fe\u8c31')}" type="search" placeholder="${L('Gene, ORF, Ensembl ID or sequence','\u8f93\u5165\u57fa\u56e0\u3001ORF ID\u3001Ensembl ID \u6216\u5e8f\u5217')}" autocomplete="off"><button class="mainbtn" type="submit">${L('Search','\u68c0\u7d22')}</button></form>
+     <div id="homeSuggest" class="cxg-suggest" role="listbox" hidden></div>
+    </div>
     <div class="examples cxg-hero-examples"><span>${L('Try:','\u793a\u4f8b\uff1a')}</span>${examples.map(s=>`<button type="button" class="cxg-dark-chip" data-gene="${esc(s)}">${esc(s)}</button>`).join('')}<a class="cxg-dark-chip" href="#kinome">FAM20C</a></div>
     <div class="cxg-kpi-bar">${kpis.map(([v,lbl])=>`<div class="cxg-kpi-item"><strong class="mono-num">${v}</strong><span>${lbl}</span></div>`).join('')}</div>
    </div>
@@ -438,7 +545,35 @@ function home(){
   _resizeBound=true;
   window.addEventListener('resize',()=>{if(route==='home')compact();});
  }
- $('#query').onsubmit=e=>{e.preventDefault();searchFor({q:$('#homeQ').value.trim()});};
+ $('#query').onsubmit=e=>{e.preventDefault();if($('#homeSuggest'))$('#homeSuggest').hidden=true;searchFor({q:$('#homeQ').value.trim()});};
+ const hq=$('#homeQ'), hs=$('#homeSuggest');
+ if(hq&&hs){
+  let sIdx=-1, sEntries=[];
+  const drawSuggest=()=>{
+   const q=hq.value.trim();
+   if(!q){hs.hidden=true;hs.innerHTML='';sEntries=[];return;}
+   const res=matchPeptidesQuick(q,6);
+   sEntries=res.items;sIdx=-1;
+   if(!res.items.length){
+    hs.innerHTML=`<div class="cxg-suggest-empty">${L('No direct match \u2014 press Enter to search full atlas','\u65e0\u76f4\u63a5\u5339\u914d\uff0c\u6309 Enter \u5728\u5168\u5e93\u4e2d\u68c0\u7d22')}</div>`;
+    hs.hidden=false;return;
+   }
+   hs.innerHTML=res.items.map((p,i)=>`<button type="button" class="cxg-suggest-item" data-sidx="${i}" role="option"><div><b><i>${esc(p.symbol)}</i></b>${gold(p)?` <span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<small>${esc(p.orf_id)} \u00b7 ${esc(p.host_track)}</small></div><span class="cxg-cmd-meta"><span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span><span class="mono-num">${p.mature_len} aa</span></span></button>`).join('')+
+    `<button type="button" class="cxg-suggest-all" id="homeSuggestAll">${L(`View all ${fmt(res.total)} matches in Peptide Explorer`,`\u5728\u5fae\u80bd\u68c0\u7d22\u4e2d\u67e5\u770b\u5168\u90e8 ${fmt(res.total)} \u6761\u7ed3\u679c`)} \u2192</button>`;
+   hs.hidden=false;
+   $$('#homeSuggest .cxg-suggest-item').forEach(btn=>btn.onclick=()=>{hs.hidden=true;profile(sEntries[Number(btn.dataset.sidx)]);});
+   if($('#homeSuggestAll'))$('#homeSuggestAll').onclick=()=>{hs.hidden=true;searchFor({q});};
+  };
+  hq.oninput=drawSuggest;
+  hq.onkeydown=e=>{
+   if(hs.hidden||!sEntries.length)return;
+   const rows=$$('#homeSuggest .cxg-suggest-item');
+   if(e.key==='ArrowDown'){e.preventDefault();sIdx=(sIdx+1)%rows.length;rows.forEach((r,i)=>r.classList?.toggle?.('is-active',i===sIdx));}
+   else if(e.key==='ArrowUp'){e.preventDefault();sIdx=(sIdx-1+rows.length)%rows.length;rows.forEach((r,i)=>r.classList?.toggle?.('is-active',i===sIdx));}
+   else if(e.key==='Enter'&&sIdx>=0){e.preventDefault();hs.hidden=true;profile(sEntries[sIdx]);}
+   else if(e.key==='Escape'){hs.hidden=true;}
+  };
+ }
  $$('.spot').forEach(b=>b.onclick=()=>{
   selCV=b.dataset.cv||'Heart_LV';selGI=b.dataset.gi||'Liver';focusDir=b.dataset.dir||'A';
   location.hash=buildMapHash();
@@ -486,10 +621,13 @@ function expression(p,useLog=false){
 }
 function drawFeature(){
  const p=idx(feature)||peptide[0];
+ const bestDir=(p.dirA_fdr!=null&&p.dirA_fdr<.05&&(!p.dirB_fdr||p.dirB_fdr>=.05||(p.scoreA||0)>=(p.scoreB||0)))?'A':(p.dirB_fdr!=null&&p.dirB_fdr<.05?'B':null);
+ const axisBadge=bestDir?`<span class="cxg-feat-axis">${esc(organ(p['dir'+bestDir+'_src']))} \u2192 ${esc(organ(p['dir'+bestDir+'_tgt']))} \u00b7 <b class="${Number(p['dir'+bestDir+'_r'])>=0?'val-pos':'val-neg'}">r ${fmtSigned(p['dir'+bestDir+'_r'],3)}</b></span>`:'';
  $('#featurebox').innerHTML=`<div class="features">${['PPP1R14B-AS1','CCDC144NL-AS1','DLEU1','ZBTB11-AS1','TRAF3IP2-AS1','HOTAIRM1'].map(s=>{
-  const item=idx(s);return `<button type="button" data-feature="${s}" aria-pressed="${s===feature}"><b><i>${esc(s)}</i></b><small>${esc(item?.orf_id||'')}</small></button>`;
- }).join('')}</div><div class="profile"><div class="row"><h3><i>${esc(p.symbol)}</i></h3><button type="button" class="textlink" data-id="${esc(p.ensg)}">${L('View profile','\u67e5\u770b\u6863\u6848')}</button></div>
- <p>${L('Median expression across 14 tissues','14 \u7c7b\u7ec4\u7ec7\u7684\u4e2d\u4f4d\u8868\u8fbe\u91cf')} \u00b7 GTEx v8 \u00b7 TPM</p>${expression(p,false)}</div>`;
+  const item=idx(s);return `<button type="button" data-feature="${s}" aria-pressed="${s===feature}"><b><i>${esc(s)}</i></b><small>${esc(item?.orf_id||'')}${item&&gold(item)?` \u00b7 Gold ${item.is_goldA?'A':''}${item.is_goldB?'B':''}`:''}</small></button>`;
+ }).join('')}</div><div class="profile"><div class="row" style="align-items:flex-start;gap:12px;"><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><h3><i>${esc(p.symbol)}</i></h3>${gold(p)?`<span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span>${p.is_ms_peptidein?'<span class="cxg-tag cxg-tag-ms">MS+</span>':''}</div><div class="cxg-feat-meta mono-num"><span>${esc(p.orf_id)}</span><span>${p.mature_len} aa</span><span>\u03c4 ${round(p.tau54,2)}</span><span>SEP ${round(p.sep_score,1)}</span>${axisBadge}</div></div><div class="actions"><button type="button" id="homeTpmScale" class="outline btn-sm" aria-pressed="${tpmLogScale}">${tpmLogScale?'log\u2082(TPM+1)':'Linear TPM'}</button><button type="button" class="cxg-explore-btn" data-id="${esc(p.ensg)}">${L('Open dossier','\u67e5\u770b\u6863\u6848')} \u2192</button></div></div>
+ <p style="margin:8px 0 12px;">${L('Median expression across 14 tissues','14 \u7c7b\u7ec4\u7ec7\u7684\u4e2d\u4f4d\u8868\u8fbe\u91cf')} \u00b7 GTEx v8 \u00b7 ${tpmLogScale?'log\u2082(TPM+1)':'TPM'}</p>${expression(p,tpmLogScale)}</div>`;
+ if($('#homeTpmScale'))$('#homeTpmScale').onclick=()=>{tpmLogScale=!tpmLogScale;drawFeature();};
 }
 
 function pageTitle(desc='',title=labels()[route]){
@@ -562,6 +700,7 @@ function searchPage(){
     <div class="actions"><button type="button" class="outline" id="csv">${icon('dl',14)} ${L('Export CSV','\u5bfc\u51fa CSV')}</button><button type="button" class="outline" id="fasta">${icon('dl',14)} ${L('Mature FASTA','\u6210\u719f\u80bd FASTA')}</button></div>
    </div>
    <div class="examples example-bar cxg-examples-inline"><span>${L('Quick queries:','\u5feb\u6377\u793a\u4f8b\uff1a')}</span>${searchChips.map(c=>`<button type="button" class="chip-example" data-gene="${esc(c.q)}">${esc(c.lbl)}</button>`).join('')}<button type="button" class="chip-example" data-preset="goldA">${L('Gold Cardio \u2192 GI (49)','Gold \u5fc3\u2192\u80c3\u80a0\u809d (49)')}</button><button type="button" class="chip-example" data-preset="ms">${L('MS+ Peptideins (13)','\u8d28\u8c31\u786e\u8bc1 (13)')}</button><a class="chip-example" href="#kinome">FAM20C \u00b7 ${L('Kinome','\u6fc0\u9176\u7ec4')}</a></div>
+   <div id="activeFilterChips" class="cxg-active-chips" hidden></div>
    <p class="note cxg-search-note">${L('Tissue and direction filters match the same top association (BH-FDR < 0.05). 110 unique Gold hosts span 111 directional leads (49 Cardio \u2192 GI + 62 GI \u2192 Cardio; ENSG00000247934 qualifies in both). BH-FDR values rounded to zero in source tables are shown as < 1\u00d710\u207b\u2074. Click any column header to sort.','\u7ec4\u7ec7\u4e0e\u65b9\u5411\u7b5b\u9009\u987b\u5339\u914d\u540c\u4e00\u6761\u6700\u5f3a\u5173\u8054\uff08BH-FDR < 0.05\uff09\u3002110 \u4e2a\u552f\u4e00 Gold \u5bbf\u4e3b\u5bf9\u5e94 111 \u6761\u65b9\u5411\u9886\u5148\u8f74\uff0849 \u5fc3\u2192\u80c3\u80a0\u809d + 62 \u80c3\u80a0\u809d\u2192\u5fc3\uff1bENSG00000247934 \u53cc\u5411\u5747\u5165\u9009\uff09\u3002\u539f\u8868\u4e2d\u820d\u5165\u4e3a 0 \u7684 BH-FDR \u663e\u793a\u4e3a < 1\u00d710\u207b\u2074\u3002\u70b9\u51fb\u5217\u6807\u9898\u53ef\u5347/\u964d\u5e8f\u6392\u5e8f\u3002')}</p>
    <div id="results"></div><div id="pages"></div>
   </div>
@@ -621,7 +760,9 @@ function filtered(f=filters){
 function axis(p,d){
  const field=k=>p['dir'+d+'_'+k];
  if(!field('src')||!field('tgt')||field('fdr')==null||field('fdr')>=.05)return '\u2014';
- return `<span>${esc(organ(field('src')))} \u2192 ${esc(organ(field('tgt')))}</span><small class="mono-num">r ${fmtSigned(field('r'),3)} \u00b7 FDR ${dec(field('fdr'))}</small>`;
+ const rVal=Number(field('r'));
+ const rCls=rVal>=0?'val-pos':'val-neg';
+ return `<span>${esc(organ(field('src')))} \u2192 ${esc(organ(field('tgt')))}</span><small class="mono-num"><span class="${rCls}">r ${fmtSigned(rVal,3)}</span> \u00b7 FDR ${dec(field('fdr'))}</small>`;
 }
 function nameCell(p){
  if(!p)return '\u2014';
@@ -641,6 +782,35 @@ function buildTable(cols,rows,curSort,curOrder,emptyMsg){
 }
 const countStr=n=>`<strong>${fmt(n)}</strong> ${L(n===1?'record':'records','\u6761\u8bb0\u5f55')}`;
 
+function renderActiveChips(){
+ const wrap=$('#activeFilterChips');
+ if(!wrap)return;
+ const chips=[];
+ const scopeLbl={gold:L('Gold (110)','Gold \u5019\u9009'),track:'Track-A',trackB:'Track-B'};
+ const dirLbl={A:L('Cardio \u2192 GI','\u5fc3\u8840\u7ba1 \u2192 \u80c3\u80a0\u809d'),B:L('GI \u2192 Cardio','\u80c3\u80a0\u809d \u2192 \u5fc3\u8840\u7ba1')};
+ const proofLbl={ms:L('MS+ Peptideins','\u8d28\u8c31\u786e\u8bc1'),ribo:'Ribo-seq > 0.2'};
+ if(filters.q.trim())chips.push(['q',`${L('Query','\u68c0\u7d22')}: "${filters.q.trim()}"`]);
+ if(filters.scope)chips.push(['scope',`${L('Collection','\u96c6\u5408')}: ${scopeLbl[filters.scope]||filters.scope}`]);
+ if(filters.dir)chips.push(['dir',`${L('Direction','\u65b9\u5411')}: ${dirLbl[filters.dir]||filters.dir}`]);
+ if(filters.tier)chips.push(['tier',`${L('Evolution','\u6f14\u5316')}: ${filters.tier}`]);
+ if(filters.proof)chips.push(['proof',`${L('Evidence','\u8bc1\u636e')}: ${proofLbl[filters.proof]||filters.proof}`]);
+ if(filters.organ)chips.push(['organ',`${L('Tissue','\u7ec4\u7ec7')}: ${organ(filters.organ)}`]);
+ if(filters.pair)chips.push(['pair',`${L('Pair','\u914d\u5bf9')}: ${filters.pair.split('|').map(organ).join(' \u00d7 ')}`]);
+ if(!chips.length){wrap.hidden=true;wrap.innerHTML='';return;}
+ wrap.hidden=false;
+ wrap.innerHTML=`<span class="cxg-active-lbl">${L('Active filters:','\u5df2\u5e94\u7528\u7b5b\u9009\uff1a')}</span>`+
+  chips.map(([k,lbl])=>`<button type="button" class="cxg-filter-chip" data-clear-filter="${k}" aria-label="${L('Remove','\u79fb\u9664')} ${esc(lbl)}"><span>${esc(lbl)}</span><span aria-hidden="true">\u00d7</span></button>`).join('')+
+  `<button type="button" class="cxg-chip-reset" id="chipsReset">${L('Clear all','\u5168\u90e8\u6e05\u7a7a')}</button>`;
+ $$('#activeFilterChips [data-clear-filter]').forEach(btn=>btn.onclick=()=>{
+  const k=btn.dataset.clearFilter;
+  filters[k]='';
+  if(k==='q'&&$('#keyword'))$('#keyword').value='';
+  if($('#'+k))$('#'+k).value='';
+  pageNo=0;syncUrl(buildSearchHash());renderRows();
+ });
+ if($('#chipsReset'))$('#chipsReset').onclick=()=>searchFor({});
+}
+
 function renderRows(){
  const fb=$('#filterBadge');
  if(fb){
@@ -648,6 +818,7 @@ function renderRows(){
   fb.textContent=activeCount?String(activeCount):'';
   fb.hidden=!activeCount;
  }
+ renderActiveChips();
  const items=filtered(),maxPage=Math.max(0,Math.ceil(items.length/20)-1);
  if(pageNo>maxPage)pageNo=maxPage;
  const list=items.slice(pageNo*20,pageNo*20+20);
@@ -664,7 +835,10 @@ function renderRows(){
   {label:L('Priority','\u4f18\u5148\u7ea7'),sort:'max_score',num:true},
   {label:'',num:true}
  ];
- $('#results').innerHTML=buildTable(cols,list.map(p=>`<tr data-open="${esc(p.ensg)}"><td>${nameCell(p)}</td><td><span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span>${p.is_ms_peptidein?' <span class="cxg-tag cxg-tag-ms">MS+</span>':''}</td><td class="num">${p.mature_len} aa</td><td class="num">${round(p.sep_score,1)}<small>\u03c4 ${round(p.tau54,2)}</small></td><td>${axis(p,'A')}</td><td>${axis(p,'B')}</td><td class="num"><b>${round(p.max_score,1)}</b></td><td class="num nowrap"><button type="button" class="cxg-explore-btn" data-id="${esc(p.ensg)}">${L('Explore','\u67e5\u770b')}</button></td></tr>`),filters.sort,filters.order);
+ $('#results').innerHTML=buildTable(cols,list.map(p=>{
+  const pct=Math.max(0,Math.min(100,Number(p.max_score||0)));
+  return `<tr data-open="${esc(p.ensg)}"><td>${nameCell(p)}</td><td><span class="cxg-tag">${esc(p.evo_tier.split(':')[0])}</span>${p.is_ms_peptidein?' <span class="cxg-tag cxg-tag-ms">MS+</span>':''}</td><td class="num">${p.mature_len} aa</td><td class="num">${round(p.sep_score,1)}<small>\u03c4 ${round(p.tau54,2)}</small></td><td>${axis(p,'A')}</td><td>${axis(p,'B')}</td><td class="num"><span class="cxg-prio"><b>${round(p.max_score,1)}</b><span class="cxg-prio-bar" aria-hidden="true"><i style="width:${pct.toFixed(0)}%"></i></span></span></td><td class="num nowrap"><button type="button" class="cxg-explore-btn" data-id="${esc(p.ensg)}">${L('Explore','\u67e5\u770b')}</button></td></tr>`;
+ }),filters.sort,filters.order);
  $$('#results th[data-sortcol]').forEach(th=>th.onclick=()=>{
   const col=th.dataset.sortcol;
   const curDir=sortDirFor(col,filters.sort,filters.order);
@@ -679,9 +853,23 @@ function renderRows(){
 function paginate(n,redraw){
  const last=Math.ceil(n/20)-1;
  if(last<=0){$('#pages').innerHTML='';return;}
- $('#pages').innerHTML=`<button type="button" class="outline" data-pg="prev" ${pageNo===0?'disabled':''}>${L('Previous','\u4e0a\u4e00\u9875')}</button><span class="mono-num">${pageNo+1} / ${last+1}</span><button type="button" class="outline" data-pg="next" ${pageNo===last?'disabled':''}>${L('Next','\u4e0b\u4e00\u9875')}</button>`;
+ const nums=[];
+ const pushRange=(a,b)=>{for(let i=a;i<=b;i++)nums.push(i);};
+ if(last<=6){pushRange(0,last);}
+ else{
+  nums.push(0);
+  if(pageNo>2)nums.push(-1);
+  pushRange(Math.max(1,pageNo-1),Math.min(last-1,pageNo+1));
+  if(pageNo<last-2)nums.push(-1);
+  nums.push(last);
+ }
+ const pageBtns=nums.map(i=>i<0?'<span class="cxg-pg-ell" aria-hidden="true">\u2026</span>':`<button type="button" class="cxg-pg-num${i===pageNo?' is-current':''}" data-pgno="${i}" ${i===pageNo?'aria-current="page"':''}>${i+1}</button>`).join('');
+ $('#pages').innerHTML=`<button type="button" class="outline btn-sm" data-pg="prev" ${pageNo===0?'disabled':''}>${icon('left',14)} ${L('Previous','\u4e0a\u4e00\u9875')}</button><div class="cxg-pg-nums">${pageBtns}</div><button type="button" class="outline btn-sm" data-pg="next" ${pageNo===last?'disabled':''}>${L('Next','\u4e0b\u4e00\u9875')} ${icon('right',14)}</button>`;
  $$('#pages button').forEach(b=>b.onclick=()=>{
-  pageNo+=b.dataset.pg==='next'?1:-1;redraw();$('.tabletop')?.scrollIntoView?.();
+  if(b.dataset.pg==='next')pageNo=Math.min(last,pageNo+1);
+  else if(b.dataset.pg==='prev')pageNo=Math.max(0,pageNo-1);
+  else if(b.dataset.pgno!=null)pageNo=Number(b.dataset.pgno);
+  redraw();($('.cxg-main-head')||$('.tabletop'))?.scrollIntoView?.({behavior:'smooth',block:'start'});
  });
 }
 function download(filename,body,mime='text/plain;charset=utf-8'){
@@ -1062,6 +1250,7 @@ function profile(p){
  const gtexUrl=`https://gtexportal.org/home/gene/${encodeURIComponent(p.ensg)}`;
  const uniprotUrl=`https://www.uniprot.org/uniprotkb?query=${encodeURIComponent(p.symbol)}+AND+organism_id:9606`;
 
+ const dossierBar=`<div class="lb-title cxg-dossier-bar"><b><i>${esc(p.symbol)}</i></b>${gold(p)?`<span class="gold">Gold ${p.is_goldA?'A':''}${p.is_goldB?'B':''}</span>`:''}<span class="cxg-dossier-sub mono-num">${esc(p.orf_id)} \u00b7 ${p.mature_len} aa</span><button type="button" id="barCopySeq" class="lb-btn">${icon('copy',13)} ${L('Copy AA','\u590d\u5236\u5e8f\u5217')}</button></div>`;
  showDialog(`<div class="dossier"><div class="over">${esc(p.host_track)} \u00b7 ${esc(p.evo_tier.split(':')[0])}${p.is_ms_peptidein?' \u00b7 MS+':''}${isPro?' \u00b7 '+L('Prohormone-Cleaved','\u524d\u6fc0\u7d20\u5207\u5272'):''}</div>
  <h2 id="detailTitle"><i>${esc(p.symbol)}</i></h2>
  <p class="sub">${esc(p.ensg)} \u00b7 ${esc(p.orf_id)} \u00b7 ${esc(String(p.host_biotype||'').replaceAll('_',' '))}<br>${esc(p.chrom)}:${fmt(p.start)}\u2013${fmt(p.end)} (${esc(p.strand)})${evoDesc?' \u00b7 '+esc(evoDesc):''}</p>
@@ -1092,9 +1281,10 @@ function profile(p){
   return `<div class="clinical"><small>${esc(key.replaceAll('_',' '))}</small><div><span style="${barStyle}"></span></div><code class="num nowrap">${fmtSigned(n,3)}</code></div>`;
  }).join(''):`<p>${L('No cohort values in this record.','\u6b64\u8bb0\u5f55\u6ca1\u6709\u961f\u5217\u6570\u636e\u3002')}</p>`}
  ${m14Block}${m15Block}
- ${p.construct?`<button type="button" class="outline" id="validation" style="margin-top:16px;">${L('View validation constructs','\u67e5\u770b\u5b9e\u9a8c\u9a8c\u8bc1\u6784\u5efa\u4f53')}</button>`:''}</div>`);
+ ${p.construct?`<button type="button" class="outline" id="validation" style="margin-top:16px;">${L('View validation constructs','\u67e5\u770b\u5b9e\u9a8c\u9a8c\u8bc1\u6784\u5efa\u4f53')}</button>`:''}</div>`,false,dossierBar);
 
  if(typeof drawHydropathyCanvas==='function')drawHydropathyCanvas('kdCanvas',p.aa_seq,p.cleavage_site,{isProhormone:isPro,kd8:p.kd8});
+ if($('#barCopySeq'))$('#barCopySeq').onclick=()=>copyText(p.mature_seq,$('#barCopySeq'),L(`Copied ${p.symbol} mature peptide (${p.mature_len} aa)`,`\u5df2\u590d\u5236 ${p.symbol} \u6210\u719f\u80bd\uff08${p.mature_len} aa\uff09`));
  if($('#copySeq'))$('#copySeq').onclick=()=>copyText(p.mature_seq,$('#copySeq'),L(`Copied ${p.symbol} mature peptide (${p.mature_len} aa)`,`\u5df2\u590d\u5236 ${p.symbol} \u6210\u719f\u80bd\uff08${p.mature_len} aa\uff09`));
  if($('#copyPermalink'))$('#copyPermalink').onclick=()=>{
   const base=(typeof location!=='undefined'&&location.origin&&location.origin!=='null')?`${location.origin}${location.pathname}`:original;
@@ -1455,6 +1645,7 @@ document.addEventListener('click',e=>{
   const r=t.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)t.close?.();
  }
+ if(!t.closest('.cxg-search-wrap')&&$('#homeSuggest'))$('#homeSuggest').hidden=true;
  if(!t.closest('#mast')||t.closest('a'))closeMenus();
  else if(!t.closest('.dropdown')){
   const sm=$('#analysisMenu')||$('.submenu');
@@ -1491,6 +1682,12 @@ document.addEventListener('keydown',e=>{
    return;
   }
  }
+ if((e.metaKey||e.ctrlKey)&&String(e.key||'').toLowerCase()==='k'){
+  e.preventDefault();
+  if(dlg?.open&&dlg.classList?.contains?.('cxg-cmd-dlg'))dlg.close?.();
+  else openQuickSearch();
+  return;
+ }
  const isElem=typeof Element!=='undefined'?(e.target instanceof Element):(e.target&&typeof e.target.matches==='function');
  const isEditable=Boolean(isElem&&typeof e.target.matches==='function'&&e.target.matches('input,textarea,select,[contenteditable="true"]'));
  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!dlg?.open&&!isEditable){
@@ -1498,6 +1695,24 @@ document.addEventListener('keydown',e=>{
   if(q){e.preventDefault();q.focus?.();}
  }
 });
+
+if(typeof window!=='undefined'&&typeof window.addEventListener==='function'&&typeof document!=='undefined'&&document.body&&typeof document.createElement==='function'){
+ const stb=document.createElement('button');
+ stb.type='button';stb.id='scrollTopBtn';stb.className='cxg-top-btn';stb.hidden=true;
+ stb.setAttribute?.('aria-label','Back to top');
+ stb.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>';
+ stb.onclick=()=>window.scrollTo?.({top:0,behavior:'smooth'});
+ document.body.appendChild(stb);
+ window.addEventListener('scroll',()=>{
+  const y=window.scrollY||0;
+  stb.hidden=y<520;
+  if(!stb.hidden){
+   const fTop=$('footer')?.getBoundingClientRect?.().top;
+   const lift=fTop!=null?Math.max(0,Math.round(window.innerHeight-fTop)):0;
+   stb.style.bottom=`${24+lift}px`;
+  }
+ },{passive:true});
+}
 
 window.addEventListener('hashchange',()=>{
  $('#detail')?.close?.();

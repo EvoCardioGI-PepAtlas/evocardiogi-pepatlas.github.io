@@ -43,9 +43,10 @@
   min-width: 0;
 }
 .mod-search {
-  width: min(100%, 280px);
-  flex: 0 1 280px;
-  min-width: 240px;
+  width: 260px;
+  max-width: 100%;
+  flex: 1 0 240px;
+  min-width: 220px;
 }
 
 /* KPI Grid — 4-col Desktop, 2-col Tablet (no 3+1 orphan), 1-col Narrow Mobile */
