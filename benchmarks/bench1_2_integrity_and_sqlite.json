@@ -1,0 +1,346 @@
+{
+  "integrity_audit": {
+    "sqlite_file_bytes": 6238208,
+    "total_json_bytes": 4128033,
+    "n_json_bundles": 12,
+    "user_version": 230,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0,
+    "n_tables": 17,
+    "n_views": 2,
+    "n_explicit_indexes": 23,
+    "table_counts": {
+      "cell_profile": 7284,
+      "clinical": 11322,
+      "evoregen_encode_chromatin_summary": 18,
+      "evoregen_threeway_bridge": 29,
+      "expression": 17612,
+      "feedback": 350,
+      "host": 1258,
+      "metadata": 29,
+      "organ_pair": 36,
+      "peptide": 1258,
+      "plasma_convergent_protein": 50,
+      "plasma_platform_audit": 7,
+      "provenance": 3,
+      "tissue": 14,
+      "top_axis": 2516,
+      "ukbppp_tier1_pqtl": 56,
+      "validation": 61
+    },
+    "view_counts": {
+      "feedback_details": 350,
+      "gold_candidates": 111
+    },
+    "provenance_sha256": {
+      "evocardiogi_atlas_v1.json": {
+        "expected": "9821fc53b117552f78c2ec9eeb004d7bc7c0a190842671cd94ebceeb76a2c194",
+        "actual": "9821fc53b117552f78c2ec9eeb004d7bc7c0a190842671cd94ebceeb76a2c194",
+        "match": true,
+        "size_bytes": 2944302
+      },
+      "mod14_ukbppp_plasma_pqtl_v2_2.json": {
+        "expected": "1fcbd1146862f4c9cf4ebda40b223ef634f579b2fbf2b0343996e4f7a26585ff",
+        "actual": "1fcbd1146862f4c9cf4ebda40b223ef634f579b2fbf2b0343996e4f7a26585ff",
+        "match": true,
+        "size_bytes": 445116
+      },
+      "mod15_evoregen_chromatin_v2_3.json": {
+        "expected": "9ff1d024a4feda1bea31a4a07ab0f0ab7fb84f5fac62977e52b6abd6c39dfe0e",
+        "actual": "9ff1d024a4feda1bea31a4a07ab0f0ab7fb84f5fac62977e52b6abd6c39dfe0e",
+        "match": true,
+        "size_bytes": 252590
+      }
+    },
+    "host_tracks": {
+      "Track-A": 265,
+      "Track-B": 993
+    },
+    "gold_by_direction": {
+      "A": 49,
+      "B": 62
+    },
+    "gold_unique_hosts": 110,
+    "gold_bidirectional_overlap": [
+      [
+        "ENSG00000247934",
+        "ENSG00000247934"
+      ]
+    ],
+    "ms_peptidein_hosts": 13,
+    "eif2ak3_disambiguation": [
+      [
+        "ENSG00000172071",
+        "EIF2AK3",
+        "protein_coding",
+        "Track-B"
+      ],
+      [
+        "ENSG00000287686",
+        "EIF2AK3",
+        "lncRNA",
+        "Track-A"
+      ]
+    ],
+    "evo_tiers_all": {
+      "Tier-1: Mammalian-Conserved": 1037,
+      "Tier-2: Primate-Emerged (NHP-Conserved)": 221
+    },
+    "evo_tiers_gold": {
+      "Tier-1: Mammalian-Conserved": 23,
+      "Tier-2: Primate-Emerged (NHP-Conserved)": 87
+    },
+    "sentinel_vis_r_leaks": 0,
+    "null_vis_r_count": 1258,
+    "underflow_fdr_zeros_in_top_axis": 252,
+    "feedback_gold_pairs": 180,
+    "tier1_pqtl_unique_loci": 18,
+    "tier1_pqtl_gold_loci": 9,
+    "organ_pair_sums": {
+      "dirA": 644,
+      "dirB": 417,
+      "total": 1061
+    },
+    "metadata": {
+      "title": "EvoCardioGI-PepAtlas v2.3.0 (NAR Edition)",
+      "release": "2026.12",
+      "total_translated_orfs": 28540,
+      "total_secreted_seps": 1554,
+      "unique_sep_hosts": 1258,
+      "trackA_independent_seps": 362,
+      "gold_dirA_cardio_seps": 49,
+      "gold_dirB_enterohepato_seps": 62,
+      "ms_peptideins_in_seps": 16,
+      "gtex_tissues_54_samples": 17382,
+      "gtex_14organ_samples": 5612,
+      "gtex_unique_donors": 919,
+      "dirA_total_tests": 93500,
+      "dirA_sig_fdr05": 5836,
+      "dirA_trackA_fdr05": 644,
+      "dirB_total_tests": 169584,
+      "dirB_sig_fdr05": 4182,
+      "dirB_trackA_fdr05": 417,
+      "coupled_feedback_loops_fdr05": 10259,
+      "single_cell_cardiac_total": 1559010,
+      "spatial_visium_spots": 14976,
+      "release_version": "v2.3.0",
+      "schema_user_version": 230,
+      "trackA_unique_hosts": 265,
+      "gold_unique_hosts": 110,
+      "ms_peptideins_in_unique_hosts": 13,
+      "source": "https://github.com/EvoCardioGI-PepAtlas/evocardiogi-pepatlas.github.io",
+      "attribution": "EvoCardioGI-PepAtlas Research Team, Z. Yu et al. 2026. Data CC BY 4.0, upstream terms apply.",
+      "edition": "Normalized SQLite export (v2.3.0 NAR Edition, 17 tables + 2 views) of core JSON + Module 14 UKB-PPP 54k pQTL + Module 15 EvoRegen ENCODE chromatin lock tables."
+    },
+    "json_bundles": {
+      "evocardiogi_atlas_v1.json": {
+        "bytes": 2944302,
+        "rfc8259_strict": true
+      },
+      "mod10_network_sop_v1_8.json": {
+        "bytes": 45930,
+        "rfc8259_strict": true
+      },
+      "mod11_firewall_eat_qpcr_v1_9.json": {
+        "bytes": 24470,
+        "rfc8259_strict": true
+      },
+      "mod12_spatial_hippo_96well_v2_0.json": {
+        "bytes": 43560,
+        "rfc8259_strict": true
+      },
+      "mod13_chamber_pancreas_translation_invivo_v2_1.json": {
+        "bytes": 4263,
+        "rfc8259_strict": true
+      },
+      "mod14_ukbppp_plasma_pqtl_v2_2.json": {
+        "bytes": 445116,
+        "rfc8259_strict": true
+      },
+      "mod15_evoregen_chromatin_v2_3.json": {
+        "bytes": 252590,
+        "rfc8259_strict": true
+      },
+      "mod5_kinome_v1_1.json": {
+        "bytes": 93549,
+        "rfc8259_strict": true
+      },
+      "mod6_convergence_rppa_v1_2.json": {
+        "bytes": 109247,
+        "rfc8259_strict": true
+      },
+      "mod7_causal_firewalls_v1_5.json": {
+        "bytes": 29524,
+        "rfc8259_strict": true
+      },
+      "mod8_epistasis_prm_v1_6.json": {
+        "bytes": 33926,
+        "rfc8259_strict": true
+      },
+      "mod9_stoich_skyline_v1_7.json": {
+        "bytes": 101556,
+        "rfc8259_strict": true
+      }
+    }
+  },
+  "sqlite_benchmark": {
+    "environment": {
+      "os": "Darwin 27.2.0",
+      "machine": "arm64",
+      "python_version": "3.12.13",
+      "sqlite_version": "3.53.1",
+      "node_version": "v26.15.0",
+      "cache_state": "warm persistent connection (250 iters) vs repeated full-file JSON parse (20 iters)"
+    },
+    "n_iters": 250,
+    "n_indexes_dropped_for_baseline": 23,
+    "indexed_db_bytes": 6238208,
+    "indexed_db_mb_si": 6.24,
+    "unindexed_db_bytes": 4444160,
+    "unindexed_db_mb_si": 4.44,
+    "index_overhead_pct": 40.37,
+    "queries": [
+      {
+        "qid": "Q1_Host_Symbol_Lookup",
+        "description": "Case-insensitive symbol lookup (EIF2AK3 disambiguation)",
+        "n_rows": 2,
+        "indexed_median_ms": 0.0068,
+        "indexed_p95_ms": 0.0075,
+        "unindexed_median_ms": 0.0575,
+        "unindexed_p95_ms": 0.0808,
+        "speedup_x": 8.41,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH h USING COVERING INDEX idx_peptide_symbol (symbol=?) | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?)",
+        "plan_unindexed": "SCAN h | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?)"
+      },
+      {
+        "qid": "Q2_Gold_DirA_Filter",
+        "description": "Track-A Gold Cardio->GI axes ranked by BH-FDR",
+        "n_rows": 26,
+        "indexed_median_ms": 0.1919,
+        "indexed_p95_ms": 0.2812,
+        "unindexed_median_ms": 0.1229,
+        "unindexed_p95_ms": 0.1922,
+        "speedup_x": 0.64,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH a USING INDEX idx_top_axis_fdr (bh_fdr<?) | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?)",
+        "plan_unindexed": "SCAN a | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q3_Gold_pQTL_Join",
+        "description": "3-table Gold SEP x UKB-PPP Tier-1 pQTL join",
+        "n_rows": 28,
+        "indexed_median_ms": 0.0752,
+        "indexed_p95_ms": 0.0987,
+        "unindexed_median_ms": 0.074,
+        "unindexed_p95_ms": 0.1129,
+        "speedup_x": 0.98,
+        "uses_secondary_index": false,
+        "plan_indexed": "SCAN q | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH p USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | SEARCH a USING INDEX sqlite_autoindex_top_axis_1 (ensg=?) | USE TEMP B-TREE FOR ORDER BY",
+        "plan_unindexed": "SCAN q | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH p USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | SEARCH a USING INDEX sqlite_autoindex_top_axis_1 (ensg=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q4_Tissue_TopExpr",
+        "description": "Top 25 Heart_LV expressed soluble micropeptides (17,612 rows)",
+        "n_rows": 25,
+        "indexed_median_ms": 0.0333,
+        "indexed_p95_ms": 0.0413,
+        "unindexed_median_ms": 0.9837,
+        "unindexed_p95_ms": 1.275,
+        "speedup_x": 29.51,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH e USING INDEX exp_tissue (tissue=?) | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?)",
+        "plan_unindexed": "SCAN h | SEARCH e USING INDEX sqlite_autoindex_expression_1 (ensg=? AND tissue=?) | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q5_Feedback_Gold_Loops",
+        "description": "Gold-Gold bidirectional feedback loops via view",
+        "n_rows": 106,
+        "indexed_median_ms": 0.1929,
+        "indexed_p95_ms": 0.2529,
+        "unindexed_median_ms": 0.1857,
+        "unindexed_p95_ms": 0.2137,
+        "speedup_x": 0.96,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH f USING INDEX idx_feedback_pair (is_gold_pair=?) | SEARCH ca USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH cb USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH pa USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | SEARCH pb USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY",
+        "plan_unindexed": "SCAN f | SEARCH ca USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH cb USING INDEX sqlite_autoindex_host_1 (ensg=?) | SEARCH pa USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | SEARCH pb USING COVERING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q6_Chromatin_Plasma_Bridge",
+        "description": "Module 15 three-way BivProm2 x ENCODE x plasma join",
+        "n_rows": 29,
+        "indexed_median_ms": 0.0344,
+        "indexed_p95_ms": 0.0407,
+        "unindexed_median_ms": 0.0342,
+        "unindexed_p95_ms": 0.0412,
+        "speedup_x": 1.0,
+        "uses_secondary_index": false,
+        "plan_indexed": "SCAN b | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY",
+        "plan_unindexed": "SCAN b | SEARCH p USING INDEX sqlite_autoindex_peptide_3 (ensg=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q7_Clinical_Cohort_Rank",
+        "description": "Multi-cohort clinical dysregulation filter (DCM_ICM_LV_64, 11,322 rows)",
+        "n_rows": 158,
+        "indexed_median_ms": 0.2068,
+        "indexed_p95_ms": 0.2571,
+        "unindexed_median_ms": 0.622,
+        "unindexed_p95_ms": 0.7836,
+        "speedup_x": 3.01,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH c USING INDEX idx_clinical_cohort (cohort=?) | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?) | USE TEMP B-TREE FOR ORDER BY",
+        "plan_unindexed": "SCAN h | SEARCH c USING INDEX sqlite_autoindex_clinical_1 (ensg=? AND cohort=?) | USE TEMP B-TREE FOR ORDER BY"
+      },
+      {
+        "qid": "Q8_SingleCell_Endothelial",
+        "description": "Cardiac endothelial niche top-25 query across 7,284 profiles",
+        "n_rows": 25,
+        "indexed_median_ms": 0.0236,
+        "indexed_p95_ms": 0.0446,
+        "unindexed_median_ms": 0.532,
+        "unindexed_p95_ms": 0.9705,
+        "speedup_x": 22.56,
+        "uses_secondary_index": true,
+        "plan_indexed": "SEARCH cp USING INDEX idx_cell_type (cell_type=?) | SEARCH h USING INDEX sqlite_autoindex_host_1 (ensg=?)",
+        "plan_unindexed": "SCAN h | SEARCH cp USING INDEX sqlite_autoindex_cell_profile_1 (ensg=? AND cell_type=?) | USE TEMP B-TREE FOR ORDER BY"
+      }
+    ],
+    "json_cold_parse_ms": {
+      "atlas": {
+        "median_ms": 17.915,
+        "p95_ms": 29.374,
+        "size_bytes": 2944302,
+        "size_mb_si": 2.94,
+        "size_mib": 2.81
+      },
+      "mod14": {
+        "median_ms": 2.114,
+        "p95_ms": 2.983,
+        "size_bytes": 445116,
+        "size_mb_si": 0.45,
+        "size_mib": 0.42
+      },
+      "mod15": {
+        "median_ms": 1.095,
+        "p95_ms": 2.366,
+        "size_bytes": 252590,
+        "size_mb_si": 0.25,
+        "size_mib": 0.24
+      }
+    },
+    "rebuild_py_median_ms": 355.7,
+    "rebuild_py_runs_ms": [
+      429.3,
+      536.4,
+      333.0,
+      341.0,
+      355.7
+    ],
+    "checks_cjs_median_ms": 931.6,
+    "checks_cjs_runs_ms": [
+      1162.0,
+      931.6,
+      923.9
+    ]
+  }
+}
