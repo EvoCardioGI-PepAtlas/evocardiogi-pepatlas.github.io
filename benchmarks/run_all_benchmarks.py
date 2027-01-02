@@ -24,7 +24,8 @@ PY = sys.executable
 STEPS = [
     ("Unit Tests (Four-Gate Scanner)", [PY, "-m", "unittest", "discover", "-s", str(ROOT), "-p", "test_*.py", "-v"]),
     ("Bench 1-2 (Integrity & SQLite Latency)", [PY, str(ROOT / "bench1_2_integrity_and_sqlite.py")]),
-    ("Bench 3 (Four-Gate Parity, Decoys & SLiMs)", [PY, str(ROOT / "bench3_scanner_eval.py")]),
+    ("Bench 3A (Four-Gate Parity, Decoys & SLiMs)", [PY, str(ROOT / "bench3_scanner_eval.py")]),
+    ("Bench 3B (Head-to-Head Swiss-Prot <30% GroupCV & External Threshold CV)", [PY, str(ROOT / "bench3_head_to_head_swissprot.py")]),
     ("Bench 4 (Multi-Omics, pQTL Firewall & ENCODE)", [PY, str(ROOT / "bench4_multiomics_stats.py")]),
 ]
 

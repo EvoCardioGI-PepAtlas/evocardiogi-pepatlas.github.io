@@ -36,7 +36,20 @@ from typing import Dict, List, Tuple
 import numpy as np
 from scipy import stats
 from sklearn.metrics import average_precision_score, roc_auc_score
-from statsmodels.stats.multitest import multipletests
+
+
+def bh_fdr(pvals):
+    """Exact Benjamini-Hochberg FDR adjustment without statsmodels dependency."""
+    p = np.asarray(pvals, dtype=float)
+    n = len(p)
+    order = np.argsort(p)
+    q = np.empty(n, dtype=float)
+    prev = 1.0
+    for rank in range(n, 0, -1):
+        idx = order[rank - 1]
+        prev = min(prev, p[idx] * n / rank)
+        q[idx] = prev
+    return np.clip(q, 0.0, 1.0)
 
 OUT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(OUT_DIR))
@@ -556,7 +569,7 @@ def main() -> None:
                 "odds_ratio": round(float(or_val), 3) if np.isfinite(or_val) else None,
                 "fisher_p": float(p_val),
             })
-    _, q_global, _, _ = multipletests([r["fisher_p"] for r in slim_rows], method="fdr_bh")
+    q_global = bh_fdr([r["fisher_p"] for r in slim_rows])
     for r, qv in zip(slim_rows, q_global):
         r["bh_fdr_global15"] = round(float(qv), 4)
 

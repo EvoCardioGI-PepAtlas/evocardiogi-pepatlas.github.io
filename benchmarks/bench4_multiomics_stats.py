@@ -169,6 +169,10 @@ def audit_mod14_and_mod15() -> dict:
         "tier1_strict_gold_unique_pairs": sum(1 for r in strict_tier1_unique_pairs if r.get("is_gold")),
         "tier1_strict_gold_unique_loci": len({r["sep_symbol"] for r in strict_tier1_rows if r.get("is_gold")}),
         "tier1_strict_closer_to_pc_than_sorf_n": sum(1 for r in strict_tier1_unique_pairs if r["closer_to_pc_than_sorf"]),
+        "tier1_strict_rare_maf_lt_0005_n": sum(
+            1 for r in strict_tier1_unique_pairs
+            if (r.get("a1_freq") is not None and min(float(r["a1_freq"]), 1.0 - float(r["a1_freq"])) < 0.005)
+        ),
         "tier1_strict_dist_pc_kb_range": [
             round(min(r["dist_nearest_pc_kb"] for r in strict_tier1_unique_pairs), 2),
             round(float(np.median([r["dist_nearest_pc_kb"] for r in strict_tier1_unique_pairs])), 2),
@@ -248,10 +252,17 @@ def audit_core_network() -> dict:
     con = sqlite3.connect(REPO_DIR / "pepatlas.sqlite")
     cur = con.cursor()
     top_pairs = cur.execute("SELECT cv, gi, n_dirA, n_dirB, total FROM organ_pair ORDER BY total DESC LIMIT 10").fetchall()
-    all_pairs = cur.execute("SELECT n_dirA, n_dirB FROM organ_pair").fetchall()
-    a_arr = np.array([r[0] for r in all_pairs], dtype=float)
-    b_arr = np.array([r[1] for r in all_pairs], dtype=float)
+    all_pairs = cur.execute("SELECT cv, gi, n_dirA, n_dirB FROM organ_pair").fetchall()
+    a_arr = np.array([r[2] for r in all_pairs], dtype=float)
+    b_arr = np.array([r[3] for r in all_pairs], dtype=float)
     w_stat, w_p = stats.wilcoxon(a_arr, b_arr)
+    # Exact 2^9 = 512 GI-organ cluster sign-flip permutation accounting for dyadic row/column dependence
+    gis = sorted({r[1] for r in all_pairs})
+    gi_diffs = np.array([sum(r[2] - r[3] for r in all_pairs if r[1] == g) for g in gis], dtype=float)
+    obs_diff = float(gi_diffs.sum())
+    gi_null = [float(sum(gi_diffs[k] * (1 if (m >> k) & 1 else -1) for k in range(len(gis)))) for m in range(1 << len(gis))]
+    p_gi_cluster = float(np.mean(np.abs(gi_null) >= abs(obs_diff)))
+
     tier_mat = cur.execute(
         "SELECT h.host_track, p.evo_tier, COUNT(*) FROM host h JOIN peptide p ON h.ensg=p.ensg "
         "GROUP BY h.host_track, p.evo_tier ORDER BY h.host_track, p.evo_tier"
@@ -259,10 +270,35 @@ def audit_core_network() -> dict:
     tau_a = [r[0] for r in cur.execute("SELECT p.tau54 FROM peptide p JOIN host h ON p.ensg=h.ensg WHERE h.host_track='Track-A' AND p.tau54 IS NOT NULL").fetchall()]
     tau_b = [r[0] for r in cur.execute("SELECT p.tau54 FROM peptide p JOIN host h ON p.ensg=h.ensg WHERE h.host_track='Track-B' AND p.tau54 IS NOT NULL").fetchall()]
     _, p_tau = stats.mannwhitneyu(tau_a, tau_b, alternative="two-sided")
+
+    # 1:1 log1p(max_tpm)-matched Track-A vs Track-B Yanai tau negative control
+    tpm_rows = cur.execute(
+        "SELECT h.ensg, h.host_track, p.tau54, MAX(e.median_tpm) "
+        "FROM host h JOIN peptide p ON h.ensg=p.ensg JOIN expression e ON h.ensg=e.ensg "
+        "WHERE p.tau54 IS NOT NULL GROUP BY h.ensg"
+    ).fetchall()
+    ta_t = [r for r in tpm_rows if r[1] == "Track-A"]
+    tb_t = [r for r in tpm_rows if r[1] == "Track-B"]
+    ta_tau_a = np.array([r[2] for r in ta_t], dtype=float)
+    ta_ltpm = np.log1p([r[3] for r in ta_t])
+    tb_tau_a = np.array([r[2] for r in tb_t], dtype=float)
+    tb_ltpm = np.log1p([r[3] for r in tb_t])
+    used, m_tb_tau = set(), []
+    ord_ta = np.argsort(ta_ltpm)
+    for idx in ord_ta:
+        best_j = min((j for j in range(len(tb_ltpm)) if j not in used), key=lambda j: abs(tb_ltpm[j] - ta_ltpm[idx]))
+        used.add(best_j)
+        m_tb_tau.append(tb_tau_a[best_j])
+    m_tb_tau_arr = np.array(m_tb_tau, dtype=float)
+    _, p_tau_matched_mwu = stats.mannwhitneyu(ta_tau_a[ord_ta], m_tb_tau_arr, alternative="two-sided")
+    _, p_tau_matched_wilc = stats.wilcoxon(ta_tau_a[ord_ta] - m_tb_tau_arr)
+
     ms_breakdown = cur.execute(
         "SELECT h.host_track, EXISTS(SELECT 1 FROM gold_candidates g WHERE g.ensg=p.ensg) AS is_gold, COUNT(*) "
         "FROM peptide p JOIN host h ON p.ensg=h.ensg WHERE p.is_ms_peptidein=1 GROUP BY h.host_track, is_gold"
     ).fetchall()
+    as_track_a = cur.execute("SELECT COUNT(*) FROM host WHERE host_track='Track-A' AND symbol LIKE '%-AS%'").fetchone()[0]
+    as_gold = cur.execute("SELECT COUNT(*) FROM gold_candidates WHERE symbol LIKE '%-AS%'").fetchone()[0]
     con.close()
     return {
         "top_10_organ_pairs": top_pairs,
@@ -270,9 +306,18 @@ def audit_core_network() -> dict:
             "sum_dirA": int(a_arr.sum()), "sum_dirB": int(b_arr.sum()),
             "ratio_A_over_B": round(float(a_arr.sum() / b_arr.sum()), 3),
             "wilcoxon_stat": float(w_stat), "wilcoxon_p": float(w_p),
+            "dyadic_gi_cluster_signflip_p": round(p_gi_cluster, 4),
         },
         "track_by_evo_tier": tier_mat,
-        "tau54_trackA_vs_trackB": {"trackA_median": round(float(np.median(tau_a)), 4), "trackB_median": round(float(np.median(tau_b)), 4), "mwu_p": float(p_tau)},
+        "tau54_trackA_vs_trackB": {
+            "trackA_median": round(float(np.median(tau_a)), 4),
+            "trackB_median": round(float(np.median(tau_b)), 4),
+            "mwu_p": float(p_tau),
+            "tpm_matched_trackB_median": round(float(np.median(m_tb_tau_arr)), 4),
+            "tpm_matched_mwu_p": float(p_tau_matched_mwu),
+            "tpm_matched_wilcoxon_p": float(p_tau_matched_wilc),
+        },
+        "trackA_antisense_counts": {"trackA_AS_hosts": int(as_track_a), "gold_AS_hosts": int(as_gold)},
         "ms_peptidein_breakdown": ms_breakdown,
     }
 

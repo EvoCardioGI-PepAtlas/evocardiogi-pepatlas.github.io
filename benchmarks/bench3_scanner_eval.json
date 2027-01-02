@@ -5,10 +5,10 @@
     "exact_parity_count": 1258,
     "exact_parity_pct": 100.0,
     "mismatches": [],
-    "node_median_ms": 28.6,
-    "node_seqs_per_sec": 43986.0,
-    "python_median_ms": 66.14,
-    "python_seqs_per_sec": 19019.5
+    "node_median_ms": 28.14,
+    "node_seqs_per_sec": 44699.1,
+    "python_median_ms": 59.36,
+    "python_seqs_per_sec": 21192.5
   },
   "catalog_stratification": {
     "All_1258": {

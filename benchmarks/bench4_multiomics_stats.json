@@ -715,6 +715,7 @@
       "tier1_strict_gold_unique_pairs": 17,
       "tier1_strict_gold_unique_loci": 8,
       "tier1_strict_closer_to_pc_than_sorf_n": 5,
+      "tier1_strict_rare_maf_lt_0005_n": 8,
       "tier1_strict_dist_pc_kb_range": [
         31.75,
         132.08,
@@ -4471,7 +4472,8 @@
       "sum_dirB": 417,
       "ratio_A_over_B": 1.544,
       "wilcoxon_stat": 199.0,
-      "wilcoxon_p": 0.09187118529803039
+      "wilcoxon_p": 0.09187118529803039,
+      "dyadic_gi_cluster_signflip_p": 0.2891
     },
     "track_by_evo_tier": [
       [
@@ -4498,7 +4500,14 @@
     "tau54_trackA_vs_trackB": {
       "trackA_median": 0.5396,
       "trackB_median": 0.3178,
-      "mwu_p": 2.6522608444862017e-29
+      "mwu_p": 2.6522608444862017e-29,
+      "tpm_matched_trackB_median": 0.426,
+      "tpm_matched_mwu_p": 0.00011582113542621324,
+      "tpm_matched_wilcoxon_p": 4.512467151807202e-08
+    },
+    "trackA_antisense_counts": {
+      "trackA_AS_hosts": 96,
+      "gold_AS_hosts": 48
     },
     "ms_peptidein_breakdown": [
       [
